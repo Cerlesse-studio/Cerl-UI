@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerlesse Material-UI — Google Material Design 3 通用组件库</title>
+  <meta name="description" content="遵循 Google Material Design 3 (M3) 规范的通用性现代化 Web Components UI 组件库，支持原生 JS、React、Vue 3 与所有现代框架。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="m3-shell">
+    <!-- M3 Navigation Rail -->
+    <aside class="m3-nav-rail" aria-label="主导航栏">
+      <a href="#home" class="rail-brand" title="Cerlesse Material-UI">M3</a>
+
+      <nav class="rail-nav">
+        <a href="#home" class="rail-item active" data-nav="home">
+          <span class="rail-indicator">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </span>
+          <span>首页</span>
+        </a>
+
+        <a href="#components" class="rail-item" data-nav="components">
+          <span class="rail-indicator">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h4a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+          </span>
+          <span>组件</span>
+        </a>
+
+        <a href="#theming" class="rail-item" data-nav="theming">
+          <span class="rail-indicator">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485"/>
+            </svg>
+          </span>
+          <span>主题</span>
+        </a>
+
+        <a href="#frameworks" class="rail-item" data-nav="frameworks">
+          <span class="rail-indicator">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+          </span>
+          <span>框架</span>
+        </a>
+      </nav>
+
+      <button id="theme-toggle" class="m3-icon-btn-tonal" type="button" aria-label="切换浅色与深色模式" title="切换深浅色模式">
+        <svg id="theme-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+      </button>
+    </aside>
+
+    <!-- Main Surface -->
+    <main class="m3-main">
+      <div class="m3-page">
+        <!-- Hero Banner -->
+        <section id="home" class="m3-hero">
+          <div>
+            <span class="m3-hero-eyebrow">Material Design 3 · Web Components</span>
+            <h1 class="m3-display-title">Material Design 3，原生驱动所有前端框架</h1>
+            <p class="m3-hero-desc">
+              基于标准 Web Components 与 Google Material 3 色彩角色构建，零外部运行时依赖。本页面所有控件均直接由 <code>src/components/</code> 中的真实 <code>&lt;md-*&gt;</code> 组件渲染。
+            </p>
+
+            <div class="m3-hero-actions">
+              <md-button variant="filled" size="lg" href="#components">探索组件库</md-button>
+              <md-button variant="tonal" size="lg" href="#theming">动态色彩引擎</md-button>
+              <md-fab id="hero-fab" variant="primary" label="快速创建"></md-fab>
+            </div>
+
+            <div class="m3-install-pill">
+              <code id="m3-install-cmd">npm install @cerlesse/material-ui</code>
+              <md-button id="btn-copy-install" variant="text">复制</md-button>
+            </div>
+          </div>
+
+          <md-card variant="elevated">
+            <div class="m3-hero-visual">
+              <div class="m3-card-header" style="margin-bottom: 0;">
+                <span class="m3-card-title">Material You 实时预览</span>
+                <span class="m3-card-tag">Real &lt;md-*&gt;</span>
+              </div>
+
+              <div class="m3-shape-row">
+                <div class="m3-shape-tile m3-shape-primary">Primary</div>
+                <div class="m3-shape-tile m3-shape-secondary">Secondary</div>
+                <div class="m3-shape-tile m3-shape-tertiary">Tertiary</div>
+              </div>
+
+              <div class="m3-list-row">
+                <div>
+                  <div style="font-weight: 500; font-size: 0.92rem;">Tonal Surface 层级</div>
+                  <div style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">标准 &lt;md-switch&gt; 组件</div>
+                </div>
+                <md-switch checked aria-label="Tonal Surface 层级"></md-switch>
+              </div>
+
+              <div class="m3-row" style="justify-content: space-between;">
+                <md-segmented-button>
+                  <md-segmented-option value="standard" selected>标准</md-segmented-option>
+                  <md-segmented-option value="compact">紧凑</md-segmented-option>
+                </md-segmented-button>
+                <md-button id="hero-apply-btn" variant="filled">应用</md-button>
+              </div>
+            </div>
+          </md-card>
+        </section>
+
+        <!-- Components Workbench -->
+        <section id="components" class="m3-section">
+          <div class="m3-section-header">
+            <h2 class="m3-headline">核心组件实验室</h2>
+            <p class="m3-supporting">以下所有交互控件均直接由 <code>@cerlesse/material-ui</code> 自定义元素渲染。</p>
+          </div>
+
+          <div class="m3-grid-2">
+            <!-- Buttons & Segmented Buttons -->
+            <md-card variant="filled">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-button&gt; &amp; &lt;md-segmented-button&gt;</h3>
+                <span class="m3-card-tag">5 种强调层级</span>
+              </div>
+              <div class="m3-row" style="margin-bottom: 18px;">
+                <md-button variant="filled">Filled</md-button>
+                <md-button variant="tonal">Filled Tonal</md-button>
+                <md-button variant="elevated">Elevated</md-button>
+                <md-button variant="outlined">Outlined</md-button>
+                <md-button variant="text">Text</md-button>
+              </div>
+              <md-segmented-button>
+                <md-segmented-option value="day" selected>日视图</md-segmented-option>
+                <md-segmented-option value="week">周视图</md-segmented-option>
+                <md-segmented-option value="month">月视图</md-segmented-option>
+              </md-segmented-button>
+            </md-card>
+
+            <!-- Text Fields & Slider -->
+            <md-card variant="filled">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-text-field&gt; &amp; &lt;md-slider&gt;</h3>
+                <span class="m3-card-tag">Filled / Outlined</span>
+              </div>
+              <div class="m3-stack">
+                <md-text-field variant="filled" label="Filled 文本输入框" value="Cerlesse Studio"></md-text-field>
+                <md-text-field variant="outlined" label="Outlined 邮箱地址" type="email" placeholder="design@cerlesse.studio"></md-text-field>
+                <md-slider min="0" max="100" value="72" label="连续滑块 (M3 Slider)"></md-slider>
+              </div>
+            </md-card>
+
+            <!-- Tabs & Filter Chips -->
+            <md-card variant="filled">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-tabs&gt; &amp; &lt;md-chip&gt;</h3>
+                <span class="m3-card-tag">状态层反馈</span>
+              </div>
+              <md-tabs id="demo-tabs" style="margin-bottom: 16px;">
+                <md-tab value="tokens" active>Design Tokens</md-tab>
+                <md-tab value="motion">动效曲线</md-tab>
+                <md-tab value="a11y">无障碍</md-tab>
+              </md-tabs>
+              <p id="m3-tab-text" style="font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 18px;">
+                严格遵循 Google Material Design 3 规范，所有组件均基于 --md-sys-color-* 表面层级与 tonal 色彩角色。
+              </p>
+              <div class="m3-row">
+                <md-chip variant="filter" selected>Material You</md-chip>
+                <md-chip variant="filter" selected>Web Components</md-chip>
+                <md-chip variant="filter">RTL 适配</md-chip>
+                <md-chip variant="filter">高对比度</md-chip>
+              </div>
+            </md-card>
+
+            <!-- Switches, Dialog & Snackbar -->
+            <md-card variant="filled">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-switch&gt; · &lt;md-dialog&gt; · &lt;md-snackbar&gt;</h3>
+                <span class="m3-card-tag">Overlays</span>
+              </div>
+              <div class="m3-list-row" style="padding-top: 0;">
+                <div>
+                  <div style="font-weight: 500; font-size: 0.92rem;">自动同步系统深色模式</div>
+                  <div style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">M3 Switch（选中时滑块放大并显示对勾）</div>
+                </div>
+                <md-switch checked aria-label="自动同步系统深色模式"></md-switch>
+              </div>
+              <div class="m3-list-row" style="margin-bottom: 16px;">
+                <div>
+                  <div style="font-weight: 500; font-size: 0.92rem;">启用状态层水波纹</div>
+                  <div style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">Hover 8% · Press 12%</div>
+                </div>
+                <md-switch aria-label="启用状态层水波纹"></md-switch>
+              </div>
+              <div class="m3-row">
+                <md-button id="btn-open-dialog" variant="filled">打开 M3 Dialog</md-button>
+                <md-button id="btn-trigger-snackbar" variant="tonal">触发 Snackbar</md-button>
+              </div>
+            </md-card>
+          </div>
+        </section>
+
+        <!-- Dynamic Theme Engine -->
+        <section id="theming" class="m3-section">
+          <div class="m3-section-header">
+            <h2 class="m3-headline">Material You 动态色彩系统</h2>
+            <p class="m3-supporting">通过 <code>applyTheme(scheme, mode)</code> 动态驱动所有 Shadow DOM 组件的色彩角色。</p>
+          </div>
+
+          <md-card variant="tonal">
+            <div style="font-weight: 500; font-size: 0.95rem;">预设 M3 Tonal 色彩方案</div>
+            <div class="m3-theme-swatches">
+              <button class="m3-seed-btn active" type="button" data-scheme="baseline">
+                <span class="m3-seed-dot" style="background: #6750a4;"></span>M3 Baseline
+              </button>
+              <button class="m3-seed-btn" type="button" data-scheme="blue">
+                <span class="m3-seed-dot" style="background: #0b57d0;"></span>Google Blue
+              </button>
+              <button class="m3-seed-btn" type="button" data-scheme="sage">
+                <span class="m3-seed-dot" style="background: #386a20;"></span>M3 Sage Green
+              </button>
+              <button class="m3-seed-btn" type="button" data-scheme="teal">
+                <span class="m3-seed-dot" style="background: #006a6a;"></span>Ocean Teal
+              </button>
+            </div>
+
+            <div class="m3-roles-grid">
+              <div class="m3-role-chip" style="background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);">
+                <span>Primary</span>
+                <span id="hex-primary">#6750A4</span>
+              </div>
+              <div class="m3-role-chip" style="background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container);">
+                <span>Primary Container</span>
+                <span id="hex-primary-container">#EADDFF</span>
+              </div>
+              <div class="m3-role-chip" style="background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
+                <span>Secondary Container</span>
+                <span id="hex-secondary-container">#E8DEF8</span>
+              </div>
+              <div class="m3-role-chip" style="background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
+                <span>Tertiary Container</span>
+                <span id="hex-tertiary-container">#FFD8E4</span>
+              </div>
+            </div>
+          </md-card>
+        </section>
+
+        <!-- Framework Integration -->
+        <section id="frameworks" class="m3-section">
+          <div class="m3-section-header">
+            <h2 class="m3-headline">全框架统一调用</h2>
+            <p class="m3-supporting">一套 Material Design 3 底层组件，为原生 JS、React、Vue 3 与 Web Components 提供一致的开发体验。</p>
+          </div>
+
+          <md-card variant="outlined">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+              <md-tabs id="fw-tabs" borderless>
+                <md-tab value="vanilla" active>Vanilla JS</md-tab>
+                <md-tab value="react">React</md-tab>
+                <md-tab value="vue">Vue 3</md-tab>
+                <md-tab value="wc">Web Components</md-tab>
+              </md-tabs>
+              <md-button id="btn-copy-code" variant="tonal">复制代码</md-button>
+            </div>
+            <pre class="m3-code-block"><code id="m3-fw-code">import "@cerlesse/material-ui/tokens.css";
+import { applyTheme, showSnackbar } from "@cerlesse/material-ui";
+
+applyTheme("blue", "light");
+document.querySelector("md-button").addEventListener("click", () => {
+  showSnackbar("原生 JS 直接调用 M3 组件");
+});</code></pre>
+          </md-card>
+        </section>
+
+        <footer class="m3-footer">
+          <div>© 2026 Cerlesse-studio · @cerlesse/material-ui (Material Design 3)</div>
+          <div>支持 Vanilla JS · React · Vue 3 · Web Components</div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Real <md-dialog> Component -->
+  <md-dialog id="m3-dialog" headline="导出 M3 Design Tokens？">
+    <svg slot="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343"/>
+    </svg>
+    <div slot="content">
+      将当前激活的色彩角色（Primary、Secondary、Tertiary 与 Surface Container）导出为标准 CSS Variables 并复制到剪贴板。
+    </div>
+    <div slot="actions">
+      <md-button id="dialog-cancel" variant="text">取消</md-button>
+      <md-button id="dialog-export" variant="text">导出 CSS</md-button>
+    </div>
+  </md-dialog>
+
+  <md-snackbar></md-snackbar>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
