@@ -1,23 +1,40 @@
 name: Publish cerlui to npm
 
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      version_bump:
+        description: "版本升级方式 (none 表示直接发布当前 package.json 版本)"
+        required: true
+        default: "none"
+        type: choice
+        options:
+          - none
+          - patch
+          - minor
+          - major
+      dist_tag:
+        description: "npm 发布标签 (例如 latest / beta / next)"
+        required: true
+        default: "latest"
+        type: string
   release:
     types: [published]
-  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
   publish:
+    name: Validate & Publish to npm
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -25,13 +42,36 @@ jobs:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
 
-      - name: Syntax check all JS modules
+      - name: Verify NPM_TOKEN secret
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::error::缺少 NPM_TOKEN！请在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中添加名为 NPM_TOKEN 的 npm Access Token。"
+            exit 1
+          fi
+
+      - name: Validate JS module syntax
         run: |
           for f in src/*.js src/*/*.js; do
             node --check "$f"
           done
+          echo "All cerlui modules syntax-checked OK"
+
+      - name: Bump version (optional)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.version_bump != 'none' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npm version "${{ inputs.version_bump }}" -m "chore(release): v%s"
+          git push origin HEAD --follow-tags
+
+      - name: Preview package tarball
+        run: npm pack --dry-run
 
       - name: Publish to npm
-        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          TAG="${{ inputs.dist_tag || 'latest' }}"
+          npm publish --access public --provenance --tag "$TAG"
