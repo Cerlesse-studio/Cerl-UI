@@ -256,6 +256,59 @@
               </div>
             </md-card>
 
+            <!-- Liquid Morphing Loading Indicator Showcase -->
+            <md-card variant="filled" style="grid-column: 1 / -1;">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-loading-indicator&gt; 液体形变旋转加载图标</h3>
+                <span class="m3-card-tag">旋转 · 8 种有机形态液态切换</span>
+              </div>
+              <div class="m3-grid-2" style="align-items: center;">
+                <div class="m3-row" style="gap: 24px; justify-content: flex-start; align-items: center; flex-wrap: wrap;">
+                  <md-loading-indicator id="demo-loader-main" size="xl" color="primary" label="Contained · Primary"></md-loading-indicator>
+                  <md-loading-indicator class="demo-loader-sync" size="lg" color="secondary" label="Secondary"></md-loading-indicator>
+                  <md-loading-indicator class="demo-loader-sync" size="md" color="tertiary" label="Tertiary"></md-loading-indicator>
+                  <md-loading-indicator class="demo-loader-sync" variant="plain" size="lg" color="primary" label="Plain 无底框"></md-loading-indicator>
+                </div>
+                <div class="m3-stack">
+                  <div style="font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant);">
+                    基于闭合 Catmull-Rom 三次贝塞尔样条与弹簧过冲曲线，在持续旋转的同时以液态波动平滑切换 8 种有机几何形态（花瓣、四叶草、超椭圆、三叶结、液滴胶囊等），并自动跟随全局主题色。
+                  </div>
+                  <div class="m3-row" style="align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <md-segmented-button id="loader-speed-picker">
+                      <md-segmented-option value="slow">舒缓</md-segmented-option>
+                      <md-segmented-option value="normal" selected>标准</md-segmented-option>
+                      <md-segmented-option value="fast">灵动</md-segmented-option>
+                    </md-segmented-button>
+                    <md-button id="btn-toggle-loader" variant="tonal">暂停 / 继续</md-button>
+                  </div>
+                </div>
+              </div>
+            </md-card>
+
+            <!-- Search Bar & Side Drawer Showcase -->
+            <md-card variant="filled" style="grid-column: 1 / -1;">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-search-bar&gt; &amp; &lt;md-drawer&gt; 搜索栏与侧边滑动抽屉</h3>
+                <span class="m3-card-tag">12px 搜索栏 · 20px 弹簧抽屉</span>
+              </div>
+              <div class="m3-grid-2" style="align-items: center;">
+                <div class="m3-stack">
+                  <md-search-bar
+                    id="demo-search-bar"
+                    placeholder="搜索下方组件表格（支持 ⌘K / Ctrl+K 聚焦）"
+                    shortcut="⌘K"
+                  ></md-search-bar>
+                  <div id="search-status" style="font-size: 0.84rem; color: var(--md-sys-color-on-surface-variant);">
+                    输入关键词可实时筛选下方 <code>&lt;md-table&gt;</code> 数据，点击右侧清除按钮或按 <code>Esc</code> 清空。
+                  </div>
+                </div>
+                <div class="m3-row" style="justify-content: flex-end;">
+                  <md-button id="btn-open-drawer-left" variant="tonal">左侧滑出抽屉</md-button>
+                  <md-button id="btn-open-drawer-right" variant="filled">右侧滑出抽屉</md-button>
+                </div>
+              </div>
+            </md-card>
+
             <!-- Data Table Component Showcase -->
             <md-card variant="filled" style="grid-column: 1 / -1;">
               <div class="m3-card-header">
@@ -372,6 +425,34 @@ document.querySelector("md-button").addEventListener("click", () => {
       <md-button id="dialog-export" variant="text">导出 CSS</md-button>
     </div>
   </md-dialog>
+
+  <!-- Standardized <md-drawer> Side Slide Components -->
+  <md-drawer id="drawer-right" placement="right" headline="快捷配置抽屉（右侧）">
+    <div class="m3-stack">
+      <p>遵循 cerlui 大型容器 <code>20px</code> 边缘圆角规范，顶部条纹纹理自动同步全局主题色，支持弹簧滑入与 <code>Esc</code> 关闭。</p>
+      <md-text-field variant="filled" label="备注标签" value="cerlui v1.1"></md-text-field>
+      <div class="m3-list-row">
+        <span>启用物理弹簧动效</span>
+        <md-switch checked aria-label="启用物理弹簧动效"></md-switch>
+      </div>
+    </div>
+    <div slot="footer">
+      <md-button id="drawer-right-cancel" variant="text">取消</md-button>
+      <md-button id="drawer-right-save" variant="filled">保存配置</md-button>
+    </div>
+  </md-drawer>
+
+  <md-drawer id="drawer-left" placement="left" headline="导航抽屉（左侧）">
+    <div class="m3-stack">
+      <p>适用于移动端或桌面端折叠侧边菜单，纯色调容器表面与底层页面形成清晰层次。</p>
+      <md-button variant="tonal" href="#home" id="drawer-nav-home">返回首页</md-button>
+      <md-button variant="tonal" href="#components" id="drawer-nav-components">组件实验室</md-button>
+      <md-button variant="tonal" href="#theming" id="drawer-nav-theming">动态主题与纹理</md-button>
+    </div>
+    <div slot="footer">
+      <md-button id="drawer-left-close" variant="filled">关闭</md-button>
+    </div>
+  </md-drawer>
 
   <md-snackbar></md-snackbar>
 

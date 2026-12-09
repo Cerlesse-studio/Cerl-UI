@@ -203,7 +203,7 @@ import { applyTheme } from "cerlui-kit/theme";
 </script>
 ```
 
-### 5. 全部 13 个内置组件速查
+### 5. 全部 16 个内置组件速查
 
 | 组件标签 | 核心属性 / 插槽 / 事件 | 默认圆角 |
 | --- | --- | --- |
@@ -220,6 +220,9 @@ import { applyTheme } from "cerlui-kit/theme";
 | `<md-snackbar>` | 反色表面通知条，命令式 `showSnackbar(msg, actionLabel, duration)` | `8px / 4px` |
 | `<md-image>` | `src`、`alt`、`radius`、`ratio`、`fit`、`caption` | `12px` |
 | `<md-table>` | `selectable`、`.data = { columns, rows }`、`sort` / `selection-change` | `16px / 4px` |
+| `<md-search-bar>` | `placeholder`、`value`、`shortcut="⌘K"`、弹簧清除按钮，`input` / `search` / `clear` | `12px / 8px` |
+| `<md-drawer>` | `placement="left\|right"`、`headline`、`.show()` / `.close()`、纹理顶栏 + 弹簧侧滑 | `20px` |
+| `<md-loading-indicator>` | `variant="contained\|plain"`、`size="sm\|md\|lg\|xl"`、`color`、`speed`、`label`、`paused`，旋转 + 8 形态液态切换 | `9999px` |
 
 ---
 

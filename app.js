@@ -115,33 +115,102 @@ document.addEventListener("DOMContentLoaded", () => {
     demoImage.setAttribute("caption", `${radiusLabels[r] || r}，内置纯色调占位与渐显加载动效`);
   });
 
-  // Data Table Demo
+  // Data Table & Search Bar Demo
   const demoTable = document.getElementById("demo-table");
-  if (demoTable) {
-    demoTable.data = {
-      columns: [
-        { key: "tag", label: "组件标签", type: "code", sortable: true },
-        { key: "category", label: "分类", sortable: true },
-        { key: "radius", label: "默认圆角", sortable: true },
-        { key: "motion", label: "物理动效" },
-        { key: "status", label: "状态", type: "badge", sortable: true },
-      ],
-      rows: [
-        { id: "1", tag: "<md-button>", category: "基础控件", radius: "8px", motion: "Fast Spatial 弹簧回弹", status: "稳定", statusTone: "primary" },
-        { id: "2", tag: "<md-tabs>", category: "导航切换", radius: "12px / 8px", motion: "Default Spatial 滑动指示块", status: "已升级", statusTone: "secondary" },
-        { id: "3", tag: "<md-table>", category: "数据展示", radius: "16px / 4px", motion: "排序箭头旋转 + 勾选弹跳", status: "新增", statusTone: "tertiary" },
-        { id: "4", tag: "<md-switch>", category: "选择控件", radius: "9999px", motion: "按压拉伸 + 滑块回弹", status: "稳定", statusTone: "primary" },
-        { id: "5", tag: "<md-image>", category: "媒体容器", radius: "12px", motion: "Slow Spatial 缩放渐显", status: "新增", statusTone: "tertiary" },
-        { id: "6", tag: "<md-dialog>", category: "浮层反馈", radius: "20px", motion: "两段式弹性缩放进出场", status: "稳定", statusTone: "primary" },
-      ],
-    };
+  const tableColumns = [
+    { key: "tag", label: "组件标签", type: "code", sortable: true },
+    { key: "category", label: "分类", sortable: true },
+    { key: "radius", label: "默认圆角", sortable: true },
+    { key: "motion", label: "物理动效" },
+    { key: "status", label: "状态", type: "badge", sortable: true },
+  ];
+  const allTableRows = [
+    { id: "1", tag: "<md-button>", category: "基础控件", radius: "8px", motion: "Fast Spatial 弹簧回弹", status: "稳定", statusTone: "primary" },
+    { id: "2", tag: "<md-tabs>", category: "导航切换", radius: "12px / 8px", motion: "Default Spatial 滑动指示块", status: "稳定", statusTone: "secondary" },
+    { id: "3", tag: "<md-table>", category: "数据展示", radius: "16px / 4px", motion: "排序箭头旋转 + 勾选弹跳", status: "稳定", statusTone: "primary" },
+    { id: "4", tag: "<md-search-bar>", category: "搜索输入", radius: "12px / 8px", motion: "清除按钮弹簧弹出", status: "新增", statusTone: "tertiary" },
+    { id: "5", tag: "<md-drawer>", category: "侧边抽屉", radius: "20px", motion: "Default Spatial 侧滑进出场", status: "新增", statusTone: "tertiary" },
+    { id: "6", tag: "<md-loading-indicator>", category: "加载反馈", radius: "9999px", motion: "持续旋转 + 8 形态液态弹簧切换", status: "新增", statusTone: "tertiary" },
+    { id: "7", tag: "<md-switch>", category: "选择控件", radius: "9999px", motion: "按压拉伸 + 滑块回弹", status: "稳定", statusTone: "primary" },
+    { id: "8", tag: "<md-image>", category: "媒体容器", radius: "12px", motion: "Slow Spatial 缩放渐显", status: "稳定", statusTone: "secondary" },
+    { id: "9", tag: "<md-dialog>", category: "浮层反馈", radius: "20px", motion: "两段式弹性缩放进出场", status: "稳定", statusTone: "primary" },
+  ];
 
+  // Liquid Morphing Loading Indicator Controls
+  const demoLoaders = [
+    document.getElementById("demo-loader-main"),
+    ...document.querySelectorAll(".demo-loader-sync"),
+  ].filter(Boolean);
+
+  document.getElementById("loader-speed-picker")?.addEventListener("change", (e) => {
+    const speed = e.detail.value;
+    demoLoaders.forEach((el) => el.setAttribute("speed", speed));
+  });
+
+  document.getElementById("btn-toggle-loader")?.addEventListener("click", () => {
+    const main = demoLoaders[0];
+    if (!main) return;
+    const willPause = !main.hasAttribute("paused");
+    demoLoaders.forEach((el) => {
+      if (willPause) el.setAttribute("paused", "");
+      else el.removeAttribute("paused");
+    });
+    showSnackbar(willPause ? "已暂停液态加载动画" : "已恢复液态加载动画");
+  });
+
+  if (demoTable) {
+    demoTable.data = { columns: tableColumns, rows: allTableRows };
     demoTable.addEventListener("selection-change", (e) => {
       if (e.detail.count > 0) {
         showSnackbar(`表格已选中 ${e.detail.count} 项组件`);
       }
     });
   }
+
+  const searchBar = document.getElementById("demo-search-bar");
+  const searchStatus = document.getElementById("search-status");
+  if (searchBar && demoTable) {
+    const applyFilter = (query) => {
+      const q = String(query || "").trim().toLowerCase();
+      const filtered = q
+        ? allTableRows.filter(
+            (r) =>
+              r.tag.toLowerCase().includes(q) ||
+              r.category.toLowerCase().includes(q) ||
+              r.motion.toLowerCase().includes(q)
+          )
+        : allTableRows;
+      demoTable.data = { columns: tableColumns, rows: filtered };
+      if (searchStatus) {
+        searchStatus.textContent = q ? `搜索 “${query}”：匹配到 ${filtered.length} 个组件` : "输入关键词可实时筛选下方表格数据，点击清除按钮或按 Esc 清空。";
+      }
+    };
+
+    searchBar.addEventListener("input", (e) => applyFilter(e.detail?.value ?? ""));
+    searchBar.addEventListener("search", (e) => showSnackbar(`已搜索：${e.detail?.value || "全部组件"}`));
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchBar.focus();
+      }
+    });
+  }
+
+  // Side Drawer Triggers
+  const drawerRight = document.getElementById("drawer-right");
+  const drawerLeft = document.getElementById("drawer-left");
+  document.getElementById("btn-open-drawer-right")?.addEventListener("click", () => drawerRight?.show());
+  document.getElementById("btn-open-drawer-left")?.addEventListener("click", () => drawerLeft?.show());
+  document.getElementById("drawer-right-cancel")?.addEventListener("click", () => drawerRight?.close());
+  document.getElementById("drawer-right-save")?.addEventListener("click", () => {
+    drawerRight?.close();
+    showSnackbar("已保存侧边抽屉配置");
+  });
+  document.getElementById("drawer-left-close")?.addEventListener("click", () => drawerLeft?.close());
+  ["drawer-nav-home", "drawer-nav-components", "drawer-nav-theming"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("click", () => drawerLeft?.close());
+  });
 
   // Framework Switcher
   const fwSnippets = {

@@ -16,6 +16,9 @@ export { MdDialog } from "./components/md-dialog.js";
 export { MdSnackbar, showSnackbar } from "./components/md-snackbar.js";
 export { MdImage } from "./components/md-image.js";
 export { MdTable } from "./components/md-table.js";
+export { MdSearchBar } from "./components/md-search-bar.js";
+export { MdDrawer } from "./components/md-drawer.js";
+export { MdLoadingIndicator } from "./components/md-loading-indicator.js";
 
 export {
   M3_SCHEMES,
