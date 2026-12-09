@@ -85,4 +85,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           TAG="${{ inputs.dist_tag || 'latest' }}"
-          npm publish --access public --provenance --tag "$TAG"
+          PROVENANCE_FLAG=""
+          if [ "${{ github.event.repository.private }}" = "false" ]; then
+            PROVENANCE_FLAG="--provenance"
+          fi
+          npm publish --access public $PROVENANCE_FLAG --tag "$TAG"
