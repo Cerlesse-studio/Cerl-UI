@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" fill="none">
+  <defs>
+    <pattern id="cerlui-rings" width="180" height="120" patternUnits="userSpaceOnUse">
+      <g stroke="#6750A4" stroke-width="1.6" opacity="0.14" fill="none">
+        <circle cx="30" cy="30" r="24"/>
+        <circle cx="30" cy="30" r="16"/>
+        <circle cx="30" cy="30" r="8"/>
+        <circle cx="150" cy="30" r="24" stroke-dasharray="4 4"/>
+        <circle cx="150" cy="30" r="16" stroke-dasharray="3 4"/>
+        <circle cx="90" cy="90" r="24"/>
+        <circle cx="90" cy="90" r="16"/>
+        <circle cx="30" cy="90" r="24" stroke-dasharray="2 4"/>
+      </g>
+      <g fill="#6750A4" opacity="0.09">
+        <path d="M66 6 A24 24 0 0 0 114 6 Z"/>
+        <path d="M126 90 A24 24 0 0 1 174 90 Z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1200" height="280" rx="20" fill="#F3EDF7"/>
+  <rect width="1200" height="280" rx="20" fill="url(#cerlui-rings)"/>
+  <rect x="64" y="88" width="104" height="104" rx="16" fill="#EADDFF"/>
+  <text x="116" y="153" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="700" fill="#21005D">CL</text>
+  <text x="200" y="138" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5" fill="#1D1B20">cerlui</text>
+  <text x="200" y="178" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="500" fill="#49454F">Universal Web Components UI · Spring Physics · Dynamic Tonal Themes &amp; Geometric Textures</text>
+  <rect x="936" y="114" width="200" height="52" rx="8" fill="#6750A4"/>
+  <text x="1036" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#FFFFFF">npm i cerlui-kit</text>
+</svg>
