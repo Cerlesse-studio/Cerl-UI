@@ -146,9 +146,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Framework Switcher
   const fwSnippets = {
     vanilla: {
-      cmd: "npm install cerlui",
-      code: `import "cerlui/tokens.css";
-import { applyTheme, applyPattern, showSnackbar } from "cerlui";
+      cmd: "npm install @polonium-salts/cerlui",
+      code: `import "@polonium-salts/cerlui/tokens.css";
+import { applyTheme, applyPattern, showSnackbar } from "@polonium-salts/cerlui";
 
 applyTheme("baseline", "light");
 applyPattern("concentric");
@@ -157,9 +157,9 @@ document.querySelector("md-button").addEventListener("click", () => {
 });`,
     },
     react: {
-      cmd: "npm install cerlui",
-      code: `import "cerlui/tokens.css";
-import { showSnackbar } from "cerlui/react";
+      cmd: "npm install @polonium-salts/cerlui",
+      code: `import "@polonium-salts/cerlui/tokens.css";
+import { showSnackbar } from "@polonium-salts/cerlui/react";
 
 export function CerluiForm() {
   return (
@@ -173,10 +173,10 @@ export function CerluiForm() {
 }`,
     },
     vue: {
-      cmd: "npm install cerlui",
+      cmd: "npm install @polonium-salts/cerlui",
       code: `// main.js
-import "cerlui/tokens.css";
-import { CerluiPlugin } from "cerlui/vue";
+import "@polonium-salts/cerlui/tokens.css";
+import { CerluiPlugin } from "@polonium-salts/cerlui/vue";
 app.use(CerluiPlugin, { scheme: "baseline", mode: "light" });
 
 // App.vue

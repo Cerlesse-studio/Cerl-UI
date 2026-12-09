@@ -3,6 +3,11 @@ name: Publish cerlui to npm
 on:
   workflow_dispatch:
     inputs:
+      package_name:
+        description: "npm 包名（留空则使用 package.json 中的 @polonium-salts/cerlui）"
+        required: false
+        default: ""
+        type: string
       version_bump:
         description: "版本升级方式 (none 表示直接发布当前 package.json 版本)"
         required: true
@@ -51,6 +56,12 @@ jobs:
             exit 1
           fi
 
+      - name: Apply custom package name (optional)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.package_name != '' }}
+        run: |
+          npm pkg set name="${{ inputs.package_name }}"
+          echo "Publishing as custom package name: ${{ inputs.package_name }}"
+
       - name: Validate JS module syntax
         run: |
           for f in src/*.js src/*/*.js; do
@@ -69,7 +80,7 @@ jobs:
       - name: Preview package tarball
         run: npm pack --dry-run
 
-      - name: Publish to npm
+      - name: Publish to npm (auto-creates package on first publish)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
