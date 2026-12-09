@@ -87,6 +87,8 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          npm pkg set repository.url="https://github.com/${{ github.repository }}.git"
+          npm pkg set homepage="https://github.com/${{ github.repository }}#readme"
           TAG="${{ inputs.dist_tag || 'latest' }}"
           PROVENANCE_FLAG=""
           if [ "${{ github.event.repository.private }}" = "false" ]; then
