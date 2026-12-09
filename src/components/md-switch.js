@@ -1,6 +1,6 @@
 /**
  * <md-switch checked disabled aria-label="...">
- * Cerlesse rounded-rectangle switch (8px track + 5px rounded-square sliding thumb).
+ * M3 Expressive Switch: capsule track + thumb stretch-on-press + fast-spatial spring glide + checkmark pop.
  */
 export class MdSwitch extends HTMLElement {
   static get observedAttributes() {
@@ -44,12 +44,12 @@ export class MdSwitch extends HTMLElement {
           position: relative;
           width: 48px;
           height: 28px;
-          border-radius: 8px;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
           background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
           border: none;
           cursor: pointer;
           padding: 0;
-          transition: background-color 0.2s;
+          transition: background-color var(--md-sys-motion-duration-default-effects, 220ms) var(--md-sys-motion-spring-default-effects, ease);
         }
         .track:focus-visible {
           outline: 2px solid var(--md-sys-color-primary, #6750a4);
@@ -59,33 +59,49 @@ export class MdSwitch extends HTMLElement {
         .thumb {
           position: absolute;
           top: 50%;
-          left: 5px;
-          width: 18px;
-          height: 18px;
-          transform: translateY(-50%);
-          border-radius: 5px;
+          left: 4px;
+          width: 20px;
+          height: 20px;
+          transform: translateY(-50%) scale(0.9);
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
           background-color: var(--md-sys-color-outline, #79747e);
           border: none;
           display: grid;
           place-items: center;
-          transition: left 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s;
+          will-change: transform, left, width;
+          transition:
+            left var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            width var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
+        }
+        .track:active .thumb {
+          width: 24px;
+        }
+        .track[aria-checked="true"]:active .thumb {
+          left: 20px;
         }
         .thumb svg {
           width: 12px;
           height: 12px;
           opacity: 0;
-          transition: opacity 0.15s;
+          transform: scale(0.4) rotate(-25deg);
+          transition:
+            opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease,
+            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
         }
         .track[aria-checked="true"] {
           background-color: var(--md-sys-color-primary, #6750a4);
         }
         .track[aria-checked="true"] .thumb {
-          left: 25px;
+          left: 24px;
+          transform: translateY(-50%) scale(1);
           background-color: var(--md-sys-color-on-primary, #ffffff);
         }
         .track[aria-checked="true"] .thumb svg {
           opacity: 1;
-          color: var(--md-sys-color-primary, #0b57d0);
+          transform: scale(1) rotate(0deg);
+          color: var(--md-sys-color-primary, #6750a4);
         }
       </style>
       <button

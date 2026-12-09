@@ -71,17 +71,17 @@ export class MdTextField extends HTMLElement {
           font-family: var(--md-sys-typescale-plain-font, inherit);
           font-size: 0.94rem;
           color: var(--md-sys-color-on-surface, #1f1f1f);
-          border-radius: var(--md-sys-shape-corner-medium, 10px);
+          border-radius: var(--md-sys-shape-corner-medium, 8px);
           border: var(--md-sys-stroke-width, 1px) solid var(--md-sys-stroke-subtle, rgba(196, 199, 197, 0.55));
           outline: none;
           transition: border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
         }
         .filled .input {
-          background-color: var(--md-sys-color-surface-container-high, #e9eef6);
+          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
         }
         .outlined .input {
-          background-color: var(--md-sys-color-surface, #ffffff);
-          border-color: var(--md-sys-stroke-medium, rgba(116, 119, 117, 0.35));
+          background-color: var(--md-sys-color-surface-container-lowest, #ffffff);
+          border-color: var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
         }
         .input:focus {
           border-color: color-mix(in srgb, var(--md-sys-color-primary, #0b57d0) 70%, transparent);

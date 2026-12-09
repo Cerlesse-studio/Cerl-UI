@@ -262,10 +262,27 @@ const TOKEN_MAP = {
   inversePrimary: "--md-sys-color-inverse-primary",
 };
 
+export const M3_PATTERNS = {
+  concentric: { name: "同心圆环", cssVar: "var(--md-sys-pattern-concentric)" },
+  arcs: { name: "几何半圆", cssVar: "var(--md-sys-pattern-arcs)" },
+  waves: { name: "波浪律动", cssVar: "var(--md-sys-pattern-waves)" },
+  diamonds: { name: "菱格星阵", cssVar: "var(--md-sys-pattern-diamonds)" },
+  capsules: { name: "胶囊节拍", cssVar: "var(--md-sys-pattern-capsules)" },
+};
+
 let activeSchemeKey = "baseline";
+let activePatternKey = "concentric";
 
 export function getColorMode(target = document.documentElement) {
   return target.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
+export function applyPattern(patternKey = activePatternKey, target = document.documentElement) {
+  const key = patternKey in M3_PATTERNS ? patternKey : "concentric";
+  activePatternKey = key;
+  target.style.setProperty("--md-sys-pattern-active", M3_PATTERNS[key].cssVar);
+  window.dispatchEvent(new CustomEvent("md-pattern-change", { detail: { pattern: key } }));
+  return key;
 }
 
 export function applyTheme(schemeKey = activeSchemeKey, mode = getColorMode(), target = document.documentElement) {
@@ -281,10 +298,13 @@ export function applyTheme(schemeKey = activeSchemeKey, mode = getColorMode(), t
       target.style.setProperty(cssVar, palette[key]);
     }
   });
+  if (palette.primary) {
+    target.style.setProperty("--md-sys-pattern-color", palette.primary);
+  }
 
   window.dispatchEvent(
     new CustomEvent("md-theme-change", {
-      detail: { scheme: activeSchemeKey, mode: resolvedMode, palette },
+      detail: { scheme: activeSchemeKey, mode: resolvedMode, palette, pattern: activePatternKey },
     })
   );
 

@@ -16,13 +16,13 @@ export class MdSnackbar extends HTMLElement {
           position: fixed;
           bottom: 24px;
           left: 50%;
-          transform: translateX(-50%) translateY(96px);
-          background-color: var(--md-sys-color-inverse-surface, #303030);
-          color: var(--md-sys-color-inverse-on-surface, #f2f2f2);
+          transform: translateX(-50%) translateY(84px) scale(0.92);
+          background-color: var(--md-sys-color-inverse-surface, #322f35);
+          color: var(--md-sys-color-inverse-on-surface, #f5eff7);
           padding: 12px 16px 12px 18px;
-          border-radius: var(--md-sys-shape-corner-medium, 10px);
-          border: 1px solid color-mix(in srgb, var(--md-sys-color-inverse-on-surface, #f2f2f2) 12%, transparent);
-          border-left: 3px solid color-mix(in srgb, var(--md-sys-color-inverse-primary, #a8c7fa) 80%, transparent);
+          border-radius: var(--md-sys-shape-corner-medium, 8px);
+          border: 1px solid color-mix(in srgb, var(--md-sys-color-inverse-on-surface, #f5eff7) 12%, transparent);
+          border-left: 3px solid color-mix(in srgb, var(--md-sys-color-inverse-primary, #d0bcff) 80%, transparent);
           min-width: 300px;
           max-width: calc(100vw - 32px);
           box-shadow: var(--md-sys-elevation-3);
@@ -35,10 +35,13 @@ export class MdSnackbar extends HTMLElement {
           z-index: 350;
           opacity: 0;
           pointer-events: none;
-          transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms ease;
+          will-change: transform, opacity;
+          transition:
+            transform var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            opacity var(--md-sys-motion-duration-default-effects, 220ms) var(--md-sys-motion-spring-default-effects, ease);
         }
         .bar.show {
-          transform: translateX(-50%) translateY(0);
+          transform: translateX(-50%) translateY(0) scale(1);
           opacity: 1;
           pointer-events: auto;
         }
@@ -50,7 +53,7 @@ export class MdSnackbar extends HTMLElement {
           font-size: 0.82rem;
           cursor: pointer;
           padding: 4px 10px;
-          border-radius: 6px;
+          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
         }
         @media (max-width: 768px) {
           .bar { bottom: 88px; }

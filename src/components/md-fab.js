@@ -60,7 +60,7 @@ export class MdFab extends HTMLElement {
           height: 46px;
           min-width: 46px;
           padding: ${label ? "0 18px 0 14px" : "0 14px"};
-          border-radius: var(--md-sys-shape-corner-medium, 10px);
+          border-radius: var(--md-sys-shape-corner-medium, 8px);
           border: none;
           background-color: ${bg};
           color: ${fg};
@@ -73,14 +73,23 @@ export class MdFab extends HTMLElement {
           font-size: 0.88rem;
           font-weight: 600;
           cursor: pointer;
-          transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.16s;
+          will-change: transform;
+          transition:
+            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
+        }
+        .fab svg {
+          transition: transform var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
         }
         .fab:hover {
-          transform: translateY(-1px);
+          transform: translateY(-2px) scale(1.02);
           box-shadow: var(--md-sys-elevation-2);
         }
+        .fab:hover svg {
+          transform: rotate(90deg);
+        }
         .fab:active {
-          transform: translateY(1px);
+          transform: translateY(1px) scale(0.95);
           box-shadow: var(--md-sys-elevation-1);
         }
         .fab[disabled] { opacity: 0.38; pointer-events: none; }

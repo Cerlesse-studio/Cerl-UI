@@ -76,10 +76,13 @@ export class MdSlider extends HTMLElement {
           background: var(--md-sys-color-primary, #6750a4);
           border: none;
           cursor: pointer;
-          transition: transform 0.14s;
+          transition: transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
         }
         input[type="range"]::-webkit-slider-thumb:hover {
-          transform: scale(1.06);
+          transform: scale(1.1);
+        }
+        input[type="range"]:active::-webkit-slider-thumb {
+          transform: scaleX(0.88) scaleY(1.18);
         }
         input[type="range"]::-moz-range-thumb {
           width: 14px;
@@ -88,6 +91,7 @@ export class MdSlider extends HTMLElement {
           background: var(--md-sys-color-primary, #6750a4);
           border: none;
           cursor: pointer;
+          transition: transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
         }
       </style>
       ${label ? `<div class="header"><span class="label">${label}</span><span class="val">${value}%</span></div>` : ""}

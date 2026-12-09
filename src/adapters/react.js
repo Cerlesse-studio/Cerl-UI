@@ -1,6 +1,6 @@
 /**
- * @cerlesse/material-ui — React Integration Helper
- * Registers all M3 Web Components and provides a tiny event-binding helper for React 18/19.
+ * cerlui — React Integration Helper
+ * Registers all Web Components and provides a tiny event-binding helper for React 18/19.
  */
 
 import "../index.js";
@@ -17,10 +17,14 @@ export function bindCustomEvents(ref, handlers = {}) {
 
 export {
   M3_SCHEMES,
+  M3_PATTERNS,
+  M3_SPRINGS,
   applyTheme,
+  applyPattern,
   getColorMode,
   setColorMode,
   toggleColorMode,
   exportThemeCSS,
   showSnackbar,
+  animateSpring,
 } from "../index.js";

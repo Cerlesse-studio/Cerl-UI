@@ -54,16 +54,23 @@ export class MdChip extends HTMLElement {
           padding: 0 12px;
           border-radius: var(--md-sys-shape-corner-small, 6px);
           border: none;
-          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
           color: var(--md-sys-color-on-surface-variant, #49454f);
           font-family: var(--md-sys-typescale-plain-font, inherit);
           font-size: 0.83rem;
           font-weight: 500;
           cursor: pointer;
-          transition: background-color 0.18s, color 0.18s;
+          will-change: transform;
+          transition:
+            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease),
+            color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
         }
         .chip:hover {
-          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) 10%, var(--md-sys-color-surface-container-highest, #e6e0e9));
+        }
+        .chip:active {
+          transform: scale(0.95);
         }
         .chip.selected {
           background-color: var(--md-sys-color-secondary-container, #e8def8);
@@ -79,13 +86,20 @@ export class MdChip extends HTMLElement {
           place-items: center;
           font-size: 9px;
           line-height: 1;
-          transition: background-color 0.18s;
+          transition:
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
+            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
         }
         .chip.selected .box {
           background-color: var(--md-sys-color-primary, #6750a4);
           color: var(--md-sys-color-on-primary, #ffffff);
+          transform: scale(1.08);
         }
-        .chip:not(.selected) .box-mark { opacity: 0; }
+        .box-mark {
+          display: inline-block;
+          transition: transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)), opacity 140ms ease;
+        }
+        .chip:not(.selected) .box-mark { opacity: 0; transform: scale(0.3); }
         .chip[disabled] { opacity: 0.38; pointer-events: none; }
         ${RIPPLE_STYLES}
       </style>

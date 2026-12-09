@@ -1,7 +1,7 @@
 {
-  "name": "@cerlesse/material-ui",
+  "name": "cerlui",
   "version": "1.0.0",
-  "description": "Cerlesse Material-UI — 遵循 Google Material Design 3 (M3) 规范的通用性现代化 Web Components UI 组件库，支持原生 JS、React、Vue 3 与所有现代框架。",
+  "description": "cerlui — 通用性现代化 Web Components UI 组件库，内置物理弹簧动效、动态色彩与几何纹理系统，支持原生 JS、React、Vue 3 与所有现代框架。",
   "type": "module",
   "main": "./src/index.js",
   "module": "./src/index.js",
@@ -18,11 +18,11 @@
     "README.md"
   ],
   "keywords": [
-    "material-design-3",
-    "material-you",
+    "cerlui",
     "web-components",
     "ui-library",
     "design-tokens",
+    "spring-physics",
     "vanilla-js",
     "react",
     "vue"

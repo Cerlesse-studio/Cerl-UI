@@ -1,6 +1,6 @@
 /**
- * @cerlesse/material-ui — Main Entry Point
- * Registers all Material Design 3 Web Components and exports classes & theme utilities.
+ * cerlui — Main Entry Point
+ * Registers all Web Components and exports classes, theme, pattern & spring physics utilities.
  */
 
 export { MdButton } from "./components/md-button.js";
@@ -10,16 +10,22 @@ export { MdSwitch } from "./components/md-switch.js";
 export { MdTextField } from "./components/md-text-field.js";
 export { MdChip } from "./components/md-chip.js";
 export { MdSegmentedButton, MdSegmentedOption } from "./components/md-segmented-button.js";
-export { MdTabs, MdTab } from "./components/md-tabs.js";
+export { MdTabs, MdTab, MdTabPanel } from "./components/md-tabs.js";
 export { MdSlider } from "./components/md-slider.js";
 export { MdDialog } from "./components/md-dialog.js";
 export { MdSnackbar, showSnackbar } from "./components/md-snackbar.js";
+export { MdImage } from "./components/md-image.js";
+export { MdTable } from "./components/md-table.js";
 
 export {
   M3_SCHEMES,
+  M3_PATTERNS,
   applyTheme,
+  applyPattern,
   getColorMode,
   setColorMode,
   toggleColorMode,
   exportThemeCSS,
 } from "./theme/theme.js";
+
+export { M3_SPRINGS, animateSpring, prefersReducedMotion } from "./utils/motion.js";

@@ -34,7 +34,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   left: 0;
   bottom: 0;
   width: var(--rail-width);
-  background-color: var(--md-sys-color-surface-container-low);
+  background-color: var(--md-sys-color-surface-container);
   border-right: var(--md-sys-stroke-width) solid var(--md-sys-stroke-subtle);
   display: flex;
   flex-direction: column;
@@ -58,10 +58,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 700;
   font-size: 1.15rem;
   margin-bottom: 8px;
-  transition: transform 0.16s, background-color 0.2s;
+  transition:
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects);
 }
 
-.rail-brand:hover { transform: translateY(-1px); }
+.rail-brand:hover { transform: translateY(-2px) scale(1.04); }
+.rail-brand:active { transform: scale(0.94); }
 
 .rail-nav {
   display: flex;
@@ -83,10 +86,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   padding: 8px 6px;
   border-radius: var(--md-sys-shape-corner-medium);
   border: none;
+  background-color: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface-variant);
   font-size: 0.75rem;
   font-weight: 500;
-  transition: background-color 0.18s, color 0.18s;
+  transition:
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects),
+    color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects);
 }
 
 .rail-indicator {
@@ -95,8 +102,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .rail-item:hover {
-  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+  background-color: var(--md-sys-color-surface-container-highest);
   color: var(--md-sys-color-on-surface);
+  transform: translateY(-1px);
+}
+
+.rail-item:active {
+  transform: scale(0.94);
 }
 
 .rail-item.active {
@@ -114,11 +126,17 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--md-sys-color-on-secondary-container);
   display: inline-grid;
   place-items: center;
-  transition: transform 0.14s, background-color 0.18s;
+  transition:
+    transform var(--md-sys-motion-duration-fast-spatial) var(--md-sys-motion-spring-fast-spatial),
+    background-color var(--md-sys-motion-duration-fast-effects) var(--md-sys-motion-spring-fast-effects);
 }
 
 .m3-icon-btn-tonal:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px) rotate(12deg);
+}
+
+.m3-icon-btn-tonal:active {
+  transform: scale(0.92) rotate(-8deg);
 }
 
 /* Main Content */
@@ -139,6 +157,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 
 /* Hero Banner */
 .m3-hero {
+  position: relative;
+  overflow: hidden;
   background-color: var(--md-sys-color-surface-container);
   border: var(--md-sys-stroke-width) solid var(--md-sys-stroke-subtle);
   border-radius: var(--md-sys-shape-corner-extra-large);
@@ -147,6 +167,26 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   grid-template-columns: 1.15fr 0.85fr;
   gap: 40px;
   align-items: center;
+}
+
+.m3-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--md-sys-pattern-color);
+  opacity: 0.08;
+  -webkit-mask-image: var(--md-sys-pattern-active);
+  mask-image: var(--md-sys-pattern-active);
+  -webkit-mask-size: 210px 140px;
+  mask-size: 210px 140px;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-color 0.25s ease;
+}
+
+.m3-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .m3-hero-eyebrow {
@@ -213,6 +253,8 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .m3-shape-tile {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 1.35;
   display: flex;
   flex-direction: column;
@@ -222,6 +264,20 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 600;
   border-radius: 12px;
   border: none;
+}
+
+.m3-shape-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0.16;
+  -webkit-mask-image: var(--md-sys-pattern-active);
+  mask-image: var(--md-sys-pattern-active);
+  -webkit-mask-size: 135px 90px;
+  mask-size: 135px 90px;
+  pointer-events: none;
+  transition: background-color 0.25s ease;
 }
 
 .m3-shape-primary {
@@ -236,9 +292,19 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   justify-content: center;
 }
 
+.m3-shape-secondary::before {
+  -webkit-mask-image: var(--md-sys-pattern-arcs);
+  mask-image: var(--md-sys-pattern-arcs);
+}
+
 .m3-shape-tertiary {
   background-color: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
+}
+
+.m3-shape-tertiary::before {
+  -webkit-mask-image: var(--md-sys-pattern-diamonds);
+  mask-image: var(--md-sys-pattern-diamonds);
 }
 
 /* Sections & Grids */
@@ -285,7 +351,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   background-color: var(--md-sys-color-surface-container-high);
   border: none;
   padding: 4px 10px;
-  border-radius: var(--md-sys-shape-corner-small);
+  border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
 .m3-row {
@@ -323,10 +389,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .m3-seed-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 8px;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
   border-radius: var(--md-sys-shape-corner-medium);
-  background-color: var(--md-sys-color-surface-container-high);
+  background-color: var(--md-sys-color-surface-container-highest);
   border: none;
   font-size: 0.85rem;
   font-weight: 500;
@@ -334,7 +400,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .m3-seed-btn:hover {
-  background-color: var(--md-sys-color-surface-container-highest);
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, var(--md-sys-color-surface-container-highest));
 }
 
 .m3-seed-btn.active {
@@ -343,7 +409,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-weight: 600;
 }
 
-.m3-seed-dot { width: 22px; height: 22px; border-radius: 5px; }
+.m3-seed-dot { width: 24px; height: 24px; border-radius: var(--md-sys-shape-corner-extra-small); }
 
 .m3-roles-grid {
   display: grid;
@@ -353,7 +419,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 
 .m3-role-chip {
-  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
   border: none;
   padding: 14px;
   display: flex;
@@ -362,6 +430,40 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   min-height: 76px;
   font-size: 0.78rem;
   font-weight: 600;
+}
+
+.m3-role-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0.15;
+  -webkit-mask-image: var(--md-sys-pattern-active);
+  mask-image: var(--md-sys-pattern-active);
+  -webkit-mask-size: 135px 90px;
+  mask-size: 135px 90px;
+  pointer-events: none;
+  transition: background-color 0.25s ease;
+}
+
+.m3-role-chip:nth-child(2)::before {
+  -webkit-mask-image: var(--md-sys-pattern-waves);
+  mask-image: var(--md-sys-pattern-waves);
+}
+
+.m3-role-chip:nth-child(3)::before {
+  -webkit-mask-image: var(--md-sys-pattern-diamonds);
+  mask-image: var(--md-sys-pattern-diamonds);
+}
+
+.m3-role-chip:nth-child(4)::before {
+  -webkit-mask-image: var(--md-sys-pattern-capsules);
+  mask-image: var(--md-sys-pattern-capsules);
+}
+
+.m3-role-chip span {
+  position: relative;
+  z-index: 1;
 }
 
 .m3-role-chip span:last-child {

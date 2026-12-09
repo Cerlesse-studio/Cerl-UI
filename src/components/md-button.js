@@ -46,7 +46,7 @@ export class MdButton extends HTMLElement {
           min-height: ${isVertical ? "56px" : size === "lg" ? "46px" : "38px"};
           min-width: ${isVertical ? "64px" : "auto"};
           padding: ${isVertical ? "8px 12px" : `0 ${variant === "text" ? "14px" : size === "lg" ? "24px" : "20px"}`};
-          border-radius: var(--md-sys-shape-corner-medium, 10px);
+          border-radius: var(--md-sys-shape-corner-medium, 8px);
           border: var(--md-sys-stroke-width, 1.5px) solid transparent;
           background: none;
           font-family: var(--md-sys-typescale-brand-font, inherit);
@@ -56,7 +56,12 @@ export class MdButton extends HTMLElement {
           text-decoration: none;
           cursor: pointer;
           user-select: none;
-          transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.18s, background-color 0.18s, border-color 0.18s;
+          will-change: transform, border-radius;
+          transition:
+            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            border-radius var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
         }
         ::slotted(svg), ::slotted(img) {
           display: block;
@@ -68,11 +73,14 @@ export class MdButton extends HTMLElement {
           inset: 0;
           background-color: currentColor;
           opacity: 0;
-          transition: opacity 0.18s;
+          transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
           pointer-events: none;
         }
         .btn:hover::before { opacity: var(--md-sys-state-hover-opacity, 0.08); }
-        .btn:active { transform: translateY(1px); }
+        .btn:active {
+          transform: scale(0.96) translateY(1px);
+          border-radius: var(--md-sys-shape-corner-small, 6px);
+        }
         .btn:focus-visible {
           outline: 2px solid var(--md-sys-color-primary, #0b57d0);
           outline-offset: 2px;
@@ -96,17 +104,18 @@ export class MdButton extends HTMLElement {
           border: none;
         }
         .elevated {
-          background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+          background-color: var(--md-sys-color-surface-container-lowest, #ffffff);
           color: var(--md-sys-color-primary, #6750a4);
           border: none;
-          box-shadow: var(--md-sys-elevation-1);
+          box-shadow: var(--md-sys-elevation-2);
         }
         .outlined {
-          background-color: transparent;
+          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
           border: 1px solid var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
           color: var(--md-sys-color-primary, #6750a4);
         }
         .text {
+          background-color: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 9%, transparent);
           color: var(--md-sys-color-primary, #6750a4);
           border: none;
         }

@@ -49,18 +49,18 @@
   --md-sys-state-focus-opacity: 0.12;
   --md-sys-state-pressed-opacity: 0.12;
 
-  /* Shape & Stroke Scale (Cerlesse Delicate-Stroke Form Language) */
+  /* Shape & Stroke Scale (4px Grid + Concentric Nesting Rule) */
   --md-sys-stroke-width: 1px;
   --md-sys-stroke-subtle: color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
   --md-sys-stroke-medium: color-mix(in srgb, var(--md-sys-color-outline) 35%, transparent);
   --md-sys-stroke-accent: color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
   --md-sys-shape-corner-none: 0px;
-  --md-sys-shape-corner-extra-small: 4px;
-  --md-sys-shape-corner-small: 6px;
-  --md-sys-shape-corner-medium: 10px;
-  --md-sys-shape-corner-large: 14px;
-  --md-sys-shape-corner-extra-large: 18px;
-  --md-sys-shape-corner-full: 9999px;
+  --md-sys-shape-corner-extra-small: 4px;   /* 微小元素: 复选框、小标签、徽章 */
+  --md-sys-shape-corner-small: 6px;         /* 紧凑控件: 芯片、小型按钮 */
+  --md-sys-shape-corner-medium: 8px;        /* 常规控件: 按钮、输入框、Toast */
+  --md-sys-shape-corner-large: 16px;        /* 中等容器: 信息卡片、图片容器 */
+  --md-sys-shape-corner-extra-large: 20px;  /* 大型容器: 弹窗、大面积模块 */
+  --md-sys-shape-corner-full: 9999px;       /* 胶囊/全圆: 开关、头像 */
 
   /* Elevation Levels */
   --md-sys-elevation-0: none;
@@ -68,8 +68,32 @@
   --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.14), 0 2px 6px 2px rgba(0, 0, 0, 0.1);
   --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.16);
 
-  /* Motion */
+  /* M3 Expressive Physics Motion Tokens (Spatial = spring overshoot, Effects = critically damped) */
   --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-spring-fast-spatial: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017,
+    1.077 22.5%, 1.097 25.4%, 1.101 28.4%, 1.087 32.3%, 1.016 42.9%,
+    0.994 49.4%, 0.988 55.6%, 1.001 73.1%, 1
+  );
+  --md-sys-motion-spring-default-spatial: linear(
+    0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%,
+    0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%,
+    1.017 63.9%, 1.001 85.6%, 1
+  );
+  --md-sys-motion-spring-slow-spatial: linear(
+    0, 0.004, 0.016 3.2%, 0.065 6.8%, 0.398 20.5%, 0.642 29.8%, 0.818 39.2%,
+    0.928 48.6%, 0.985 57.5%, 1.009 66.8%, 1.012 75.2%, 1.002 91%, 1
+  );
+  --md-sys-motion-spring-fast-effects: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --md-sys-motion-spring-default-effects: cubic-bezier(0.34, 0.8, 0.34, 1);
+  --md-sys-motion-spring-slow-effects: cubic-bezier(0.34, 0.88, 0.34, 1);
+
+  --md-sys-motion-duration-fast-spatial: 340ms;
+  --md-sys-motion-duration-default-spatial: 460ms;
+  --md-sys-motion-duration-slow-spatial: 620ms;
+  --md-sys-motion-duration-fast-effects: 150ms;
+  --md-sys-motion-duration-default-effects: 220ms;
+  --md-sys-motion-duration-slow-effects: 320ms;
   --md-sys-motion-duration-short: 180ms;
   --md-sys-motion-duration-medium: 280ms;
 
@@ -77,6 +101,16 @@
   --md-sys-typescale-brand-font: "Google Sans", "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --md-sys-typescale-plain-font: "Roboto", "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --md-sys-typescale-mono-font: "Roboto Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometric Vector Texture Patterns (SVG Mask — Auto-syncs with Global Theme Color) */
+  --md-sys-pattern-concentric: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='30' cy='30' r='24'/%3E%3Ccircle cx='30' cy='30' r='16'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3Ccircle cx='150' cy='30' r='24' stroke-dasharray='4 4'/%3E%3Ccircle cx='150' cy='30' r='16' stroke-dasharray='3 4'/%3E%3Ccircle cx='150' cy='30' r='8' stroke-dasharray='2 3'/%3E%3Ccircle cx='90' cy='90' r='24'/%3E%3Ccircle cx='90' cy='90' r='16'/%3E%3Ccircle cx='90' cy='90' r='8'/%3E%3Ccircle cx='30' cy='90' r='24' stroke-dasharray='2 4'/%3E%3Ccircle cx='30' cy='90' r='16' stroke-dasharray='2 4'/%3E%3Ccircle cx='30' cy='90' r='8' stroke-dasharray='1.5 3'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Cpath d='M66 6 A24 24 0 0 0 114 6 Z' opacity='0.85'/%3E%3Cpath d='M66 34 A24 24 0 0 0 114 34 Z' opacity='0.45'/%3E%3Cpath d='M126 90 A24 24 0 0 1 174 90 Z' opacity='0.75'/%3E%3Cpath d='M126 116 A24 24 0 0 1 174 116 Z' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+  --md-sys-pattern-arcs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M0 60 A60 60 0 0 1 60 0'/%3E%3Cpath d='M0 44 A44 44 0 0 1 44 0' stroke-dasharray='4 4'/%3E%3Cpath d='M80 60 A60 60 0 0 0 140 0'/%3E%3Cpath d='M80 120 A60 60 0 0 1 140 60'/%3E%3Cpath d='M96 120 A44 44 0 0 1 140 76' stroke-dasharray='3 4'/%3E%3Cpath d='M20 120 A40 40 0 0 1 60 80'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Cpath d='M60 60 A26 26 0 0 1 112 60 Z' opacity='0.7'/%3E%3Cpath d='M60 60 A26 26 0 0 0 112 60 Z' opacity='0.3'/%3E%3Ccircle cx='28' cy='88' r='10' opacity='0.55'/%3E%3Ccircle cx='144' cy='24' r='8' opacity='0.75'/%3E%3C/g%3E%3C/svg%3E");
+  --md-sys-pattern-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100' viewBox='0 0 180 100'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M0 20 Q22.5 2 45 20 T90 20 T135 20 T180 20'/%3E%3Cpath d='M0 34 Q22.5 16 45 34 T90 34 T135 34 T180 34' stroke-dasharray='4 4'/%3E%3Cpath d='M0 68 Q22.5 50 45 68 T90 68 T135 68 T180 68'/%3E%3Cpath d='M0 82 Q22.5 64 45 82 T90 82 T135 82 T180 82' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Ccircle cx='45' cy='48' r='6' opacity='0.65'/%3E%3Ccircle cx='135' cy='48' r='10' opacity='0.35'/%3E%3Ccircle cx='90' cy='10' r='4' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+  --md-sys-pattern-diamonds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.7'%3E%3Cpolygon points='40,8 72,40 40,72 8,40'/%3E%3Cpolygon points='40,20 60,40 40,60 20,40'/%3E%3Cpolygon points='120,8 152,40 120,72 88,40' stroke-dasharray='4 4'/%3E%3Cpolygon points='120,20 140,40 120,60 100,40' stroke-dasharray='3 3'/%3E%3Cpolygon points='80,52 112,84 80,116 48,84'/%3E%3Cpolygon points='80,64 100,84 80,104 60,84' stroke-dasharray='2 4'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Cpolygon points='40,32 48,40 40,48 32,40' opacity='0.75'/%3E%3Cpolygon points='120,32 128,40 120,48 112,40' opacity='0.45'/%3E%3Cpolygon points='16,84 26,94 16,104 6,94' opacity='0.6'/%3E%3Cpolygon points='144,84 154,94 144,104 134,94' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+  --md-sys-pattern-capsules: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.8'%3E%3Crect x='12' y='14' width='52' height='22' rx='11'/%3E%3Crect x='18' y='20' width='40' height='10' rx='5' stroke-dasharray='3 3'/%3E%3Crect x='108' y='14' width='56' height='22' rx='11' stroke-dasharray='4 4'/%3E%3Crect x='56' y='52' width='68' height='22' rx='11'/%3E%3Crect x='12' y='88' width='64' height='20' rx='10' stroke-dasharray='3 4'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Crect x='76' y='18' width='20' height='14' rx='7' opacity='0.7'/%3E%3Crect x='136' y='54' width='32' height='18' rx='9' opacity='0.5'/%3E%3Crect x='90' y='88' width='44' height='20' rx='10' opacity='0.75'/%3E%3Ccircle cx='28' cy='63' r='8' opacity='0.45'/%3E%3Ccircle cx='154' cy='98' r='8' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+
+  --md-sys-pattern-active: var(--md-sys-pattern-concentric);
+  --md-sys-pattern-color: var(--md-sys-color-primary);
 }
 
 [data-theme="dark"] {
@@ -123,4 +157,15 @@
   --md-sys-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.45);
   --md-sys-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.5);
   --md-sys-elevation-3: 0 4px 10px 3px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-sys-motion-spring-fast-spatial: ease;
+    --md-sys-motion-spring-default-spatial: ease;
+    --md-sys-motion-spring-slow-spatial: ease;
+    --md-sys-motion-duration-fast-spatial: 120ms;
+    --md-sys-motion-duration-default-spatial: 160ms;
+    --md-sys-motion-duration-slow-spatial: 200ms;
+  }
 }

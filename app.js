@@ -1,5 +1,7 @@
 import {
   applyTheme,
+  applyPattern,
+  M3_PATTERNS,
   toggleColorMode,
   getColorMode,
   exportThemeCSS,
@@ -47,6 +49,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Global Geometric Texture Pattern Switcher
+  document.getElementById("pattern-picker")?.addEventListener("change", (e) => {
+    const key = applyPattern(e.detail.value);
+    showSnackbar(`已切换全局纹理：${M3_PATTERNS[key]?.name || key}`);
+  });
+
   // Navigation Rail Active State
   const railItems = document.querySelectorAll(".rail-item[data-nav]");
   railItems.forEach((item) => {
@@ -58,17 +66,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Hero & Workbench Demo Triggers
   document.getElementById("hero-fab")?.addEventListener("click", () => {
-    showSnackbar("已创建新的 M3 Web Component 模板");
+    showSnackbar("已创建新的 cerlui 组件模板");
   });
 
   document.getElementById("hero-apply-btn")?.addEventListener("click", () => {
-    showSnackbar("已应用 Material Design 3 预设");
+    showSnackbar("已应用 cerlui 主题预设");
   });
 
   // Tabs Demo
   const tabCopy = {
-    tokens: "严格遵循 Google Material Design 3 规范，所有组件均基于 --md-sys-color-* 表面层级与 tonal 色彩角色。",
-    motion: "采用 M3 Standard 缓动曲线 (cubic-bezier(0.2, 0, 0, 1)) 与状态层反馈，Shadow DOM 原生隔离样式。",
+    tokens: "遵循 cerlui 色彩角色与 4px 同心圆嵌套规范，所有组件均基于 --md-sys-color-* 表面层级。",
+    motion: "采用物理弹簧动效曲线与状态层反馈，Shadow DOM 原生隔离样式。",
     a11y: "内置完整 WAI-ARIA 语义、键盘交互与 Esc 弹窗关闭，默认满足 WCAG AA 可访问性标准。",
   };
 
@@ -85,31 +93,75 @@ document.addEventListener("DOMContentLoaded", () => {
     const css = exportThemeCSS();
     navigator.clipboard?.writeText(css);
     dialog?.close();
-    showSnackbar("已复制当前 M3 CSS Tokens 到剪贴板");
+    showSnackbar("已复制当前 cerlui CSS Tokens 到剪贴板");
   });
 
   document.getElementById("btn-trigger-snackbar")?.addEventListener("click", () => {
-    showSnackbar("已通过 showSnackbar() 触发 M3 反色通知条");
+    showSnackbar("已通过 showSnackbar() 触发 cerlui 反色通知条");
   });
+
+  // Image Radius Switcher
+  const demoImage = document.getElementById("demo-image");
+  const radiusLabels = {
+    sm: "微小圆角 (radius='sm' · 4px)",
+    md: "常规圆角 (radius='md' · 8px)",
+    lg: "默认圆角 (radius='lg' · 12px)",
+    xl: "容器圆角 (radius='xl' · 16px)",
+  };
+  document.getElementById("image-radius-picker")?.addEventListener("change", (e) => {
+    if (!demoImage) return;
+    const r = e.detail.value;
+    demoImage.setAttribute("radius", r);
+    demoImage.setAttribute("caption", `${radiusLabels[r] || r}，内置纯色调占位与渐显加载动效`);
+  });
+
+  // Data Table Demo
+  const demoTable = document.getElementById("demo-table");
+  if (demoTable) {
+    demoTable.data = {
+      columns: [
+        { key: "tag", label: "组件标签", type: "code", sortable: true },
+        { key: "category", label: "分类", sortable: true },
+        { key: "radius", label: "默认圆角", sortable: true },
+        { key: "motion", label: "物理动效" },
+        { key: "status", label: "状态", type: "badge", sortable: true },
+      ],
+      rows: [
+        { id: "1", tag: "<md-button>", category: "基础控件", radius: "8px", motion: "Fast Spatial 弹簧回弹", status: "稳定", statusTone: "primary" },
+        { id: "2", tag: "<md-tabs>", category: "导航切换", radius: "12px / 8px", motion: "Default Spatial 滑动指示块", status: "已升级", statusTone: "secondary" },
+        { id: "3", tag: "<md-table>", category: "数据展示", radius: "16px / 4px", motion: "排序箭头旋转 + 勾选弹跳", status: "新增", statusTone: "tertiary" },
+        { id: "4", tag: "<md-switch>", category: "选择控件", radius: "9999px", motion: "按压拉伸 + 滑块回弹", status: "稳定", statusTone: "primary" },
+        { id: "5", tag: "<md-image>", category: "媒体容器", radius: "12px", motion: "Slow Spatial 缩放渐显", status: "新增", statusTone: "tertiary" },
+        { id: "6", tag: "<md-dialog>", category: "浮层反馈", radius: "20px", motion: "两段式弹性缩放进出场", status: "稳定", statusTone: "primary" },
+      ],
+    };
+
+    demoTable.addEventListener("selection-change", (e) => {
+      if (e.detail.count > 0) {
+        showSnackbar(`表格已选中 ${e.detail.count} 项组件`);
+      }
+    });
+  }
 
   // Framework Switcher
   const fwSnippets = {
     vanilla: {
-      cmd: "npm install @cerlesse/material-ui",
-      code: `import "@cerlesse/material-ui/tokens.css";
-import { applyTheme, showSnackbar } from "@cerlesse/material-ui";
+      cmd: "npm install cerlui",
+      code: `import "cerlui/tokens.css";
+import { applyTheme, applyPattern, showSnackbar } from "cerlui";
 
-applyTheme("blue", "light");
+applyTheme("baseline", "light");
+applyPattern("concentric");
 document.querySelector("md-button").addEventListener("click", () => {
-  showSnackbar("原生 JS 直接调用 M3 组件");
+  showSnackbar("原生 JS 直接调用 cerlui 组件");
 });`,
     },
     react: {
-      cmd: "npm install @cerlesse/material-ui",
-      code: `import "@cerlesse/material-ui/tokens.css";
-import { showSnackbar } from "@cerlesse/material-ui/react";
+      cmd: "npm install cerlui",
+      code: `import "cerlui/tokens.css";
+import { showSnackbar } from "cerlui/react";
 
-export function MaterialForm() {
+export function CerluiForm() {
   return (
     <md-card variant="filled">
       <md-text-field variant="outlined" label="Workspace" />
@@ -121,23 +173,23 @@ export function MaterialForm() {
 }`,
     },
     vue: {
-      cmd: "npm install @cerlesse/material-ui",
+      cmd: "npm install cerlui",
       code: `// main.js
-import "@cerlesse/material-ui/tokens.css";
-import { CerlesseMaterialPlugin } from "@cerlesse/material-ui/vue";
-app.use(CerlesseMaterialPlugin, { scheme: "sage", mode: "light" });
+import "cerlui/tokens.css";
+import { CerluiPlugin } from "cerlui/vue";
+app.use(CerluiPlugin, { scheme: "baseline", mode: "light" });
 
 // App.vue
 <template>
-  <md-card variant="tonal">
+  <md-card variant="tonal" textured>
     <md-switch checked @change="onToggle" />
-    <md-button variant="tonal">应用 M3 主题</md-button>
+    <md-button variant="tonal">应用 cerlui 主题</md-button>
   </md-card>
 </template>`,
     },
     wc: {
       cmd: '<script type="module" src="./src/index.js"></script>',
-      code: `<!-- 零构建工具，直接在 HTML 中使用标准自定义元素 -->
+      code: `<!-- 零构建工具，直接在 HTML 中使用 cerlui 自定义元素 -->
 <md-card variant="elevated">
   <md-text-field variant="filled" label="Email"></md-text-field>
   <md-button variant="filled">Get Started</md-button>

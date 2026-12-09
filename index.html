@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cerlesse Material-UI — Google Material Design 3 通用组件库</title>
-  <meta name="description" content="遵循 Google Material Design 3 (M3) 规范的通用性现代化 Web Components UI 组件库，支持原生 JS、React、Vue 3 与所有现代框架。" />
+  <title>cerlui — 通用性现代化 Web Components 组件库</title>
+  <meta name="description" content="cerlui 通用性现代化 Web Components UI 组件库，支持原生 JS、React、Vue 3 与所有现代框架。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="m3-shell">
-    <!-- M3 Navigation Rail -->
+    <!-- Navigation Rail -->
     <aside class="m3-nav-rail" aria-label="主导航栏">
-      <a href="#home" class="rail-brand" title="Cerlesse Material-UI">M3</a>
+      <a href="#home" class="rail-brand" title="cerlui">CL</a>
 
       <nav class="rail-nav">
         <a href="#home" class="rail-item active" data-nav="home">
@@ -64,10 +64,10 @@
         <!-- Hero Banner -->
         <section id="home" class="m3-hero">
           <div>
-            <span class="m3-hero-eyebrow">Material Design 3 · Web Components</span>
-            <h1 class="m3-display-title">Material Design 3，原生驱动所有前端框架</h1>
+            <span class="m3-hero-eyebrow">cerlui · Universal Web Components</span>
+            <h1 class="m3-display-title">cerlui，原生驱动所有前端框架</h1>
             <p class="m3-hero-desc">
-              基于标准 Web Components 与 Google Material 3 色彩角色构建，零外部运行时依赖。本页面所有控件均直接由 <code>src/components/</code> 中的真实 <code>&lt;md-*&gt;</code> 组件渲染。
+              基于标准 Web Components、物理弹簧动效与动态色彩系统构建，零外部运行时依赖。本页面所有控件均直接由 <code>cerlui</code> 的真实组件渲染。
             </p>
 
             <div class="m3-hero-actions">
@@ -77,7 +77,7 @@
             </div>
 
             <div class="m3-install-pill">
-              <code id="m3-install-cmd">npm install @cerlesse/material-ui</code>
+              <code id="m3-install-cmd">npm install cerlui</code>
               <md-button id="btn-copy-install" variant="text">复制</md-button>
             </div>
           </div>
@@ -85,7 +85,7 @@
           <md-card variant="elevated">
             <div class="m3-hero-visual">
               <div class="m3-card-header" style="margin-bottom: 0;">
-                <span class="m3-card-title">Material You 实时预览</span>
+                <span class="m3-card-title">cerlui 实时预览</span>
                 <span class="m3-card-tag">Real &lt;md-*&gt;</span>
               </div>
 
@@ -118,7 +118,7 @@
         <section id="components" class="m3-section">
           <div class="m3-section-header">
             <h2 class="m3-headline">核心组件实验室</h2>
-            <p class="m3-supporting">以下所有交互控件均直接由 <code>@cerlesse/material-ui</code> 自定义元素渲染。</p>
+            <p class="m3-supporting">以下所有交互控件均直接由 <code>cerlui</code> 自定义元素渲染。</p>
           </div>
 
           <div class="m3-grid-2">
@@ -149,9 +149,9 @@
                 <span class="m3-card-tag">Filled / Outlined</span>
               </div>
               <div class="m3-stack">
-                <md-text-field variant="filled" label="Filled 文本输入框" value="Cerlesse Studio"></md-text-field>
-                <md-text-field variant="outlined" label="Outlined 邮箱地址" type="email" placeholder="design@cerlesse.studio"></md-text-field>
-                <md-slider min="0" max="100" value="72" label="连续滑块 (M3 Slider)"></md-slider>
+                <md-text-field variant="filled" label="Filled 文本输入框" value="cerlui Studio"></md-text-field>
+                <md-text-field variant="outlined" label="Outlined 邮箱地址" type="email" placeholder="hello@cerlui.dev"></md-text-field>
+                <md-slider min="0" max="100" value="72" label="连续滑块 (Slider)"></md-slider>
               </div>
             </md-card>
 
@@ -159,18 +159,40 @@
             <md-card variant="filled">
               <div class="m3-card-header">
                 <h3 class="m3-card-title">&lt;md-tabs&gt; &amp; &lt;md-chip&gt;</h3>
-                <span class="m3-card-tag">状态层反馈</span>
+                <span class="m3-card-tag">弹簧滑块 + 面板联动</span>
               </div>
               <md-tabs id="demo-tabs" style="margin-bottom: 16px;">
-                <md-tab value="tokens" active>Design Tokens</md-tab>
-                <md-tab value="motion">动效曲线</md-tab>
-                <md-tab value="a11y">无障碍</md-tab>
+                <md-tab value="tokens" active>
+                  <svg slot="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343"/></svg>
+                  Design Tokens
+                  <span slot="badge">3</span>
+                </md-tab>
+                <md-tab value="motion">
+                  <svg slot="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  物理弹簧
+                </md-tab>
+                <md-tab value="a11y">
+                  <svg slot="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  无障碍
+                </md-tab>
+                <md-tab-panel slot="panel" value="tokens" active>
+                  <p style="font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant);">
+                    遵循 cerlui 色彩角色与 4px 同心圆嵌套体系（外框 12px − 内边距 4px = 内项 8px）。
+                  </p>
+                </md-tab-panel>
+                <md-tab-panel slot="panel" value="motion">
+                  <p style="font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant);">
+                    选中滑块与面板切换均采用物理弹簧曲线，支持方向键左右切换与真实惯性回弹。
+                  </p>
+                </md-tab-panel>
+                <md-tab-panel slot="panel" value="a11y">
+                  <p style="font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant);">
+                    内置完整 WAI-ARIA <code>tablist</code> / <code>tab</code> / <code>tabpanel</code> 语义及 <code>prefers-reduced-motion</code> 降级。
+                  </p>
+                </md-tab-panel>
               </md-tabs>
-              <p id="m3-tab-text" style="font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 18px;">
-                严格遵循 Google Material Design 3 规范，所有组件均基于 --md-sys-color-* 表面层级与 tonal 色彩角色。
-              </p>
               <div class="m3-row">
-                <md-chip variant="filter" selected>Material You</md-chip>
+                <md-chip variant="filter" selected>cerlui</md-chip>
                 <md-chip variant="filter" selected>Web Components</md-chip>
                 <md-chip variant="filter">RTL 适配</md-chip>
                 <md-chip variant="filter">高对比度</md-chip>
@@ -186,21 +208,61 @@
               <div class="m3-list-row" style="padding-top: 0;">
                 <div>
                   <div style="font-weight: 500; font-size: 0.92rem;">自动同步系统深色模式</div>
-                  <div style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">M3 Switch（选中时滑块放大并显示对勾）</div>
+                  <div style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">Switch（按压拉伸 + 弹簧滑移 + 对勾弹入）</div>
                 </div>
                 <md-switch checked aria-label="自动同步系统深色模式"></md-switch>
               </div>
               <div class="m3-list-row" style="margin-bottom: 16px;">
                 <div>
                   <div style="font-weight: 500; font-size: 0.92rem;">启用状态层水波纹</div>
-                  <div style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">Hover 8% · Press 12%</div>
+                  <div style="font-size: 0.8rem; color: var(--md-sys-color-on-surface-variant);">按下扩散 · 按住保持 · 松开消散</div>
                 </div>
                 <md-switch aria-label="启用状态层水波纹"></md-switch>
               </div>
               <div class="m3-row">
-                <md-button id="btn-open-dialog" variant="filled">打开 M3 Dialog</md-button>
+                <md-button id="btn-open-dialog" variant="filled">打开 Dialog</md-button>
                 <md-button id="btn-trigger-snackbar" variant="tonal">触发 Snackbar</md-button>
               </div>
+            </md-card>
+
+            <!-- Image Component Showcase -->
+            <md-card variant="filled" style="grid-column: 1 / -1;">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-image&gt; 圆角图片组件</h3>
+                <span class="m3-card-tag">默认圆角 12px</span>
+              </div>
+              <div class="m3-grid-2" style="align-items: center;">
+                <md-image
+                  id="demo-image"
+                  src="./assets/demo-artwork.jpg"
+                  alt="cerlui 雕塑视觉示例"
+                  ratio="16/9"
+                  caption="默认圆角 (radius='lg' · 12px)，遵循 4px 网格与同心圆嵌套法则"
+                ></md-image>
+                <div class="m3-stack">
+                  <div style="font-size: 0.92rem; color: var(--md-sys-color-on-surface-variant);">
+                    <code>&lt;md-image&gt;</code> 默认采用 <code>12px</code> 中等容器圆角（适配外层 <code>16px</code> 卡片的同心圆嵌套），支持 <code>4px / 8px / 12px / 16px</code> 切换与懒加载渐显。
+                  </div>
+                  <div>
+                    <div style="font-size: 0.82rem; font-weight: 500; color: var(--md-sys-color-on-surface-variant); margin-bottom: 8px;">实时切换圆角档位 (4px 网格)</div>
+                    <md-segmented-button id="image-radius-picker">
+                      <md-segmented-option value="sm">sm (4px)</md-segmented-option>
+                      <md-segmented-option value="md">md (8px)</md-segmented-option>
+                      <md-segmented-option value="lg" selected>默认 lg (12px)</md-segmented-option>
+                      <md-segmented-option value="xl">xl (16px)</md-segmented-option>
+                    </md-segmented-button>
+                  </div>
+                </div>
+              </div>
+            </md-card>
+
+            <!-- Data Table Component Showcase -->
+            <md-card variant="filled" style="grid-column: 1 / -1;">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-table&gt; 数据表格组件</h3>
+                <span class="m3-card-tag">可排序 · 可多选</span>
+              </div>
+              <md-table id="demo-table" selectable></md-table>
             </md-card>
           </div>
         </section>
@@ -208,25 +270,36 @@
         <!-- Dynamic Theme Engine -->
         <section id="theming" class="m3-section">
           <div class="m3-section-header">
-            <h2 class="m3-headline">Material You 动态色彩系统</h2>
-            <p class="m3-supporting">通过 <code>applyTheme(scheme, mode)</code> 动态驱动所有 Shadow DOM 组件的色彩角色。</p>
+            <h2 class="m3-headline">cerlui 动态色彩与纹理系统</h2>
+            <p class="m3-supporting">通过 <code>applyTheme(scheme, mode)</code> 与 <code>applyPattern(pattern)</code> 动态驱动全站色彩与矢量纹理。</p>
           </div>
 
-          <md-card variant="tonal">
-            <div style="font-weight: 500; font-size: 0.95rem;">预设 M3 Tonal 色彩方案</div>
+          <md-card variant="tonal" textured>
+            <div style="font-weight: 500; font-size: 0.95rem;">预设 cerlui Tonal 色彩方案</div>
             <div class="m3-theme-swatches">
               <button class="m3-seed-btn active" type="button" data-scheme="baseline">
-                <span class="m3-seed-dot" style="background: #6750a4;"></span>M3 Baseline
+                <span class="m3-seed-dot" style="background: #6750a4;"></span>cerlui Baseline
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="blue">
-                <span class="m3-seed-dot" style="background: #0b57d0;"></span>Google Blue
+                <span class="m3-seed-dot" style="background: #0b57d0;"></span>Cobalt Blue
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="sage">
-                <span class="m3-seed-dot" style="background: #386a20;"></span>M3 Sage Green
+                <span class="m3-seed-dot" style="background: #386a20;"></span>Sage Green
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="teal">
                 <span class="m3-seed-dot" style="background: #006a6a;"></span>Ocean Teal
               </button>
+            </div>
+
+            <div style="margin-top: 18px;">
+              <div style="font-weight: 500; font-size: 0.9rem; margin-bottom: 8px;">全局几何纹理图案（自动跟随全局主题色）</div>
+              <md-segmented-button id="pattern-picker">
+                <md-segmented-option value="concentric" selected>同心圆环</md-segmented-option>
+                <md-segmented-option value="arcs">几何半圆</md-segmented-option>
+                <md-segmented-option value="waves">波浪律动</md-segmented-option>
+                <md-segmented-option value="diamonds">菱格星阵</md-segmented-option>
+                <md-segmented-option value="capsules">胶囊节拍</md-segmented-option>
+              </md-segmented-button>
             </div>
 
             <div class="m3-roles-grid">
@@ -254,7 +327,7 @@
         <section id="frameworks" class="m3-section">
           <div class="m3-section-header">
             <h2 class="m3-headline">全框架统一调用</h2>
-            <p class="m3-supporting">一套 Material Design 3 底层组件，为原生 JS、React、Vue 3 与 Web Components 提供一致的开发体验。</p>
+            <p class="m3-supporting">一套 cerlui 底层组件，为原生 JS、React、Vue 3 与 Web Components 提供一致的开发体验。</p>
           </div>
 
           <md-card variant="outlined">
@@ -267,18 +340,19 @@
               </md-tabs>
               <md-button id="btn-copy-code" variant="tonal">复制代码</md-button>
             </div>
-            <pre class="m3-code-block"><code id="m3-fw-code">import "@cerlesse/material-ui/tokens.css";
-import { applyTheme, showSnackbar } from "@cerlesse/material-ui";
+            <pre class="m3-code-block"><code id="m3-fw-code">import "cerlui/tokens.css";
+import { applyTheme, applyPattern, showSnackbar } from "cerlui";
 
-applyTheme("blue", "light");
+applyTheme("baseline", "light");
+applyPattern("concentric");
 document.querySelector("md-button").addEventListener("click", () => {
-  showSnackbar("原生 JS 直接调用 M3 组件");
+  showSnackbar("原生 JS 直接调用 cerlui 组件");
 });</code></pre>
           </md-card>
         </section>
 
         <footer class="m3-footer">
-          <div>© 2026 Cerlesse-studio · @cerlesse/material-ui (Material Design 3)</div>
+          <div>© 2026 cerlui · Universal Web Components UI</div>
           <div>支持 Vanilla JS · React · Vue 3 · Web Components</div>
         </footer>
       </div>
@@ -286,7 +360,7 @@ document.querySelector("md-button").addEventListener("click", () => {
   </div>
 
   <!-- Real <md-dialog> Component -->
-  <md-dialog id="m3-dialog" headline="导出 M3 Design Tokens？">
+  <md-dialog id="m3-dialog" headline="导出 cerlui Design Tokens？">
     <svg slot="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343"/>
     </svg>
