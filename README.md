@@ -34,7 +34,7 @@
 ```html
 <link rel="stylesheet" href="./src/tokens/m3-tokens.css" />
 <script type="module">
-  import { applyTheme, applyPattern, showSnackbar } from "@polonium-salts/cerlui";
+  import { applyTheme, applyPattern, showSnackbar } from "cerlui-kit";
 
   applyTheme("baseline", "light");
   applyPattern("concentric");
@@ -44,7 +44,7 @@
 </script>
 
 <md-card variant="filled">
-  <md-text-field variant="outlined" label="项目名称" value="@polonium-salts/cerlui"></md-text-field>
+  <md-text-field variant="outlined" label="项目名称" value="cerlui-kit"></md-text-field>
   <md-button id="save-btn" variant="filled">保存</md-button>
 </md-card>
 ```
@@ -53,11 +53,11 @@
 
 ```js
 // React
-import "@polonium-salts/cerlui/tokens.css";
-import "@polonium-salts/cerlui/react";
+import "cerlui-kit/tokens.css";
+import "cerlui-kit/react";
 
 // Vue 3
-import "@polonium-salts/cerlui/tokens.css";
-import { CerluiPlugin } from "@polonium-salts/cerlui/vue";
+import "cerlui-kit/tokens.css";
+import { CerluiPlugin } from "cerlui-kit/vue";
 app.use(CerluiPlugin, { scheme: "baseline", mode: "light" });
 ```

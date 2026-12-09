@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       package_name:
-        description: "npm 包名（留空则使用 package.json 中的 @polonium-salts/cerlui）"
+        description: "npm 包名（留空则使用 package.json 中的 cerlui-kit）"
         required: false
         default: ""
         type: string
