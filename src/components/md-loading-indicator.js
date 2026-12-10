@@ -124,7 +124,7 @@ template.innerHTML = `
       --_size: 48px;
       --_shape-ratio: 0.72;
       --_container-bg: var(--md-sys-color-primary-container, #eaddff);
-      --_indicator-color: var(--md-sys-color-primary, #6750a4);
+      --_indicator-color: var(--md-sys-color-on-primary-container, #21005d);
       font-family: var(--md-sys-typescale-plain-font, system-ui, sans-serif);
     }
 
@@ -143,11 +143,23 @@ template.innerHTML = `
 
     :host([color="secondary"]) {
       --_container-bg: var(--md-sys-color-secondary-container, #e8def8);
-      --_indicator-color: var(--md-sys-color-secondary, #625b71);
+      --_indicator-color: var(--md-sys-color-on-secondary-container, #1d192b);
     }
 
     :host([color="tertiary"]) {
       --_container-bg: var(--md-sys-color-tertiary-container, #ffd8e4);
+      --_indicator-color: var(--md-sys-color-on-tertiary-container, #31111d);
+    }
+
+    :host([variant="plain"]) {
+      --_indicator-color: var(--md-sys-color-primary, #6750a4);
+    }
+
+    :host([variant="plain"][color="secondary"]) {
+      --_indicator-color: var(--md-sys-color-secondary, #625b71);
+    }
+
+    :host([variant="plain"][color="tertiary"]) {
       --_indicator-color: var(--md-sys-color-tertiary, #7d5260);
     }
 

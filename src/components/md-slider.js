@@ -50,8 +50,8 @@ export class MdSlider extends HTMLElement {
           font-family: var(--md-sys-typescale-mono-font, monospace);
           font-size: 0.8rem;
           font-weight: 600;
-          color: var(--md-sys-color-primary, #0b57d0);
-          background-color: var(--md-sys-color-primary-container, #d3e3fd);
+          color: var(--md-sys-color-on-primary-container, #21005d);
+          background-color: var(--md-sys-color-primary-container, #eaddff);
           padding: 2px 8px;
           border-radius: 5px;
           border: none;

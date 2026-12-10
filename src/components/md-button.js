@@ -76,7 +76,8 @@ export class MdButton extends HTMLElement {
           transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
           pointer-events: none;
         }
-        .btn:hover::before { opacity: var(--md-sys-state-hover-opacity, 0.08); }
+        .btn:hover::before { opacity: 0.14; }
+        .btn:active::before { opacity: 0.2; }
         .btn:active {
           transform: scale(0.96) translateY(1px);
           border-radius: var(--md-sys-shape-corner-small, 6px);
@@ -98,6 +99,7 @@ export class MdButton extends HTMLElement {
         .filled:hover {
           box-shadow: var(--md-sys-elevation-1);
         }
+        .filled:hover::before { opacity: 0.16; }
         .tonal {
           background-color: var(--md-sys-color-secondary-container, #e8def8);
           color: var(--md-sys-color-on-secondary-container, #1d192b);
@@ -115,7 +117,7 @@ export class MdButton extends HTMLElement {
           color: var(--md-sys-color-primary, #6750a4);
         }
         .text {
-          background-color: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 9%, transparent);
+          background-color: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 12%, transparent);
           color: var(--md-sys-color-primary, #6750a4);
           border: none;
         }

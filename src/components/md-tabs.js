@@ -98,6 +98,10 @@ export class MdTab extends HTMLElement {
           font-size: 0.72rem;
           font-weight: 600;
         }
+        button.active ::slotted([slot="badge"]) {
+          background-color: color-mix(in srgb, currentColor 18%, transparent);
+          color: inherit;
+        }
       </style>
       <button class="${this.active ? "active" : ""}" type="button" role="tab" aria-selected="${this.active}" ${this.hasAttribute("disabled") ? "disabled" : ""}>
         <slot name="icon"></slot>
