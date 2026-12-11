@@ -2,6 +2,8 @@
  * <md-dialog headline="标题">
  * M3 Expressive two-phase spring enter & exit modal (20px large container).
  */
+import { upgradeProperty } from "../utils/dom.js";
+
 export class MdDialog extends HTMLElement {
   static get observedAttributes() {
     return ["open", "headline"];
@@ -34,6 +36,7 @@ export class MdDialog extends HTMLElement {
   }
 
   connectedCallback() {
+    upgradeProperty(this, "open");
     this.render();
     window.addEventListener("keydown", this._onKeyDown);
   }

@@ -153,12 +153,22 @@ export class MdSegmentedButton extends HTMLElement {
       requestAnimationFrame(() => this.updateIndicator(false));
     });
 
+    const group = this.shadowRoot.querySelector(".group");
+    if (group && typeof ResizeObserver !== "undefined") {
+      this._ro = new ResizeObserver(() => this.updateIndicator(false));
+      this._ro.observe(group);
+    }
+
     window.addEventListener("resize", this._onResize);
     requestAnimationFrame(() => this.updateIndicator(false));
   }
 
   disconnectedCallback() {
     window.removeEventListener("resize", this._onResize);
+    if (this._ro) {
+      this._ro.disconnect();
+      this._ro = null;
+    }
   }
 
   updateIndicator(animate = true) {

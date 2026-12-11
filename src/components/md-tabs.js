@@ -248,6 +248,12 @@ export class MdTabs extends HTMLElement {
       });
     });
 
+    const tray = this.shadowRoot.querySelector(".tray");
+    if (tray && typeof ResizeObserver !== "undefined") {
+      this._ro = new ResizeObserver(() => this.updateIndicator(false));
+      this._ro.observe(tray);
+    }
+
     window.addEventListener("resize", this._onResize);
     requestAnimationFrame(() => {
       this.syncPanels();
@@ -257,6 +263,10 @@ export class MdTabs extends HTMLElement {
 
   disconnectedCallback() {
     window.removeEventListener("resize", this._onResize);
+    if (this._ro) {
+      this._ro.disconnect();
+      this._ro = null;
+    }
   }
 
   selectTab(targetTab, animate = true) {

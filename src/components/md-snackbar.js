@@ -46,14 +46,23 @@ export class MdSnackbar extends HTMLElement {
           pointer-events: auto;
         }
         .action {
-          border: 1px solid color-mix(in srgb, var(--md-sys-color-inverse-primary, #a8c7fa) 28%, transparent);
-          background: none;
-          color: var(--md-sys-color-inverse-primary, #a8c7fa);
+          border: none;
+          background: color-mix(in srgb, var(--md-sys-color-inverse-primary, #d0bcff) 16%, transparent);
+          color: var(--md-sys-color-inverse-primary, #d0bcff);
           font-weight: 600;
           font-size: 0.82rem;
           cursor: pointer;
-          padding: 4px 10px;
+          padding: 5px 12px;
           border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+          transition:
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
+            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, ease);
+        }
+        .action:hover {
+          background: color-mix(in srgb, var(--md-sys-color-inverse-primary, #d0bcff) 26%, transparent);
+        }
+        .action:active {
+          transform: scale(0.95);
         }
         @media (max-width: 768px) {
           .bar { bottom: 88px; }

@@ -169,3 +169,23 @@
     --md-sys-motion-duration-slow-spatial: 200ms;
   }
 }
+
+/* Pre-upgrade layout stability (prevents FOUC & modal text flash before customElements.define) */
+md-card:not(:defined),
+md-table:not(:defined),
+md-image:not(:defined),
+md-tabs:not(:defined),
+md-select:not(:defined),
+md-search-bar:not(:defined),
+md-text-field:not(:defined),
+md-slider:not(:defined),
+md-progress:not(:defined) {
+  display: block;
+}
+
+md-dialog:not(:defined),
+md-drawer:not(:defined),
+md-snackbar:not(:defined) {
+  display: none;
+}
+

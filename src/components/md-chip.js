@@ -66,34 +66,48 @@ export class MdChip extends HTMLElement {
             background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease),
             color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
         }
-        .chip:hover {
-          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) 10%, var(--md-sys-color-surface-container-highest, #e6e0e9));
+        .chip::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background-color: currentColor;
+          opacity: 0;
+          transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease;
+          pointer-events: none;
+        }
+        .chip:hover::before {
+          opacity: 0.12;
         }
         .chip:active {
           transform: scale(0.95);
+        }
+        .chip:focus-visible {
+          outline: 2px solid var(--md-sys-color-primary, #6750a4);
+          outline-offset: 2px;
         }
         .chip.selected {
           background-color: var(--md-sys-color-secondary-container, #e8def8);
           color: var(--md-sys-color-on-secondary-container, #1d192b);
         }
         .box {
-          width: 12px;
-          height: 12px;
-          border-radius: 3px;
+          width: 14px;
+          height: 14px;
+          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
           background-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant, #49454f) 18%, transparent);
           border: none;
           display: inline-grid;
           place-items: center;
-          font-size: 9px;
+          font-size: 10px;
+          font-weight: 700;
           line-height: 1;
           transition:
             background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
             transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
         }
         .chip.selected .box {
-          background-color: var(--md-sys-color-primary, #6750a4);
-          color: var(--md-sys-color-on-primary, #ffffff);
-          transform: scale(1.08);
+          background-color: color-mix(in srgb, currentColor 20%, transparent);
+          color: inherit;
+          transform: scale(1.06);
         }
         .box-mark {
           display: inline-block;

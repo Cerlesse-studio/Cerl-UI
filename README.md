@@ -31,7 +31,8 @@
   <a href="#-核心组件与-ui-演示">组件演示</a> ·
   <a href="#-框架集成">框架集成</a> ·
   <a href="#-设计系统规范">设计规范</a> ·
-  <a href="#-主题纹理与动效-api">API 文档</a>
+  <a href="#-主题纹理与动效-api">API 文档</a> ·
+  <a href="./THEMES.md">预设主题指南</a>
 </p>
 
 </div>
@@ -203,26 +204,30 @@ import { applyTheme } from "cerlui-kit/theme";
 </script>
 ```
 
-### 5. 全部 16 个内置组件速查
+### 5. 全部 20 个内置组件速查
 
 | 组件标签 | 核心属性 / 插槽 / 事件 | 默认圆角 |
 | --- | --- | --- |
 | `<md-button>` | `variant`、`size="md\|lg"`、`layout="horizontal\|vertical"`、`href`、`disabled` | `8px` |
 | `<md-fab>` | `variant="primary\|secondary\|tertiary\|surface"`、`label`、`slot="icon"` | `8px` |
-| `<md-card>` | `variant="filled\|tonal\|elevated\|outlined"`、`textured[="concentric\|arcs\|waves\|diamonds\|capsules"]` | `16px` |
+| `<md-card>` | `variant="filled\|tonal\|elevated\|outlined"`、`textured[="..."]`、`interactive` | `16px` |
 | `<md-switch>` | `checked`、`disabled`、按压横向拉伸 + 弹簧滑移，`change` | `9999px` |
-| `<md-text-field>` | `variant="filled\|outlined"`、`label`、`value`、`placeholder`、`input` / `change` | `8px` |
+| `<md-checkbox>` | `checked`、`indeterminate`、`disabled`、4px 微圆角 + 弹簧勾选，`change` | `4px` |
+| `<md-select>` | `label`、`value`、`placeholder`、`helper`、12px 弹簧下拉菜单 + 键盘导航，`change` | `8px / 12px` |
+| `<md-text-field>` | `variant="filled\|outlined"`、`label`、`value`、`helper`、`error`、`input` / `change` | `8px` |
 | `<md-chip>` | `variant="filter\|assist\|suggestion"`、`selected`、`change` | `6px` |
+| `<md-badge>` | `variant="primary\|secondary\|tertiary\|neutral\|error"`、`size="sm\|md"`、`dot` | `4px / 6px` |
 | `<md-segmented-button>` | 搭配 `<md-segmented-option>`，物理滑动指示块，`change` | `8px / 4px` |
 | `<md-tabs>` | 搭配 `<md-tab>` / `<md-tab-panel>`，`slot="icon"` / `slot="badge"`，`change` | `12px / 8px` |
 | `<md-slider>` | `min`、`max`、`step`、`value`、`label`，`input` | `4px` |
+| `<md-progress>` | `value`、`max`、`label`、`color`、`size="sm\|md\|lg"`、`indeterminate` | `9999px` |
+| `<md-loading-indicator>` | `variant="contained\|plain"`、`size="sm\|md\|lg\|xl"`、`color`、`speed`、`label`、`paused` | `9999px` |
 | `<md-dialog>` | `headline`、`.show()` / `.close()`、`Esc` 关闭、`slot="icon\|content\|actions"` | `20px` |
 | `<md-snackbar>` | 反色表面通知条，命令式 `showSnackbar(msg, actionLabel, duration)` | `8px / 4px` |
 | `<md-image>` | `src`、`alt`、`radius`、`ratio`、`fit`、`caption` | `12px` |
 | `<md-table>` | `selectable`、`.data = { columns, rows }`、`sort` / `selection-change` | `16px / 4px` |
 | `<md-search-bar>` | `placeholder`、`value`、`shortcut="⌘K"`、弹簧清除按钮，`input` / `search` / `clear` | `12px / 8px` |
 | `<md-drawer>` | `placement="left\|right"`、`headline`、`.show()` / `.close()`、纹理顶栏 + 弹簧侧滑 | `20px` |
-| `<md-loading-indicator>` | `variant="contained\|plain"`、`size="sm\|md\|lg\|xl"`、`color`、`speed`、`label`、`paused`，旋转 + 8 形态液态切换 | `9999px` |
 
 ---
 

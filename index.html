@@ -285,6 +285,39 @@
               </div>
             </md-card>
 
+            <!-- Standardized Form & Feedback Components Showcase -->
+            <md-card variant="filled" style="grid-column: 1 / -1;">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">&lt;md-select&gt; · &lt;md-checkbox&gt; · &lt;md-progress&gt; · &lt;md-badge&gt;</h3>
+                <span class="m3-card-tag">规范化表单与状态反馈</span>
+              </div>
+              <div class="m3-grid-2" style="align-items: start;">
+                <div class="m3-stack">
+                  <md-select id="demo-select" label="默认布局密度（支持键盘上下选择）" value="balanced" helper="12px 弹簧下拉面板 + 8px 同心圆选项">
+                    <option value="compact">紧凑工具态（4px / 6px）</option>
+                    <option value="balanced">现代平衡态（8px / 12px）</option>
+                    <option value="expressive">柔和灵动态（16px / 20px）</option>
+                  </md-select>
+                  <div class="m3-row" style="gap: 16px; flex-wrap: wrap;">
+                    <md-checkbox checked>启用物理弹簧动效</md-checkbox>
+                    <md-checkbox indeterminate>半选状态</md-checkbox>
+                    <md-checkbox>跟随系统深浅色</md-checkbox>
+                  </div>
+                </div>
+                <div class="m3-stack">
+                  <md-progress id="demo-progress" value="72" label="组件规范覆盖率"></md-progress>
+                  <md-progress indeterminate label="实时同步设计令牌" color="secondary" size="sm"></md-progress>
+                  <div class="m3-row" style="gap: 8px; flex-wrap: wrap;">
+                    <md-badge variant="primary" dot>在线运行</md-badge>
+                    <md-badge variant="secondary">20 组件</md-badge>
+                    <md-badge variant="tertiary">6 套主题</md-badge>
+                    <md-badge variant="neutral">零依赖</md-badge>
+                    <md-badge variant="error">异常告警</md-badge>
+                  </div>
+                </div>
+              </div>
+            </md-card>
+
             <!-- Search Bar & Side Drawer Showcase -->
             <md-card variant="filled" style="grid-column: 1 / -1;">
               <div class="m3-card-header">

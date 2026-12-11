@@ -19,6 +19,10 @@ export { MdTable } from "./components/md-table.js";
 export { MdSearchBar } from "./components/md-search-bar.js";
 export { MdDrawer } from "./components/md-drawer.js";
 export { MdLoadingIndicator } from "./components/md-loading-indicator.js";
+export { MdSelect } from "./components/md-select.js";
+export { MdCheckbox } from "./components/md-checkbox.js";
+export { MdProgress } from "./components/md-progress.js";
+export { MdBadge } from "./components/md-badge.js";
 
 export {
   M3_SCHEMES,

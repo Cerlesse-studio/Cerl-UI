@@ -2,6 +2,8 @@
  * <md-switch checked disabled aria-label="...">
  * M3 Expressive Switch: capsule track + thumb stretch-on-press + fast-spatial spring glide + checkmark pop.
  */
+import { upgradeProperty } from "../utils/dom.js";
+
 export class MdSwitch extends HTMLElement {
   static get observedAttributes() {
     return ["checked", "disabled"];
@@ -22,6 +24,7 @@ export class MdSwitch extends HTMLElement {
   }
 
   connectedCallback() {
+    upgradeProperty(this, "checked");
     this.render();
   }
 
@@ -74,6 +77,9 @@ export class MdSwitch extends HTMLElement {
             width var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
             transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
             background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
+        }
+        .track:hover .thumb {
+          box-shadow: 0 0 0 5px color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 14%, transparent);
         }
         .track:active .thumb {
           width: 24px;

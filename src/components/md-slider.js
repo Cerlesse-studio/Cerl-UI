@@ -2,6 +2,8 @@
  * <md-slider min="0" max="100" value="72" label="连续滑块"></md-slider>
  * Cerlesse framed track with vertical rounded-rectangle handle (14x22px, 1.5px stroke).
  */
+import { upgradeProperty } from "../utils/dom.js";
+
 export class MdSlider extends HTMLElement {
   static get observedAttributes() {
     return ["min", "max", "value", "step", "label", "disabled"];
@@ -25,6 +27,7 @@ export class MdSlider extends HTMLElement {
   }
 
   connectedCallback() {
+    upgradeProperty(this, "value");
     this.render();
   }
 
