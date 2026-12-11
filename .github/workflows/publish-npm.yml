@@ -90,8 +90,11 @@ jobs:
           npm pkg set repository.url="https://github.com/${{ github.repository }}.git"
           npm pkg set homepage="https://github.com/${{ github.repository }}#readme"
           TAG="${{ inputs.dist_tag || 'latest' }}"
-          PROVENANCE_FLAG=""
           if [ "${{ github.event.repository.private }}" = "false" ]; then
-            PROVENANCE_FLAG="--provenance"
+            if ! npm publish --access public --provenance --tag "$TAG"; then
+              echo "::warning::Sigstore provenance publish failed (e.g. transparency log 500), falling back to standard npm publish..."
+              npm publish --access public --tag "$TAG"
+            fi
+          else
+            npm publish --access public --tag "$TAG"
           fi
-          npm publish --access public $PROVENANCE_FLAG --tag "$TAG"
