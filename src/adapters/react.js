@@ -21,6 +21,7 @@ export {
   M3_SPRINGS,
   applyTheme,
   applyPattern,
+  getSchemeMeta,
   getColorMode,
   setColorMode,
   toggleColorMode,

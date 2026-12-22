@@ -1,6 +1,7 @@
 /**
  * <md-snackbar></md-snackbar> & imperative showSnackbar(message, actionLabel)
- * Cerlesse framed 10px floating toast with 1.5px stroke and 4px left primary accent stripe.
+ * Material 3 snackbar: inverse-surface bar, extra-small (4px) corners,
+ * elevation-3, 48px single-line height, inverse-primary text action.
  */
 export class MdSnackbar extends HTMLElement {
   constructor() {
@@ -16,56 +17,82 @@ export class MdSnackbar extends HTMLElement {
           position: fixed;
           bottom: 24px;
           left: 50%;
-          transform: translateX(-50%) translateY(84px) scale(0.92);
+          transform: translateX(-50%) translateY(16px);
           background-color: var(--md-sys-color-inverse-surface, #322f35);
           color: var(--md-sys-color-inverse-on-surface, #f5eff7);
-          padding: 12px 16px 12px 18px;
-          border-radius: var(--md-sys-shape-corner-medium, 8px);
-          border: 1px solid color-mix(in srgb, var(--md-sys-color-inverse-on-surface, #f5eff7) 12%, transparent);
-          border-left: 3px solid color-mix(in srgb, var(--md-sys-color-inverse-primary, #d0bcff) 80%, transparent);
-          min-width: 300px;
-          max-width: calc(100vw - 32px);
+          box-sizing: border-box;
+          min-height: 48px;
+          padding: 6px 8px 6px 16px;
+          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+          border: none;
+          min-width: 288px;
+          max-width: min(568px, calc(100vw - 32px));
           box-shadow: var(--md-sys-elevation-3);
           display: flex;
           align-items: center;
-          justify-content: space-between;
-          gap: 16px;
+          gap: 8px;
           font-family: var(--md-sys-typescale-plain-font, inherit);
-          font-size: 0.875rem;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0.25px;
           z-index: 350;
           opacity: 0;
           pointer-events: none;
-          will-change: transform, opacity;
           transition:
-            transform var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-            opacity var(--md-sys-motion-duration-default-effects, 220ms) var(--md-sys-motion-spring-default-effects, ease);
+            transform 250ms cubic-bezier(0.2, 0, 0, 1),
+            opacity 200ms ease;
         }
         .bar.show {
-          transform: translateX(-50%) translateY(0) scale(1);
+          transform: translateX(-50%) translateY(0);
           opacity: 1;
           pointer-events: auto;
         }
+        .msg {
+          flex: 1;
+          padding: 8px 0;
+        }
         .action {
+          flex: none;
           border: none;
-          background: color-mix(in srgb, var(--md-sys-color-inverse-primary, #d0bcff) 16%, transparent);
+          background: none;
           color: var(--md-sys-color-inverse-primary, #d0bcff);
-          font-weight: 600;
-          font-size: 0.82rem;
+          font-family: var(--md-sys-typescale-plain-font, inherit);
+          font-size: 14px;
+          line-height: 20px;
+          font-weight: 500;
+          letter-spacing: 0.1px;
           cursor: pointer;
-          padding: 5px 12px;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-          transition:
-            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, ease);
+          height: 36px;
+          padding: 0 12px;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          transition: background-color 0.15s ease;
         }
         .action:hover {
-          background: color-mix(in srgb, var(--md-sys-color-inverse-primary, #d0bcff) 26%, transparent);
+          background-color: color-mix(in srgb, var(--md-sys-color-inverse-primary, #d0bcff) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), transparent);
         }
-        .action:active {
-          transform: scale(0.95);
+        .action:focus-visible {
+          outline: 2px solid var(--md-sys-color-inverse-primary, #d0bcff);
+          outline-offset: 2px;
         }
         @media (max-width: 768px) {
           .bar { bottom: 88px; }
+        }
+
+        /* Non-linear press: quick squash in, springy overshoot release */
+        .action {
+          transition:
+            transform var(--md-sys-motion-press-release-duration, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+            color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+        }
+        .action:active:not(:disabled) {
+          transform: scale(0.94);
+          transition:
+            transform var(--md-sys-motion-press-in-duration, 120ms) var(--md-sys-motion-press-in-easing, cubic-bezier(0.34, 1.3, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .action, .action:active { transition: none; transform: none; }
         }
       </style>
       <div class="bar" role="status" aria-live="polite">

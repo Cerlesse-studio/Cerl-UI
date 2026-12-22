@@ -1,7 +1,9 @@
 /**
- * <md-loading-indicator> — cerlui Liquid Morphing Loading Indicator
- * Continuously rotates while fluidly morphing through organic M3 Expressive shapes
- * using closed Catmull-Rom cubic Bézier splines + spring overshoot physics.
+ * <md-loading-indicator> — Material 3 loading indicator
+ * Continuously rotates while morphing through organic M3 shapes
+ * (closed Catmull-Rom cubic Bézier splines, restrained easing, no overshoot).
+ * Contained: 48px surface-container-low container with a 38px primary
+ * shape by default; plain drops the container. No gradients or glow.
  *
  * Attributes:
  *   variant: "contained" (default) | "plain"
@@ -60,17 +62,6 @@ const SHAPES = [
   samplePolar((t) => 34.0 + 4.4 * Math.cos(9 * t)),
 ];
 
-/**
- * Damped spring easing with liquid surface-tension overshoot (~1.07).
- */
-function liquidSpringEase(t) {
-  if (t <= 0) return 0;
-  if (t >= 1) return 1;
-  const damping = 6.2;
-  const freq = 9.2;
-  return 1 - Math.exp(-damping * t) * (Math.cos(freq * t) + (damping / freq) * Math.sin(freq * t));
-}
-
 function smoothEase(t) {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 }
@@ -122,9 +113,10 @@ template.innerHTML = `
       gap: 8px;
       vertical-align: middle;
       --_size: 48px;
-      --_shape-ratio: 0.72;
-      --_container-bg: var(--md-sys-color-primary-container, #eaddff);
-      --_indicator-color: var(--md-sys-color-on-primary-container, #21005d);
+      /* 38px shape inside the default 48px container (M3 contained). */
+      --_shape-ratio: 0.7917;
+      --_container-bg: var(--md-sys-color-surface-container-low, #f7f2fa);
+      --_indicator-color: var(--md-sys-color-primary, #6750a4);
       font-family: var(--md-sys-typescale-plain-font, system-ui, sans-serif);
     }
 
@@ -142,24 +134,10 @@ template.innerHTML = `
     }
 
     :host([color="secondary"]) {
-      --_container-bg: var(--md-sys-color-secondary-container, #e8def8);
-      --_indicator-color: var(--md-sys-color-on-secondary-container, #1d192b);
-    }
-
-    :host([color="tertiary"]) {
-      --_container-bg: var(--md-sys-color-tertiary-container, #ffd8e4);
-      --_indicator-color: var(--md-sys-color-on-tertiary-container, #31111d);
-    }
-
-    :host([variant="plain"]) {
-      --_indicator-color: var(--md-sys-color-primary, #6750a4);
-    }
-
-    :host([variant="plain"][color="secondary"]) {
       --_indicator-color: var(--md-sys-color-secondary, #625b71);
     }
 
-    :host([variant="plain"][color="tertiary"]) {
+    :host([color="tertiary"]) {
       --_indicator-color: var(--md-sys-color-tertiary, #7d5260);
     }
 
@@ -172,14 +150,11 @@ template.innerHTML = `
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition:
-        background-color var(--md-sys-motion-duration-default-effects, 220ms) ease,
-        transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, ease);
+      transition: background-color var(--md-sys-motion-duration-default-effects, 220ms) ease;
     }
 
     :host([variant="plain"]) .shell {
       background: transparent;
-      --_shape-ratio: 0.92;
     }
 
     .spinner-svg {
@@ -196,10 +171,9 @@ template.innerHTML = `
     }
 
     .caption {
-      font-size: 0.8125rem;
-      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
       color: var(--md-sys-color-on-surface-variant, #49454f);
-      line-height: 1.3;
       text-align: center;
     }
 
@@ -324,13 +298,14 @@ export class MdLoadingIndicator extends HTMLElement {
     const fromShape = SHAPES[stepIndex % SHAPES.length];
     const toShape = SHAPES[(stepIndex + 1) % SHAPES.length];
 
-    // Hold briefly at the settled shape, then perform a liquid spring morph
+    // Hold briefly at the settled shape, then morph with a plain
+    // ease-in-out (no spring overshoot).
     const morphWindow = 0.78;
     const rawMorphT = Math.min(localT / morphWindow, 1);
-    const morphProgress = reduced ? smoothEase(rawMorphT) : liquidSpringEase(rawMorphT);
+    const morphProgress = smoothEase(rawMorphT);
 
-    // Subtle organic liquid surface wave during the active morph
-    const waveAmp = reduced ? 0 : Math.sin(rawMorphT * Math.PI) * 1.9;
+    // Faint surface wave during the active morph
+    const waveAmp = reduced ? 0 : Math.sin(rawMorphT * Math.PI) * 0.8;
     const work = this._workPts;
 
     for (let i = 0; i < NUM_POINTS; i++) {
@@ -351,13 +326,11 @@ export class MdLoadingIndicator extends HTMLElement {
 
     this._path.setAttribute("d", pointsToClosedSplinePath(work));
 
-    // Continuous rotation + synchronized rotational surge per shape morph beat
-    const baseRotation = totalSteps * 54;
-    const beatSurge = (stepIndex + (reduced ? rawMorphT : Math.min(morphProgress, 1.06))) * 36;
-    const angle = (baseRotation + beatSurge) % 360;
+    // Steady continuous rotation, a quarter turn per shape step
+    const angle = (totalSteps * 90) % 360;
 
-    // Gentle liquid breathing scale on each morph beat
-    const breath = reduced ? 1 : 1 + Math.sin(rawMorphT * Math.PI) * 0.045;
+    // Barely-there breathing scale on each morph beat
+    const breath = reduced ? 1 : 1 + Math.sin(rawMorphT * Math.PI) * 0.015;
 
     this._svg.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${breath.toFixed(4)})`;
   }

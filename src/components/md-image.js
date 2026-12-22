@@ -16,18 +16,17 @@ const IMAGE_SHEET = createSheet(`
     width: 100%;
     height: var(--_img-height, auto);
     aspect-ratio: var(--_img-ratio, auto);
-    border-radius: var(--_img-radius, 12px);
+    border-radius: var(--_img-radius, var(--md-sys-shape-corner-medium, 12px));
     overflow: hidden;
     background-color: var(--md-sys-color-surface-container-high, #ece6f0);
     border: none;
-    transition: border-radius var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
   }
   .frame::before {
     content: "";
     position: absolute;
     inset: 0;
     background-color: var(--md-sys-pattern-color, var(--md-sys-color-primary, #6750a4));
-    opacity: 0.12;
+    opacity: var(--md-sys-pattern-opacity-strong, 0.20);
     -webkit-mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
     mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
     -webkit-mask-size: 180px 120px;
@@ -45,13 +44,14 @@ const IMAGE_SHEET = createSheet(`
     object-fit: var(--_img-fit, cover);
     border-radius: inherit;
     opacity: 0;
-    transition: opacity 180ms ease, transform var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.2, 0, 0, 1));
+    transition: opacity 200ms ease;
   }
   img.loaded {
     opacity: 1;
   }
-  .frame:hover img.loaded {
-    transform: scale(1.03);
+  :host(:focus-visible) .frame {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
   }
   .fallback {
     display: none;
@@ -61,7 +61,9 @@ const IMAGE_SHEET = createSheet(`
     padding: 12px;
     text-align: center;
     font-family: var(--md-sys-typescale-plain-font, inherit);
-    font-size: 0.84rem;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.25px;
     color: var(--md-sys-color-on-surface-variant, #49454f);
   }
   .frame.error .fallback {
@@ -69,7 +71,9 @@ const IMAGE_SHEET = createSheet(`
   }
   figcaption {
     font-family: var(--md-sys-typescale-plain-font, inherit);
-    font-size: 0.82rem;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.4px;
     color: var(--md-sys-color-on-surface-variant, #49454f);
     padding: 0 2px;
   }
@@ -78,16 +82,19 @@ const IMAGE_SHEET = createSheet(`
   }
 `);
 
+// Aligned with the M3 shape scale: small 8 / medium 12 / large 16 / extra-large 28.
 const RADIUS_MAP = {
   none: "0px",
-  sm: "4px",
-  md: "8px",
-  lg: "12px",
-  xl: "16px",
+  sm: "var(--md-sys-shape-corner-small, 8px)",
+  md: "var(--md-sys-shape-corner-medium, 12px)",
+  lg: "var(--md-sys-shape-corner-large, 16px)",
+  xl: "var(--md-sys-shape-corner-extra-large, 28px)",
 };
 
 /**
  * <md-image src="..." alt="..." radius="lg|md|sm|xl|none" ratio="16/9" fit="cover" loading="eager|lazy" caption="...">
+ * Material 3 image: medium (12px) corners by default, flat
+ * surface-container-high placeholder with a restrained pattern, fade-in only.
  * High-performance rounded image component:
  * - Shared constructable stylesheet (zero CSS re-parse across feeds)
  * - Persistent <img> node (attribute changes like radius/caption never re-fetch or re-fade the image)
@@ -176,7 +183,7 @@ export class MdImage extends HTMLElement {
   }
 
   _syncLayoutVars() {
-    const radiusKey = this.getAttribute("radius") || "lg";
+    const radiusKey = this.getAttribute("radius") || "md";
     const radius = RADIUS_MAP[radiusKey] || radiusKey;
     const ratio = this.getAttribute("ratio") || "auto";
     const fit = this.getAttribute("fit") || "cover";

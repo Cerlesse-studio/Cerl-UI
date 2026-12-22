@@ -43,64 +43,100 @@ export class MdTab extends HTMLElement {
   render() {
     this.shadowRoot.innerHTML = `
       <style>
-        :host { display: inline-flex; position: relative; z-index: 1; }
+        :host { display: inline-flex; position: relative; }
         button {
           position: relative;
+          overflow: hidden;
+          box-sizing: border-box;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 6px;
-          padding: 8px 14px;
-          border-radius: var(--md-sys-shape-corner-medium, 8px);
+          gap: 0;
+          min-height: 48px;
+          min-width: 40px;
+          padding: 0 16px;
           border: none;
+          border-radius: 0;
           background: transparent;
           font-family: var(--md-sys-typescale-brand-font, inherit);
-          font-size: 0.86rem;
+          font-size: var(--md-sys-typescale-title-small-size, 14px);
+          line-height: var(--md-sys-typescale-title-small-line, 20px);
           font-weight: 500;
+          letter-spacing: 0.1px;
           color: var(--md-sys-color-on-surface-variant, #49454f);
           white-space: nowrap;
           cursor: pointer;
-          transition:
-            color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+          -webkit-tap-highlight-color: transparent;
+          transition: color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
         }
-        button:hover:not(.active) {
-          color: var(--md-sys-color-on-surface, #1d1b20);
-          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) 6%, transparent);
+        button::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          background-color: currentColor;
+          opacity: 0;
+          transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+          pointer-events: none;
         }
-        button:active {
-          transform: scale(0.95);
+        button > slot {
+          position: relative;
+          z-index: 1;
+        }
+        button:hover::before { opacity: var(--md-sys-state-hover-opacity, 0.08); }
+        button:focus-visible::before { opacity: var(--md-sys-state-focus-opacity, 0.12); }
+        button:active::before { opacity: var(--md-sys-state-pressed-opacity, 0.12); }
+        button:focus-visible {
+          outline: 2px solid var(--md-sys-color-primary, #6750a4);
+          outline-offset: -2px;
         }
         button.active {
-          color: var(--md-sys-color-on-secondary-container, #1d192b);
-          font-weight: 600;
+          color: var(--md-sys-color-primary, #6750a4);
         }
         button[disabled] {
           opacity: 0.38;
           pointer-events: none;
         }
+        button[disabled]::before { opacity: 0; }
         ::slotted([slot="icon"]) {
-          width: 16px;
-          height: 16px;
+          width: 20px;
+          height: 20px;
           flex-shrink: 0;
+          margin-inline-end: 8px;
         }
         ::slotted([slot="badge"]) {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          min-width: 18px;
-          height: 18px;
-          padding: 0 5px;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-          background-color: var(--md-sys-color-primary-container, #eaddff);
-          color: var(--md-sys-color-on-primary-container, #21005d);
-          font-size: 0.72rem;
-          font-weight: 600;
+          box-sizing: border-box;
+          min-width: 16px;
+          height: 16px;
+          margin-inline-start: 8px;
+          padding: 0 4px;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          background-color: var(--md-sys-color-error, #b3261e);
+          color: var(--md-sys-color-on-error, #ffffff);
+          font-size: var(--md-sys-typescale-label-small-size, 11px);
+          line-height: var(--md-sys-typescale-label-small-line, 16px);
+          font-weight: 500;
+          letter-spacing: 0.5px;
         }
-        button.active ::slotted([slot="badge"]) {
-          background-color: color-mix(in srgb, currentColor 18%, transparent);
-          color: inherit;
+
+        /* Non-linear press: quick squash in, springy overshoot release */
+        button {
+          transition:
+            transform var(--md-sys-motion-press-release-duration, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+            color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+        }
+        button:active:not(:disabled) {
+          transform: scale(0.97);
+          transition:
+            transform var(--md-sys-motion-press-in-duration, 120ms) var(--md-sys-motion-press-in-easing, cubic-bezier(0.34, 1.3, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+        }
+        @media (prefers-reduced-motion: reduce) {
+          button, button:active { transition: none; transform: none; }
         }
       </style>
       <button class="${this.active ? "active" : ""}" type="button" role="tab" aria-selected="${this.active}" ${this.hasAttribute("disabled") ? "disabled" : ""}>
@@ -153,17 +189,11 @@ export class MdTabPanel extends HTMLElement {
         }
         :host([active]) {
           display: block;
-          animation: md-panel-in var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+          animation: md-panel-in var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
         }
         @keyframes md-panel-in {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
       </style>
       <div role="tabpanel"><slot></slot></div>
@@ -172,15 +202,25 @@ export class MdTabPanel extends HTMLElement {
 }
 
 /**
- * <md-tabs>
- * Pure-color concentric tray (outer 12px - padding 4px = inner 8px active pill)
- * with physically sliding M3 default-spatial spring indicator and automatic panel syncing.
+ * <md-tabs variant="primary|secondary" borderless>
+ * Material 3 tabs: primary uses a 3px rounded underline indicator inset to
+ * the tab content; secondary uses a 2px full-width indicator. Panels are
+ * synced automatically by value.
  */
 export class MdTabs extends HTMLElement {
+  static get observedAttributes() {
+    return ["variant", "borderless"];
+  }
+
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
     this._onResize = () => this.updateIndicator(false);
+    this._wired = false;
+  }
+
+  get variant() {
+    return this.getAttribute("variant") === "secondary" ? "secondary" : "primary";
   }
 
   connectedCallback() {
@@ -192,32 +232,35 @@ export class MdTabs extends HTMLElement {
           position: relative;
           display: inline-flex;
           max-width: 100%;
-          gap: 4px;
-          padding: 4px;
-          border-radius: 12px;
-          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+          border-bottom: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
           overflow-x: auto;
+          scrollbar-width: none;
         }
+        .tray::-webkit-scrollbar { display: none; }
+        :host([borderless]) .tray { border-bottom-color: transparent; }
         .indicator {
           position: absolute;
-          top: 4px;
+          bottom: 0;
           left: 0;
-          height: calc(100% - 8px);
-          border-radius: var(--md-sys-shape-corner-medium, 8px);
-          background-color: var(--md-sys-color-secondary-container, #e8def8);
+          height: 3px;
+          border-radius: 3px 3px 0 0;
+          background-color: var(--md-sys-color-primary, #6750a4);
           pointer-events: none;
-          z-index: 0;
-          will-change: transform, width;
+          z-index: 1;
           transition:
-            transform var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-            width var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+            transform 200ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+            width 200ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+        }
+        .tray.secondary .indicator {
+          height: 2px;
+          border-radius: 0;
         }
         .indicator.no-anim { transition: none; }
         .panels {
           margin-top: ${hasPanels ? "14px" : "0"};
         }
       </style>
-      <div class="tray" role="tablist">
+      <div class="tray${this.variant === "secondary" ? " secondary" : ""}" role="tablist">
         <div class="indicator no-anim"></div>
         <slot></slot>
       </div>
@@ -226,20 +269,24 @@ export class MdTabs extends HTMLElement {
       </div>
     `;
 
-    this.addEventListener("md-tab-select", (e) => {
-      e.stopPropagation();
-      this.selectTab(e.detail.tab, true);
-    });
+    if (!this._wired) {
+      this._wired = true;
 
-    this.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      const tabs = Array.from(this.querySelectorAll("md-tab:not([disabled])"));
-      const idx = tabs.findIndex((t) => t.active);
-      if (idx === -1 || !tabs.length) return;
-      const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
-      this.selectTab(next, true);
-      next.shadowRoot?.querySelector("button")?.focus();
-    });
+      this.addEventListener("md-tab-select", (e) => {
+        e.stopPropagation();
+        this.selectTab(e.detail.tab, true);
+      });
+
+      this.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const tabs = Array.from(this.querySelectorAll("md-tab:not([disabled])"));
+        const idx = tabs.findIndex((t) => t.active);
+        if (idx === -1 || !tabs.length) return;
+        const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        this.selectTab(next, true);
+        next.shadowRoot?.querySelector("button")?.focus();
+      });
+    }
 
     this.shadowRoot.querySelector("slot").addEventListener("slotchange", () => {
       requestAnimationFrame(() => {
@@ -250,15 +297,28 @@ export class MdTabs extends HTMLElement {
 
     const tray = this.shadowRoot.querySelector(".tray");
     if (tray && typeof ResizeObserver !== "undefined") {
+      if (this._ro) this._ro.disconnect();
       this._ro = new ResizeObserver(() => this.updateIndicator(false));
       this._ro.observe(tray);
     }
 
+    window.removeEventListener("resize", this._onResize);
     window.addEventListener("resize", this._onResize);
     requestAnimationFrame(() => {
       this.syncPanels();
       this.updateIndicator(false);
     });
+  }
+
+  attributeChangedCallback(name) {
+    if (!this.isConnected) return;
+    if (name === "variant") {
+      const tray = this.shadowRoot.querySelector(".tray");
+      if (tray) {
+        tray.classList.toggle("secondary", this.variant === "secondary");
+        this.updateIndicator(false);
+      }
+    }
   }
 
   disconnectedCallback() {
@@ -298,9 +358,12 @@ export class MdTabs extends HTMLElement {
     const tRect = active.getBoundingClientRect();
     if (!tRect.width) return;
 
+    // Primary: inset to the tab's content box (16px padding each side).
+    // Secondary: full tab width.
+    const inset = this.variant === "secondary" || tRect.width <= 32 ? 0 : 16;
     indicator.classList.toggle("no-anim", !animate);
-    indicator.style.width = `${tRect.width}px`;
-    indicator.style.transform = `translateX(${tRect.left - cRect.left + tray.scrollLeft}px)`;
+    indicator.style.width = `${tRect.width - inset * 2}px`;
+    indicator.style.transform = `translateX(${tRect.left - cRect.left + tray.scrollLeft + inset}px)`;
   }
 }
 

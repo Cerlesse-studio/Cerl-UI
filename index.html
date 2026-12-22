@@ -9,45 +9,68 @@
 </head>
 <body>
   <div class="m3-shell">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <a href="#home" class="rail-brand" title="cerlui"><span class="rail-brand-mark">CL</span><span class="rail-brand-name">cerlui</span></a>
+<button id="sidebar-toggle" class="rail-collapse-btn" type="button" aria-label="收起菜单" aria-expanded="true" title="收起菜单 (Ctrl+B)">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg>
+        </button>
+      </div>
+      <span class="topbar-title" id="topbar-title">首页</span>
+      <form class="topbar-search" id="topbar-search" role="search">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+        <input id="topbar-search-input" type="search" placeholder="搜索组件、主题…" aria-label="搜索组件、主题" autocomplete="off" />
+        <kbd>Enter</kbd>
+      </form>
+      <nav class="topbar-actions" aria-label="顶部导航">
+        <a href="#components">组件</a>
+        <a href="#theming">主题</a>
+        <a href="https://github.com/Cerlesse-studio/Cerl-UI" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+
     <!-- Navigation Rail -->
     <aside class="m3-nav-rail" aria-label="主导航栏">
-      <a href="#home" class="rail-brand" title="cerlui">CL</a>
+      <div class="rail-head">
+        <a href="#home" class="rail-brand" title="cerlui"><span class="rail-brand-mark">CL</span><span class="rail-brand-name">cerlui</span></a>
+      </div>
+      <p class="rail-section-label" aria-hidden="true">菜单</p>
 
       <nav class="rail-nav">
-        <a href="#home" class="rail-item active" data-nav="home">
+        <a href="#home" class="rail-item active" data-nav="home" data-label="首页">
           <span class="rail-indicator">
             <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
           </span>
-          <span>首页</span>
+          <span class="rail-label">首页</span>
         </a>
 
-        <a href="#components" class="rail-item" data-nav="components">
+        <a href="#components" class="rail-item" data-nav="components" data-label="组件">
           <span class="rail-indicator">
             <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h4a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
             </svg>
           </span>
-          <span>组件</span>
+          <span class="rail-label">组件</span>
         </a>
 
-        <a href="#theming" class="rail-item" data-nav="theming">
+        <a href="#theming" class="rail-item" data-nav="theming" data-label="主题">
           <span class="rail-indicator">
             <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485"/>
             </svg>
           </span>
-          <span>主题</span>
+          <span class="rail-label">主题</span>
         </a>
 
-        <a href="#frameworks" class="rail-item" data-nav="frameworks">
+        <a href="#frameworks" class="rail-item" data-nav="frameworks" data-label="框架">
           <span class="rail-indicator">
             <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
             </svg>
           </span>
-          <span>框架</span>
+          <span class="rail-label">框架</span>
         </a>
       </nav>
 
@@ -318,6 +341,49 @@
               </div>
             </md-card>
 
+            <!-- New Components Showcase -->
+            <md-card variant="filled" style="grid-column: 1 / -1;">
+              <div class="m3-card-header">
+                <h3 class="m3-card-title">新组件：图标按钮 · 头像 · 列表 · 菜单 · 提示 · 评分 · 骨架屏 · 分隔线</h3>
+                <span class="m3-card-tag">8 个新组件</span>
+              </div>
+              <div class="m3-grid-2" style="align-items: start;">
+                <div class="m3-stack">
+                  <div class="m3-row">
+                    <md-tooltip text="收藏"><md-icon-button variant="tonal" toggle label="收藏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linejoin="round" d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 3.7-3.5 6.9-8.5 10.9z"/></svg></md-icon-button></md-tooltip>
+                    <md-avatar name="刘"></md-avatar>
+                    <md-avatar name="Cerl" shape="square"></md-avatar>
+                    <md-rating id="demo-rating" value="4"></md-rating>
+                  </div>
+                  <md-divider label="更多"></md-divider>
+                  <md-menu id="demo-menu">
+                    <md-button slot="anchor" variant="outlined">更多操作</md-button>
+                    <md-menu-item value="编辑">编辑</md-menu-item>
+                    <md-menu-item value="复制">复制</md-menu-item>
+                    <md-menu-item value="删除">删除</md-menu-item>
+                  </md-menu>
+                </div>
+                <div class="m3-stack">
+                  <md-list>
+                    <md-list-item headline="鸢尾星云" supporting="当前配色方案" clickable selected>
+                      <md-avatar slot="leading" name="鸢"></md-avatar><span slot="trailing">›</span>
+                    </md-list-item>
+                    <md-divider></md-divider>
+                    <md-list-item headline="深海钴蓝" supporting="电光青与信号黄" clickable>
+                      <md-avatar slot="leading" name="钴"></md-avatar><span slot="trailing">›</span>
+                    </md-list-item>
+                  </md-list>
+                  <div style="display:flex;gap:14px;align-items:center">
+                    <md-skeleton variant="circular" width="44"></md-skeleton>
+                    <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+                      <md-skeleton variant="text" width="62%"></md-skeleton>
+                      <md-skeleton variant="text" width="88%"></md-skeleton>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </md-card>
+
             <!-- Search Bar & Side Drawer Showcase -->
             <md-card variant="filled" style="grid-column: 1 / -1;">
               <div class="m3-card-header">
@@ -361,36 +427,58 @@
           </div>
 
           <md-card variant="tonal" textured>
-            <div style="font-weight: 500; font-size: 0.95rem;">预设 cerlui Tonal 色彩方案</div>
+            <div style="font-weight: 500; font-size: 0.95rem;">预设 cerlui 色彩方案 · 每套都有自己的标志色与故事</div>
             <div class="m3-theme-swatches">
               <button class="m3-seed-btn active" type="button" data-scheme="baseline">
-                <span class="m3-seed-dot" style="background: #6750a4;"></span>cerlui Baseline
+                <span class="m3-seed-dot" style="background: linear-gradient(120deg, #6750a4, #d81b7a, #22b8cf);"></span>
+                <span class="m3-seed-label">鸢尾星云<small>Iris Nebula</small></span>
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="blue">
-                <span class="m3-seed-dot" style="background: #0b57d0;"></span>Cobalt Blue
+                <span class="m3-seed-dot" style="background: linear-gradient(120deg, #0b57d0, #00a3c7, #f5b800);"></span>
+                <span class="m3-seed-label">深海钴蓝<small>Cobalt Depth</small></span>
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="sage">
-                <span class="m3-seed-dot" style="background: #386a20;"></span>Sage Green
+                <span class="m3-seed-dot" style="background: linear-gradient(120deg, #386a20, #e9c46a, #c75b39);"></span>
+                <span class="m3-seed-label">苔原陶土<small>Sage &amp; Clay</small></span>
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="teal">
-                <span class="m3-seed-dot" style="background: #006a6a;"></span>Ocean Teal
+                <span class="m3-seed-dot" style="background: linear-gradient(120deg, #006a6a, #0e9bb5, #ff7a59);"></span>
+                <span class="m3-seed-label">珊瑚礁湖<small>Coral Lagoon</small></span>
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="amber">
-                <span class="m3-seed-dot" style="background: #d99b00;"></span>Amber Gold
+                <span class="m3-seed-dot" style="background: linear-gradient(120deg, #d99b00, #ff7a00, #c2185b);"></span>
+                <span class="m3-seed-label">蜂蜜熔岩<small>Honey Lava</small></span>
               </button>
               <button class="m3-seed-btn" type="button" data-scheme="mono">
-                <span class="m3-seed-dot" style="background: linear-gradient(135deg, #111111 50%, #f0f0f0 50%);"></span>Monochrome 黑白
+                <span class="m3-seed-dot" style="background: linear-gradient(120deg, #111111, #6e6e6e, #f5f5f5);"></span>
+                <span class="m3-seed-label">银盐胶片<small>Silver Halide</small></span>
               </button>
             </div>
 
+            <!-- 每套方案的独特内容：故事 / 标志色 / 适用场景，随切换更新 -->
+            <div class="m3-theme-story" id="theme-story">
+              <div class="m3-theme-story-banner"></div>
+              <div class="m3-theme-story-body">
+                <div class="m3-theme-story-head">
+                  <span class="m3-theme-story-name" id="theme-story-name">Iris Nebula 鸢尾星云</span>
+                  <span class="m3-theme-story-mood" id="theme-story-mood"></span>
+                </div>
+                <p class="m3-theme-story-tagline" id="theme-story-tagline"></p>
+                <p class="m3-theme-story-text" id="theme-story-text"></p>
+                <div class="m3-signature-row" id="theme-signature"></div>
+                <p class="m3-theme-story-meta" id="theme-story-meta"></p>
+              </div>
+            </div>
+
             <div style="margin-top: 18px;">
-              <div style="font-weight: 500; font-size: 0.9rem; margin-bottom: 8px;">全局几何纹理图案（自动跟随全局主题色）</div>
+              <div style="font-weight: 500; font-size: 0.9rem; margin-bottom: 8px;">全局几何纹理图案（切换方案时自动配对专属纹理，之后可手动改）</div>
               <md-segmented-button id="pattern-picker">
                 <md-segmented-option value="concentric" selected>同心圆环</md-segmented-option>
                 <md-segmented-option value="arcs">几何半圆</md-segmented-option>
                 <md-segmented-option value="waves">波浪律动</md-segmented-option>
                 <md-segmented-option value="diamonds">菱格星阵</md-segmented-option>
                 <md-segmented-option value="capsules">胶囊节拍</md-segmented-option>
+                <md-segmented-option value="halftone">银盐网点</md-segmented-option>
               </md-segmented-button>
             </div>
 
@@ -405,11 +493,19 @@
               </div>
               <div class="m3-role-chip" style="background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);">
                 <span>Secondary Container</span>
-                <span id="hex-secondary-container">#E8DEF8</span>
+                <span id="hex-secondary-container">#FFD9EC</span>
               </div>
               <div class="m3-role-chip" style="background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container);">
                 <span>Tertiary Container</span>
-                <span id="hex-tertiary-container">#FFD8E4</span>
+                <span id="hex-tertiary-container">#BFE9F7</span>
+              </div>
+              <div class="m3-role-chip" style="background: var(--cerl-accent); color: var(--cerl-on-accent);">
+                <span>cerlui Accent</span>
+                <span id="hex-accent">#C2186B</span>
+              </div>
+              <div class="m3-role-chip" style="background: var(--cerl-accent-2); color: var(--cerl-on-accent-2);">
+                <span>cerlui Accent 2</span>
+                <span id="hex-accent2">#0E9BB5</span>
               </div>
             </div>
           </md-card>
@@ -468,7 +564,7 @@ document.querySelector("md-button").addEventListener("click", () => {
   <!-- Standardized <md-drawer> Side Slide Components -->
   <md-drawer id="drawer-right" placement="right" headline="快捷配置抽屉（右侧）">
     <div class="m3-stack">
-      <p>遵循 cerlui 大型容器 <code>20px</code> 边缘圆角规范，顶部条纹纹理自动同步全局主题色，支持弹簧滑入与 <code>Esc</code> 关闭。</p>
+      <p>遵循 Material 3 抽屉规范：360px 色调容器、内侧 16px 圆角、32% 遮罩，支持 <code>Esc</code> / 点遮罩关闭，焦点锁定并在关闭后返回。</p>
       <md-text-field variant="filled" label="备注标签" value="cerlui v1.1"></md-text-field>
       <div class="m3-list-row">
         <span>启用物理弹簧动效</span>
@@ -481,13 +577,13 @@ document.querySelector("md-button").addEventListener("click", () => {
     </div>
   </md-drawer>
 
-  <md-drawer id="drawer-left" placement="left" headline="导航抽屉（左侧）">
-    <div class="m3-stack">
-      <p>适用于移动端或桌面端折叠侧边菜单，纯色调容器表面与底层页面形成清晰层次。</p>
-      <md-button variant="tonal" href="#home" id="drawer-nav-home">返回首页</md-button>
-      <md-button variant="tonal" href="#components" id="drawer-nav-components">组件实验室</md-button>
-      <md-button variant="tonal" href="#theming" id="drawer-nav-theming">动态主题与纹理</md-button>
-    </div>
+  <md-drawer id="drawer-left" placement="left" headline="导航">
+    <a data-nav-item href="#home" id="drawer-nav-home" aria-current="page">首页</a>
+    <a data-nav-item href="#components" id="drawer-nav-components">组件实验室</a>
+    <a data-nav-item href="#theming" id="drawer-nav-theming">动态主题与纹理</a>
+    <hr>
+    <div class="nav-section">资源</div>
+    <a data-nav-item href="#frameworks" id="drawer-nav-frameworks">框架适配</a>
     <div slot="footer">
       <md-button id="drawer-left-close" variant="filled">关闭</md-button>
     </div>

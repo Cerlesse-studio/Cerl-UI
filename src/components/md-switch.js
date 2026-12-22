@@ -1,6 +1,7 @@
 /**
  * <md-switch checked disabled aria-label="...">
- * M3 Expressive Switch: capsule track + thumb stretch-on-press + fast-spatial spring glide + checkmark pop.
+ * Material 3 switch: 52x32 track, 16px thumb (24px selected, 28px pressed),
+ * 40px circular state layer on hover/focus/press.
  */
 import { upgradeProperty } from "../utils/dom.js";
 
@@ -45,14 +46,20 @@ export class MdSwitch extends HTMLElement {
         :host { display: inline-flex; vertical-align: middle; }
         .track {
           position: relative;
-          width: 48px;
-          height: 28px;
+          width: 52px;
+          height: 32px;
+          box-sizing: border-box;
           border-radius: var(--md-sys-shape-corner-full, 9999px);
           background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
-          border: none;
+          border: 2px solid var(--md-sys-color-outline, #79747e);
           cursor: pointer;
           padding: 0;
-          transition: background-color var(--md-sys-motion-duration-default-effects, 220ms) var(--md-sys-motion-spring-default-effects, ease);
+          transition:
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
+            border-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
+        }
+        .track:hover:not([disabled]):not([aria-checked="true"]) {
+          border-color: var(--md-sys-color-on-surface-variant, #49454f);
         }
         .track:focus-visible {
           outline: 2px solid var(--md-sys-color-primary, #6750a4);
@@ -62,53 +69,72 @@ export class MdSwitch extends HTMLElement {
         .thumb {
           position: absolute;
           top: 50%;
-          left: 4px;
-          width: 20px;
-          height: 20px;
-          transform: translateY(-50%) scale(0.9);
+          left: 6px;
+          width: 16px;
+          height: 16px;
+          transform: translateY(-50%);
           border-radius: var(--md-sys-shape-corner-full, 9999px);
           background-color: var(--md-sys-color-outline, #79747e);
-          border: none;
           display: grid;
           place-items: center;
-          will-change: transform, left, width;
           transition:
-            left var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-            width var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
+            left 200ms cubic-bezier(0.2, 0, 0, 1),
+            width 200ms cubic-bezier(0.2, 0, 0, 1),
+            height 200ms cubic-bezier(0.2, 0, 0, 1),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
-        .track:hover .thumb {
-          box-shadow: 0 0 0 5px color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 14%, transparent);
+        /* 40px circular state layer centered on the thumb. */
+        .thumb::before {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 40px;
+          height: 40px;
+          transform: translate(-50%, -50%);
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          background-color: var(--md-sys-color-on-surface, #1d1b20);
+          opacity: 0;
+          z-index: -1;
+          transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
-        .track:active .thumb {
-          width: 24px;
+        .track[aria-checked="true"] .thumb::before {
+          background-color: var(--md-sys-color-primary, #6750a4);
         }
-        .track[aria-checked="true"]:active .thumb {
-          left: 20px;
+        .track:hover:not([disabled]) .thumb::before { opacity: var(--md-sys-state-hover-opacity, 0.08); }
+        .track:focus-visible .thumb::before,
+        .track:active:not([disabled]) .thumb::before { opacity: var(--md-sys-state-pressed-opacity, 0.12); }
+        .track:hover:not([disabled]):not([aria-checked="true"]) .thumb {
+          background-color: var(--md-sys-color-on-surface-variant, #49454f);
+        }
+        .track:active:not([disabled]) .thumb {
+          left: 0;
+          width: 28px;
+          height: 28px;
         }
         .thumb svg {
-          width: 12px;
-          height: 12px;
+          width: 16px;
+          height: 16px;
           opacity: 0;
-          transform: scale(0.4) rotate(-25deg);
-          transition:
-            opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+          color: var(--md-sys-color-primary, #6750a4);
+          transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .track[aria-checked="true"] {
           background-color: var(--md-sys-color-primary, #6750a4);
+          border-color: transparent;
         }
         .track[aria-checked="true"] .thumb {
-          left: 24px;
-          transform: translateY(-50%) scale(1);
+          left: 22px;
+          width: 24px;
+          height: 24px;
           background-color: var(--md-sys-color-on-primary, #ffffff);
         }
-        .track[aria-checked="true"] .thumb svg {
-          opacity: 1;
-          transform: scale(1) rotate(0deg);
-          color: var(--md-sys-color-primary, #6750a4);
+        .track[aria-checked="true"]:active:not([disabled]) .thumb {
+          left: 20px;
+          width: 28px;
+          height: 28px;
         }
+        .track[aria-checked="true"] .thumb svg { opacity: 1; }
       </style>
       <button
         class="track"

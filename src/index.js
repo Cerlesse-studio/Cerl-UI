@@ -23,15 +23,25 @@ export { MdSelect } from "./components/md-select.js";
 export { MdCheckbox } from "./components/md-checkbox.js";
 export { MdProgress } from "./components/md-progress.js";
 export { MdBadge } from "./components/md-badge.js";
+export { MdIconButton } from "./components/md-icon-button.js";
+export { MdAvatar } from "./components/md-avatar.js";
+export { MdDivider } from "./components/md-divider.js";
+export { MdSkeleton } from "./components/md-skeleton.js";
+export { MdList, MdListItem } from "./components/md-list.js";
+export { MdMenu, MdMenuItem } from "./components/md-menu.js";
+export { MdTooltip } from "./components/md-tooltip.js";
+export { MdRating } from "./components/md-rating.js";
 
 export {
   M3_SCHEMES,
   M3_PATTERNS,
   applyTheme,
   applyPattern,
+  getSchemeMeta,
   getColorMode,
   setColorMode,
   toggleColorMode,
+  revealColorMode,
   exportThemeCSS,
 } from "./theme/theme.js";
 

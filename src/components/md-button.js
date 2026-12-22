@@ -1,4 +1,4 @@
-import { RIPPLE_STYLES, attachRipple } from "../utils/ripple.js";
+import { RIPPLE_STYLES, PRESS_STYLES, attachRipple } from "../utils/ripple.js";
 import { createSheet, adoptStyles } from "../utils/dom.js";
 
 const BUTTON_SHEET = createSheet(`
@@ -6,46 +6,63 @@ const BUTTON_SHEET = createSheet(`
   .btn {
     position: relative;
     overflow: hidden;
+    box-sizing: border-box;
     display: inline-flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 38px;
-    min-width: auto;
-    padding: 0 20px;
-    border-radius: var(--md-sys-shape-corner-medium, 8px);
-    border: var(--md-sys-stroke-width, 1.5px) solid transparent;
-    background: none;
+    gap: 0;
+    height: 40px;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 24px;
+    border-radius: var(--md-sys-shape-corner-small, 8px);
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
     font-family: var(--md-sys-typescale-brand-font, inherit);
-    font-size: 0.875rem;
+    font-size: var(--md-sys-typescale-label-large-size, 14px);
+    line-height: var(--md-sys-typescale-label-large-line, 20px);
     font-weight: 500;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.1px;
     text-decoration: none;
     cursor: pointer;
     user-select: none;
-    will-change: transform, border-radius;
+    -webkit-tap-highlight-color: transparent;
     transition:
-      transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-      border-radius var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-      box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease),
-      background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
+      background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+      color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+      border-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+      box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
   }
   .btn.size-lg {
-    min-height: 46px;
+    height: 48px;
+    min-height: 48px;
     padding: 0 24px;
-    font-size: 0.94rem;
   }
-  .btn.text {
-    padding: 0 14px;
+  .btn.has-icon {
+    gap: 8px;
+    padding-inline-start: 16px;
   }
   .btn.vertical {
     flex-direction: column;
     gap: 4px;
+    height: auto;
     min-height: 56px;
     min-width: 64px;
     padding: 8px 12px;
-    font-size: 0.75rem;
+    font-size: var(--md-sys-typescale-label-medium-size, 12px);
+    line-height: var(--md-sys-typescale-label-medium-line, 16px);
+  }
+  .btn > slot {
+    position: relative;
+    z-index: 1;
+  }
+  ::slotted([slot="icon"]) {
+    display: block;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
   }
   ::slotted(svg), ::slotted(img) {
     display: block;
@@ -55,62 +72,58 @@ const BUTTON_SHEET = createSheet(`
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 0;
+    border-radius: inherit;
     background-color: currentColor;
     opacity: 0;
-    transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-spring-fast-effects, ease);
+    transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
     pointer-events: none;
   }
-  .btn:hover::before { opacity: 0.14; }
-  .btn:active::before { opacity: 0.2; }
-  .btn:active {
-    transform: scale(0.96) translateY(1px);
-    border-radius: var(--md-sys-shape-corner-small, 6px);
-  }
+  .btn:hover::before { opacity: var(--md-sys-state-hover-opacity, 0.08); }
+  .btn:focus-visible::before { opacity: var(--md-sys-state-focus-opacity, 0.12); }
+  .btn:active::before { opacity: var(--md-sys-state-pressed-opacity, 0.12); }
   .btn:focus-visible {
     outline: 2px solid var(--md-sys-color-primary, #6750a4);
     outline-offset: 2px;
+  }
+  .filled {
+    background-color: var(--md-sys-color-primary, #6750a4);
+    color: var(--md-sys-color-on-primary, #ffffff);
+  }
+  .tonal {
+    background-color: var(--md-sys-color-secondary-container, #e8def8);
+    color: var(--md-sys-color-on-secondary-container, #1d192b);
+  }
+  .elevated {
+    background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+    color: var(--md-sys-color-primary, #6750a4);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+  .elevated:hover {
+    box-shadow: var(--md-sys-elevation-2);
+  }
+  .outlined {
+    background-color: transparent;
+    border-color: var(--md-sys-color-outline, #79747e);
+    color: var(--md-sys-color-primary, #6750a4);
+  }
+  .text {
+    background-color: transparent;
+    color: var(--md-sys-color-primary, #6750a4);
   }
   .btn[disabled] {
     opacity: 0.38;
     pointer-events: none;
     box-shadow: none;
   }
-  .filled {
-    background-color: var(--md-sys-color-primary, #6750a4);
-    color: var(--md-sys-color-on-primary, #ffffff);
-    border: none;
-  }
-  .filled:hover {
-    box-shadow: var(--md-sys-elevation-1);
-  }
-  .filled:hover::before { opacity: 0.16; }
-  .tonal {
-    background-color: var(--md-sys-color-secondary-container, #e8def8);
-    color: var(--md-sys-color-on-secondary-container, #1d192b);
-    border: none;
-  }
-  .elevated {
-    background-color: var(--md-sys-color-surface-container-lowest, #ffffff);
-    color: var(--md-sys-color-primary, #6750a4);
-    border: none;
-    box-shadow: var(--md-sys-elevation-2);
-  }
-  .outlined {
-    background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
-    border: 1px solid var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
-    color: var(--md-sys-color-primary, #6750a4);
-  }
-  .text {
-    background-color: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 12%, transparent);
-    color: var(--md-sys-color-primary, #6750a4);
-    border: none;
-  }
+  .btn[disabled]::before { opacity: 0; }
   ${RIPPLE_STYLES}
+  ${PRESS_STYLES}
 `);
 
 /**
  * <md-button variant="filled|tonal|elevated|outlined|text" size="md|lg" layout="horizontal|vertical" href="..." disabled>
- * High-performance tactile button using a shared constructable stylesheet (zero CSS re-parse per button).
+ * Material 3 common button (40px, full corner) using a shared constructable stylesheet.
  */
 export class MdButton extends HTMLElement {
   static get observedAttributes() {
@@ -123,6 +136,7 @@ export class MdButton extends HTMLElement {
     adoptStyles(this.shadowRoot, BUTTON_SHEET);
     this._currentTag = null;
     this._el = null;
+    this._hasIcon = false;
   }
 
   connectedCallback() {
@@ -148,6 +162,15 @@ export class MdButton extends HTMLElement {
       const el = document.createElement(tag);
       const iconSlot = document.createElement("slot");
       iconSlot.name = "icon";
+      iconSlot.addEventListener("slotchange", () => {
+        const hasIcon = iconSlot
+          .assignedNodes({ flatten: true })
+          .some((node) => node.nodeType === 1 || node.textContent.trim());
+        if (hasIcon !== this._hasIcon) {
+          this._hasIcon = hasIcon;
+          if (this.isConnected) this._sync();
+        }
+      });
       el.append(iconSlot, document.createElement("slot"));
       if (this._el) {
         this._el.replaceWith(el);
@@ -158,9 +181,10 @@ export class MdButton extends HTMLElement {
       attachRipple(el);
     }
 
-    const classes = ["btn", variant];
+    const classes = ["btn", "md-pressable", variant];
     if (size === "lg") classes.push("size-lg");
     if (isVertical) classes.push("vertical");
+    else if (this._hasIcon) classes.push("has-icon");
     this._el.className = classes.join(" ");
 
     if (tag === "a") {

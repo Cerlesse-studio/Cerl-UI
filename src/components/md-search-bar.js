@@ -1,8 +1,9 @@
 /**
  * <md-search-bar placeholder="搜索组件..." value="" shortcut="⌘K"></md-search-bar>
- * Standardized cerlui Search Bar:
- * - Pure tonal surface (surface-container-highest), 12px outer radius (concentric 8px inner button)
- * - Leading search icon, spring-animated clear button, optional shortcut badge
+ * Material 3 search bar:
+ * - 56px, full corner radius, surface-container-high, no border,
+ *   no shadow at rest, elevation-1 on focus
+ * - Leading search icon, 40px clear icon button, optional shortcut badge
  * - Emits clean custom `input`, `search` (Enter), and `clear` events
  */
 export class MdSearchBar extends HTMLElement {
@@ -66,95 +67,100 @@ export class MdSearchBar extends HTMLElement {
         .search-bar {
           display: flex;
           align-items: center;
-          gap: 8px;
-          height: 44px;
-          padding: 4px 6px 4px 14px;
-          border-radius: 12px;
-          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+          gap: 4px;
+          height: 56px;
+          box-sizing: border-box;
+          padding: 0 8px 0 16px;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
           border: none;
-          transition:
-            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            box-shadow var(--md-sys-motion-duration-default-effects, 220ms) ease;
+          transition: box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .search-bar:focus-within {
-          background-color: var(--md-sys-color-surface-container-lowest, #ffffff);
-          box-shadow: var(--md-sys-elevation-2);
+          box-shadow: var(--md-sys-elevation-1);
         }
         .search-icon {
-          color: var(--md-sys-color-on-surface-variant, #49454f);
+          color: var(--md-sys-color-on-surface, #1d1b20);
           display: inline-flex;
           flex-shrink: 0;
-          transition: color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
-        }
-        .search-bar:focus-within .search-icon {
-          color: var(--md-sys-color-primary, #6750a4);
         }
         input {
           flex: 1;
           min-width: 0;
           height: 100%;
+          padding: 0 8px;
+          box-sizing: border-box;
           border: none;
           outline: none;
           background: transparent;
           font-family: var(--md-sys-typescale-plain-font, inherit);
-          font-size: 0.92rem;
+          font-size: 16px;
+          line-height: 24px;
           color: var(--md-sys-color-on-surface, #1d1b20);
+          caret-color: var(--md-sys-color-primary, #6750a4);
         }
         input::placeholder {
           color: var(--md-sys-color-on-surface-variant, #49454f);
-          opacity: 0.78;
+          opacity: 1;
         }
         input::-webkit-search-cancel-button { display: none; }
         .shortcut {
           display: inline-flex;
           align-items: center;
           height: 24px;
-          padding: 0 7px;
+          padding: 0 8px;
           border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-          background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+          border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
           color: var(--md-sys-color-on-surface-variant, #49454f);
           font-family: var(--md-sys-typescale-mono-font, monospace);
-          font-size: 0.72rem;
-          font-weight: 600;
+          font-size: 12px;
+          line-height: 16px;
           user-select: none;
-          transition: opacity 150ms ease;
         }
         .search-bar.has-value .shortcut { display: none; }
         .clear-btn {
-          width: 32px;
-          height: 32px;
-          border-radius: var(--md-sys-shape-corner-medium, 8px);
+          width: 40px;
+          height: 40px;
+          flex-shrink: 0;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
           border: none;
-          background-color: var(--md-sys-color-secondary-container, #e8def8);
-          color: var(--md-sys-color-on-secondary-container, #1d192b);
+          background: transparent;
+          color: var(--md-sys-color-on-surface-variant, #49454f);
           display: inline-grid;
           place-items: center;
           cursor: pointer;
           opacity: 0;
-          transform: scale(0.6);
           pointer-events: none;
           transition:
             opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .search-bar.has-value .clear-btn {
           opacity: 1;
-          transform: scale(1);
           pointer-events: auto;
         }
-        .clear-btn:active { transform: scale(0.88); }
-        .search-bar.disabled { opacity: 0.45; pointer-events: none; }
+        .clear-btn:hover {
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant, #49454f) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), transparent);
+        }
+        .clear-btn:active {
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant, #49454f) calc(var(--md-sys-state-pressed-opacity, 0.12) * 100%), transparent);
+        }
+        .clear-btn:focus-visible {
+          outline: 2px solid var(--md-sys-color-primary, #6750a4);
+          outline-offset: 2px;
+        }
+        .search-bar.disabled { opacity: 0.38; pointer-events: none; }
       </style>
       <div class="search-bar ${value ? "has-value" : ""} ${disabled ? "disabled" : ""}" role="search">
         <span class="search-icon" aria-hidden="true">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
         </span>
         <input type="search" placeholder="${placeholder}" value="${value}" ${disabled ? "disabled" : ""} aria-label="${placeholder}" />
         ${shortcut ? `<span class="shortcut">${shortcut}</span>` : ""}
         <button class="clear-btn" type="button" aria-label="清空搜索">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>

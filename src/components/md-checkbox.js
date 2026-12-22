@@ -1,9 +1,10 @@
 /**
  * <md-checkbox checked indeterminate disabled>同意设计系统规范</md-checkbox>
  *
- * cerlui standardized checkbox:
- * - 4px micro-element corner radius (exact 4px-grid rule)
- * - Pure solid tonal unchecked box distinct from surface, primary checked box with spring checkmark pop
+ * Material 3 checkbox:
+ * - 18x18 box, 2px corners, 2px outline border (transparent fill) unchecked,
+ *   primary fill with on-primary check when checked/indeterminate
+ * - 40px touch target with 40px circular state layer (hover 8%, press 12%)
  * - Supports checked, indeterminate, disabled, and slotted label
  */
 import { upgradeProperty } from "../utils/dom.js";
@@ -64,74 +65,86 @@ export class MdCheckbox extends HTMLElement {
         .wrap {
           display: inline-flex;
           align-items: center;
-          gap: 10px;
+          gap: 8px;
+          min-height: 40px;
+          box-sizing: border-box;
           background: none;
           border: none;
-          padding: 4px 2px;
+          /* 11px inset centers the 18px box in its 40px touch target. */
+          padding: 11px 12px 11px 11px;
           margin: 0;
           cursor: pointer;
           color: var(--md-sys-color-on-surface, #1d1b20);
           font-family: var(--md-sys-typescale-plain-font, inherit);
-          font-size: 0.9rem;
+          font-size: 16px;
+          line-height: 24px;
           user-select: none;
-          border-radius: 6px;
         }
-        .wrap:focus-visible {
+        .wrap:focus-visible { outline: none; }
+        .wrap:focus-visible .box {
           outline: 2px solid var(--md-sys-color-primary, #6750a4);
           outline-offset: 2px;
         }
-        .wrap[disabled] {
-          opacity: 0.38;
-          pointer-events: none;
-        }
+        .wrap[disabled] { opacity: 0.38; pointer-events: none; }
         .box {
-          width: 20px;
-          height: 20px;
+          position: relative;
+          z-index: 0;
+          width: 18px;
+          height: 18px;
+          box-sizing: border-box;
           flex-shrink: 0;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
-          border: var(--md-sys-stroke-width, 1px) solid var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
+          border-radius: 2px;
+          background-color: transparent;
+          border: 2px solid var(--md-sys-color-outline, #79747e);
           display: grid;
           place-items: center;
           color: var(--md-sys-color-on-primary, #ffffff);
-          will-change: transform;
           transition:
             background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            border-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+            border-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
-        .wrap:hover .box {
-          border-color: var(--md-sys-color-primary, #6750a4);
-          box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 12%, transparent);
+        /* 40px circular state layer centered on the box. */
+        .box::before {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 40px;
+          height: 40px;
+          transform: translate(-50%, -50%);
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          background-color: var(--md-sys-color-on-surface, #1d1b20);
+          opacity: 0;
+          z-index: -1;
+          transition: opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
-        .wrap:active .box {
-          transform: scale(0.88);
+        .wrap.checked .box::before,
+        .wrap.indeterminate .box::before {
+          background-color: var(--md-sys-color-primary, #6750a4);
         }
+        .wrap:hover:not([disabled]) .box::before { opacity: var(--md-sys-state-hover-opacity, 0.08); }
+        .wrap:focus-visible .box::before,
+        .wrap:active:not([disabled]) .box::before { opacity: var(--md-sys-state-pressed-opacity, 0.12); }
         .wrap.checked .box,
         .wrap.indeterminate .box {
           background-color: var(--md-sys-color-primary, #6750a4);
-          border-color: transparent;
+          border-color: var(--md-sys-color-primary, #6750a4);
         }
         .icon {
           width: 14px;
           height: 14px;
           opacity: 0;
-          transform: scale(0.4);
+          transform: scale(0.6);
           transition:
             opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+            transform var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .wrap.checked .icon-check,
         .wrap.indeterminate .icon-minus {
           opacity: 1;
           transform: scale(1);
         }
-        .icon-minus {
-          position: absolute;
-        }
-        .box {
-          position: relative;
-        }
+        .icon-minus { position: absolute; }
       </style>
       <button class="wrap" type="button" role="checkbox" aria-checked="false">
         <span class="box" aria-hidden="true">

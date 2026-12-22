@@ -3,9 +3,13 @@ import { createSheet, adoptStyles, upgradeProperty } from "../utils/dom.js";
 const TABLE_SHEET = createSheet(`
   :host { display: block; width: 100%; }
   .table-shell {
-    background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
-    border-radius: var(--md-sys-shape-corner-large, 16px);
+    background-color: var(--md-sys-color-surface, #fef7ff);
+    border-radius: var(--md-sys-shape-corner-medium, 12px);
     overflow: hidden;
+    border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+  }
+  :host([variant="plain"]) .table-shell,
+  :host([variant="borderless"]) .table-shell {
     border: none;
   }
   .scroll-wrap {
@@ -16,21 +20,28 @@ const TABLE_SHEET = createSheet(`
     width: 100%;
     border-collapse: collapse;
     font-family: var(--md-sys-typescale-plain-font, inherit);
-    font-size: 0.875rem;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.25px;
     color: var(--md-sys-color-on-surface, #1d1b20);
     text-align: left;
   }
   thead {
-    background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+    background-color: var(--md-sys-color-surface, #fef7ff);
   }
   th {
-    padding: 13px 16px;
-    font-family: var(--md-sys-typescale-brand-font, inherit);
-    font-size: 0.8rem;
-    font-weight: 600;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    font-family: var(--md-sys-typescale-plain-font, inherit);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
     color: var(--md-sys-color-on-surface-variant, #49454f);
     white-space: nowrap;
     user-select: none;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
   }
   .sort-btn {
     display: inline-flex;
@@ -43,17 +54,21 @@ const TABLE_SHEET = createSheet(`
     cursor: pointer;
     padding: 2px 4px;
     margin: -2px -4px;
-    border-radius: 4px;
-    transition: color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
+    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+    transition: color 0.15s ease;
   }
-  .sort-btn:hover { color: var(--md-sys-color-primary, #6750a4); }
+  .sort-btn:hover { color: var(--md-sys-color-on-surface, #1d1b20); }
+  .sort-btn:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
+  }
   .sort-icon {
     display: inline-block;
     font-size: 0.75rem;
     opacity: 0.45;
     transition:
-      transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-      opacity 150ms ease;
+      transform 0.15s ease,
+      opacity 0.15s ease;
   }
   .sort-btn.active .sort-icon {
     opacity: 1;
@@ -63,17 +78,30 @@ const TABLE_SHEET = createSheet(`
     transform: rotate(180deg);
   }
   tbody tr {
-    border-top: 1px solid var(--md-sys-stroke-subtle, rgba(202, 196, 208, 0.55));
-    transition: background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
+    border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    transition: background-color 0.15s ease;
   }
-  tbody tr:hover {
-    background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+  tbody tr:first-child { border-top: none; }
+  :host([striped]) tbody tr:nth-child(even) {
+    background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
   }
-  tbody tr.selected {
-    background-color: color-mix(in srgb, var(--md-sys-color-secondary-container, #e8def8) 28%, transparent);
+  tbody tr:hover,
+  :host([striped]) tbody tr:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), transparent);
+  }
+  tbody tr.selected,
+  :host([striped]) tbody tr.selected {
+    background-color: var(--md-sys-color-secondary-container, #e8def8);
+    color: var(--md-sys-color-on-secondary-container, #1d192b);
+  }
+  tbody tr.selected:hover,
+  :host([striped]) tbody tr.selected:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container, #1d192b) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-secondary-container, #e8def8));
   }
   td {
-    padding: 13px 16px;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 0 16px;
     vertical-align: middle;
     white-space: nowrap;
   }
@@ -81,9 +109,10 @@ const TABLE_SHEET = createSheet(`
   .checkbox {
     width: 18px;
     height: 18px;
-    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-    border: none;
-    background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+    box-sizing: border-box;
+    border-radius: 2px;
+    border: 2px solid var(--md-sys-color-on-surface-variant, #49454f);
+    background: none;
     color: var(--md-sys-color-on-primary, #ffffff);
     display: inline-grid;
     place-items: center;
@@ -91,25 +120,28 @@ const TABLE_SHEET = createSheet(`
     padding: 0;
     font-size: 11px;
     font-weight: 700;
+    line-height: 1;
     transition:
-      background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-      transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
-  .checkbox:active { transform: scale(0.88); }
+  .checkbox:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), transparent);
+  }
+  .checkbox:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
+  }
   .checkbox.checked {
     background-color: var(--md-sys-color-primary, #6750a4);
-    transform: scale(1.04);
+    border-color: var(--md-sys-color-primary, #6750a4);
   }
   .checkbox span {
     opacity: 0;
-    transform: scale(0.4);
-    transition:
-      opacity 120ms ease,
-      transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+    transition: opacity 0.12s ease;
   }
   .checkbox.checked span {
     opacity: 1;
-    transform: scale(1);
   }
   .cell-code {
     font-family: var(--md-sys-typescale-mono-font, monospace);
@@ -124,9 +156,11 @@ const TABLE_SHEET = createSheet(`
     align-items: center;
     height: 24px;
     padding: 0 9px;
-    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-    font-size: 0.75rem;
-    font-weight: 600;
+    border-radius: var(--md-sys-shape-corner-small, 8px);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
     border: none;
   }
   .badge-primary {
@@ -147,9 +181,14 @@ const TABLE_SHEET = createSheet(`
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 11px 16px;
-    background-color: var(--md-sys-color-surface-container-high, #ece6f0);
-    font-size: 0.8rem;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
     color: var(--md-sys-color-on-surface-variant, #49454f);
   }
   .empty {
@@ -160,7 +199,9 @@ const TABLE_SHEET = createSheet(`
 `);
 
 /**
- * <md-table selectable striped></md-table>
+ * <md-table selectable striped variant="outlined|plain"></md-table>
+ * Material 3 data table: medium (12px) outlined container, 52px rows,
+ * label-medium headers, body-medium cells, 8% hover state layer.
  * High-performance Data Table Web Component:
  * - Shared constructable CSSStyleSheet (zero CSS re-parse on sort/filter/data update)
  * - Pre-upgrade .data property hydration (prevents blank table when data loads before upgrade)
@@ -168,7 +209,7 @@ const TABLE_SHEET = createSheet(`
  */
 export class MdTable extends HTMLElement {
   static get observedAttributes() {
-    return ["selectable", "striped"];
+    return ["selectable", "striped", "variant"];
   }
 
   constructor() {

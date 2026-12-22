@@ -1,24 +1,48 @@
 /**
  * @cerlesse/material-ui — Material You Dynamic Theme Engine
- * Default scheme matches official Material Design 3 Baseline color & elevation tokens.
+ *
+ * 6 套预设方案各有独立身份：不只是主色不同，secondary / tertiary 分属
+ * 不同色相家族，并附带标志色（signature）、强调色（accent / accent2）、
+ * 专属渐变、配对纹理与主题故事（meta）。applyTheme 会把这些一并写入
+ * CSS 变量，并在 md-theme-change 事件中携带 meta，方便界面展示。
+ * 方案 key（baseline / blue / sage / teal / amber / mono）保持不变，向后兼容。
  */
 
 export const M3_SCHEMES = {
   baseline: {
-    name: "M3 Baseline",
+    name: "Iris Nebula 鸢尾星云",
+    tagline: "紫色星云里，藏着一抹霓虹粉与星尘青",
+    story:
+      "以 M3 基准紫为星云底色，secondary 换成霓虹玫红、tertiary 换成星尘青，三色像星云气体一样彼此晕染。它是 cerlui 的默认面孔，负责灵感与创造感。",
+    mood: ["灵感", "梦境", "创造"],
+    useCase: "创意工具 · 品牌主视觉 · AI 产品",
+    pattern: "concentric",
+    signature: [
+      { name: "鸢尾紫", hex: "#6750A4", note: "星云底色" },
+      { name: "霓虹玫红", hex: "#D81B7A", note: "灵感火花" },
+      { name: "星尘青", hex: "#22B8CF", note: "星尘微光" },
+    ],
     light: {
       primary: "#6750a4",
       onPrimary: "#ffffff",
       primaryContainer: "#eaddff",
       onPrimaryContainer: "#21005d",
-      secondary: "#625b71",
+      secondary: "#a13d7c",
       onSecondary: "#ffffff",
-      secondaryContainer: "#e8def8",
-      onSecondaryContainer: "#1d192b",
-      tertiary: "#7d5260",
+      secondaryContainer: "#ffd9ec",
+      onSecondaryContainer: "#3d0026",
+      tertiary: "#006a8a",
       onTertiary: "#ffffff",
-      tertiaryContainer: "#ffd8e4",
-      onTertiaryContainer: "#31111d",
+      tertiaryContainer: "#bfe9f7",
+      onTertiaryContainer: "#001f2b",
+      accent: "#c2186b",
+      onAccent: "#ffffff",
+      accent2: "#0e9bb5",
+      onAccent2: "#002830",
+      gradientFrom: "#6750a4",
+      gradientVia: "#d81b7a",
+      gradientTo: "#22b8cf",
+      patternColor: "#a13d7c",
       surface: "#fef7ff",
       surfaceContainerLowest: "#ffffff",
       surfaceContainerLow: "#f7f2fa",
@@ -38,14 +62,22 @@ export const M3_SCHEMES = {
       onPrimary: "#381e72",
       primaryContainer: "#4f378b",
       onPrimaryContainer: "#eaddff",
-      secondary: "#ccc2dc",
-      onSecondary: "#332d41",
-      secondaryContainer: "#4a4458",
-      onSecondaryContainer: "#e8def8",
-      tertiary: "#efb8c8",
-      onTertiary: "#492532",
-      tertiaryContainer: "#633b48",
-      onTertiaryContainer: "#ffd8e4",
+      secondary: "#f0a6d2",
+      onSecondary: "#4a1030",
+      secondaryContainer: "#7c2a5c",
+      onSecondaryContainer: "#ffd9ec",
+      tertiary: "#7fd4ea",
+      onTertiary: "#003644",
+      tertiaryContainer: "#004d63",
+      onTertiaryContainer: "#bfe9f7",
+      accent: "#ff7ac0",
+      onAccent: "#4a0028",
+      accent2: "#4fd8ee",
+      onAccent2: "#00303c",
+      gradientFrom: "#d0bcff",
+      gradientVia: "#ff7ac0",
+      gradientTo: "#4fd8ee",
+      patternColor: "#f0a6d2",
       surface: "#141218",
       surfaceContainerLowest: "#0f0d13",
       surfaceContainerLow: "#1d1b20",
@@ -62,20 +94,39 @@ export const M3_SCHEMES = {
     },
   },
   blue: {
-    name: "Google Blue",
+    name: "Cobalt Depth 深海钴蓝",
+    tagline: "钴蓝的秩序，电光青的速度，信号黄的提醒",
+    story:
+      "钴蓝负责可信与秩序，secondary 沉入深海青，tertiary 亮起信号绿，再用一记信号黄做关键提醒。像深海探测仪的仪表盘，冷静但不沉闷。",
+    mood: ["可信", "精密", "速度"],
+    useCase: "数据平台 · SaaS · 金融科技",
+    pattern: "arcs",
+    signature: [
+      { name: "钴蓝", hex: "#0B57D0", note: "秩序与可信" },
+      { name: "电光青", hex: "#00A3C7", note: "数据流光" },
+      { name: "信号黄", hex: "#F5B800", note: "关键提醒" },
+    ],
     light: {
       primary: "#0b57d0",
       onPrimary: "#ffffff",
       primaryContainer: "#d3e3fd",
       onPrimaryContainer: "#041e49",
-      secondary: "#00639b",
+      secondary: "#00708c",
       onSecondary: "#ffffff",
-      secondaryContainer: "#c2e7ff",
-      onSecondaryContainer: "#001d35",
-      tertiary: "#146c2e",
+      secondaryContainer: "#bfe9f5",
+      onSecondaryContainer: "#00222e",
+      tertiary: "#1c7a3f",
       onTertiary: "#ffffff",
-      tertiaryContainer: "#c4eed0",
-      onTertiaryContainer: "#072711",
+      tertiaryContainer: "#b9ecc6",
+      onTertiaryContainer: "#052b14",
+      accent: "#007596", /* 电光青压深：作白底文字 5.27:1 过 AA；标志色/渐变仍用 #00A3C7 */
+      onAccent: "#ffffff",
+      accent2: "#f5b800",
+      onAccent2: "#2b1d00",
+      gradientFrom: "#0b57d0",
+      gradientVia: "#00a3c7",
+      gradientTo: "#37c978",
+      patternColor: "#00708c",
       surface: "#ffffff",
       surfaceContainerLowest: "#ffffff",
       surfaceContainerLow: "#f8fafd",
@@ -95,14 +146,22 @@ export const M3_SCHEMES = {
       onPrimary: "#062e6f",
       primaryContainer: "#0842a0",
       onPrimaryContainer: "#d3e3fd",
-      secondary: "#7fcfff",
-      onSecondary: "#003355",
-      secondaryContainer: "#004a77",
-      onSecondaryContainer: "#c2e7ff",
-      tertiary: "#6dd58c",
-      onTertiary: "#0a3818",
+      secondary: "#7fd8ea",
+      onSecondary: "#003644",
+      secondaryContainer: "#004d63",
+      onSecondaryContainer: "#bfe9f5",
+      tertiary: "#7fe0a0",
+      onTertiary: "#05331a",
       tertiaryContainer: "#0f5223",
-      onTertiaryContainer: "#c4eed0",
+      onTertiaryContainer: "#b9ecc6",
+      accent: "#38c8e8",
+      onAccent: "#002b38",
+      accent2: "#ffd34d",
+      onAccent2: "#332400",
+      gradientFrom: "#a8c7fa",
+      gradientVia: "#38c8e8",
+      gradientTo: "#7fe0a0",
+      patternColor: "#7fd8ea",
       surface: "#131314",
       surfaceContainerLowest: "#0e0e0e",
       surfaceContainerLow: "#1b1b1c",
@@ -119,20 +178,39 @@ export const M3_SCHEMES = {
     },
   },
   sage: {
-    name: "M3 Sage Green",
+    name: "Sage & Clay 苔原陶土",
+    tagline: "鼠尾草的绿，配上手作陶土的暖",
+    story:
+      "鼠尾草绿打底，secondary 换成手作陶土的赭红，tertiary 是晒过太阳的奶油黄。像一间有植物、有陶器、窗边有光的工作室，天然且有人味。",
+    mood: ["天然", "手作", "松弛"],
+    useCase: "健康生活 · 有机品牌 · 植物与家居",
+    pattern: "capsules",
+    signature: [
+      { name: "鼠尾草绿", hex: "#386A20", note: "植物底色" },
+      { name: "陶土赭红", hex: "#C75B39", note: "手作温度" },
+      { name: "奶油黄", hex: "#E9C46A", note: "窗边日光" },
+    ],
     light: {
       primary: "#386a20",
       onPrimary: "#ffffff",
       primaryContainer: "#b8f397",
       onPrimaryContainer: "#072100",
-      secondary: "#55624c",
+      secondary: "#9a4a2f",
       onSecondary: "#ffffff",
-      secondaryContainer: "#d9e7cb",
-      onSecondaryContainer: "#131f0d",
-      tertiary: "#386667",
+      secondaryContainer: "#ffdbcc",
+      onSecondaryContainer: "#3a1505",
+      tertiary: "#7a6200",
       onTertiary: "#ffffff",
-      tertiaryContainer: "#bbebec",
-      onTertiaryContainer: "#002021",
+      tertiaryContainer: "#f2e2a4",
+      onTertiaryContainer: "#2b2200",
+      accent: "#b34a2a",
+      onAccent: "#ffffff",
+      accent2: "#e9c46a",
+      onAccent2: "#33270a",
+      gradientFrom: "#386a20",
+      gradientVia: "#d9a441",
+      gradientTo: "#c75b39",
+      patternColor: "#9a4a2f",
       surface: "#fdfdf5",
       surfaceContainerLowest: "#ffffff",
       surfaceContainerLow: "#f7f8ee",
@@ -152,14 +230,22 @@ export const M3_SCHEMES = {
       onPrimary: "#113800",
       primaryContainer: "#205107",
       onPrimaryContainer: "#b8f397",
-      secondary: "#bdcbb0",
-      onSecondary: "#283420",
-      secondaryContainer: "#3e4a36",
-      onSecondaryContainer: "#d9e7cb",
-      tertiary: "#a0cfd0",
-      onTertiary: "#003738",
-      tertiaryContainer: "#1e4e4f",
-      onTertiaryContainer: "#bbebec",
+      secondary: "#f0b49a",
+      onSecondary: "#4a2110",
+      secondaryContainer: "#6e3520",
+      onSecondaryContainer: "#ffdbcc",
+      tertiary: "#e3cd7a",
+      onTertiary: "#3a2f00",
+      tertiaryContainer: "#574700",
+      onTertiaryContainer: "#f2e2a4",
+      accent: "#f08a5d",
+      onAccent: "#3d1608",
+      accent2: "#f2d38a",
+      onAccent2: "#33270a",
+      gradientFrom: "#9cd67d",
+      gradientVia: "#e9c46a",
+      gradientTo: "#f08a5d",
+      patternColor: "#f0b49a",
       surface: "#121410",
       surfaceContainerLowest: "#0d0f0b",
       surfaceContainerLow: "#1a1d17",
@@ -176,20 +262,39 @@ export const M3_SCHEMES = {
     },
   },
   teal: {
-    name: "Ocean Teal",
+    name: "Coral Lagoon 珊瑚礁湖",
+    tagline: "礁湖的青，珊瑚的橙，沙滩的金",
+    story:
+      "海洋青是礁湖的水面，secondary 潜入礁湖蓝，tertiary 直接搬来一丛珊瑚橙，强调色再撒一把沙滩金。清爽里带着热带的心跳，适合让人想出发的界面。",
+    mood: ["清爽", "热带", "出发"],
+    useCase: "旅行出行 · 海洋与户外 · 年轻消费品牌",
+    pattern: "waves",
+    signature: [
+      { name: "礁湖青", hex: "#006A6A", note: "礁湖水面" },
+      { name: "珊瑚橙", hex: "#FF7A59", note: "珊瑚心跳" },
+      { name: "沙滩金", hex: "#F4C95D", note: "沙滩日光" },
+    ],
     light: {
       primary: "#006a6a",
       onPrimary: "#ffffff",
       primaryContainer: "#9cf1f0",
       onPrimaryContainer: "#002020",
-      secondary: "#4a6363",
+      secondary: "#005f8a",
       onSecondary: "#ffffff",
-      secondaryContainer: "#cce8e7",
-      onSecondaryContainer: "#051f1f",
-      tertiary: "#4b607c",
+      secondaryContainer: "#bfe6f7",
+      onSecondaryContainer: "#001f30",
+      tertiary: "#b23a2e",
       onTertiary: "#ffffff",
-      tertiaryContainer: "#d3e4ff",
-      onTertiaryContainer: "#041c35",
+      tertiaryContainer: "#ffdad2",
+      onTertiaryContainer: "#3d0a05",
+      accent: "#cf3f2a",
+      onAccent: "#ffffff",
+      accent2: "#f4c95d",
+      onAccent2: "#33240a",
+      gradientFrom: "#006a6a",
+      gradientVia: "#0e9bb5",
+      gradientTo: "#ff7a59",
+      patternColor: "#cf3f2a",
       surface: "#f4fbfa",
       surfaceContainerLowest: "#ffffff",
       surfaceContainerLow: "#eef5f4",
@@ -209,14 +314,22 @@ export const M3_SCHEMES = {
       onPrimary: "#003737",
       primaryContainer: "#004f50",
       onPrimaryContainer: "#9cf1f0",
-      secondary: "#b0cccb",
-      onSecondary: "#1c3535",
-      secondaryContainer: "#324b4b",
-      onSecondaryContainer: "#cce8e7",
-      tertiary: "#b3c8e8",
-      onTertiary: "#1c314b",
-      tertiaryContainer: "#334863",
-      onTertiaryContainer: "#d3e4ff",
+      secondary: "#8fd0f2",
+      onSecondary: "#00334a",
+      secondaryContainer: "#004a66",
+      onSecondaryContainer: "#bfe6f7",
+      tertiary: "#ffb59f",
+      onTertiary: "#4d150c",
+      tertiaryContainer: "#7a2a1e",
+      onTertiaryContainer: "#ffdad2",
+      accent: "#ff8a70",
+      onAccent: "#3d0f06",
+      accent2: "#f7d774",
+      onAccent2: "#33240a",
+      gradientFrom: "#80d5d4",
+      gradientVia: "#4fc3d9",
+      gradientTo: "#ff8a70",
+      patternColor: "#ff8a70",
       surface: "#0e1515",
       surfaceContainerLowest: "#090f0f",
       surfaceContainerLow: "#161d1d",
@@ -233,20 +346,39 @@ export const M3_SCHEMES = {
     },
   },
   amber: {
-    name: "Amber Gold",
+    name: "Honey Lava 蜂蜜熔岩",
+    tagline: "蜂蜜的甜，熔岩的热，浆果的酸",
+    story:
+      "琥珀金是流淌的蜂蜜，secondary 烧成熔岩橙，tertiary 留一片罗勒叶的绿解腻，强调色再点一颗浆果紫。温暖、浓郁、有食欲，天生为促销与餐桌而生。",
+    mood: ["温暖", "浓郁", "食欲"],
+    useCase: "餐饮美食 · 电商促销 · 温暖型品牌",
+    pattern: "diamonds",
+    signature: [
+      { name: "蜂蜜金", hex: "#D99B00", note: "流淌的甜" },
+      { name: "熔岩橙", hex: "#FF7A00", note: "刚出炉的热" },
+      { name: "浆果紫", hex: "#8E2A5C", note: "酸甜点缀" },
+    ],
     light: {
       primary: "#7a5900",
       onPrimary: "#ffffff",
       primaryContainer: "#ffdea1",
       onPrimaryContainer: "#261900",
-      secondary: "#6c5c3f",
+      secondary: "#9a3d00",
       onSecondary: "#ffffff",
-      secondaryContainer: "#f6e0bb",
-      onSecondaryContainer: "#251a04",
-      tertiary: "#4b6546",
+      secondaryContainer: "#ffdcc4",
+      onSecondaryContainer: "#331200",
+      tertiary: "#3f6b35",
       onTertiary: "#ffffff",
       tertiaryContainer: "#cdebc4",
-      onTertiaryContainer: "#092008",
+      onTertiaryContainer: "#0c2b08",
+      accent: "#c24e00",
+      onAccent: "#ffffff",
+      accent2: "#8e2a5c",
+      onAccent2: "#ffffff",
+      gradientFrom: "#d99b00",
+      gradientVia: "#ff7a00",
+      gradientTo: "#c2185b",
+      patternColor: "#9a3d00",
       surface: "#fff9ee",
       surfaceContainerLowest: "#ffffff",
       surfaceContainerLow: "#fbf3e4",
@@ -266,14 +398,22 @@ export const M3_SCHEMES = {
       onPrimary: "#402d00",
       primaryContainer: "#5c4300",
       onPrimaryContainer: "#ffdea1",
-      secondary: "#d9c4a0",
-      onSecondary: "#3b2e15",
-      secondaryContainer: "#53452a",
-      onSecondaryContainer: "#f6e0bb",
-      tertiary: "#b1cfa9",
-      onTertiary: "#1e361b",
-      tertiaryContainer: "#344d30",
+      secondary: "#ffb98a",
+      onSecondary: "#4a2200",
+      secondaryContainer: "#6e3408",
+      onSecondaryContainer: "#ffdcc4",
+      tertiary: "#a5d69a",
+      onTertiary: "#1c3a16",
+      tertiaryContainer: "#2e5228",
       onTertiaryContainer: "#cdebc4",
+      accent: "#ff9a3d",
+      onAccent: "#3d1e00",
+      accent2: "#f28bbd",
+      onAccent2: "#3d0f28",
+      gradientFrom: "#f5c144",
+      gradientVia: "#ff9a3d",
+      gradientTo: "#f28bbd",
+      patternColor: "#ffb98a",
       surface: "#17130b",
       surfaceContainerLowest: "#120e07",
       surfaceContainerLow: "#201b13",
@@ -290,7 +430,18 @@ export const M3_SCHEMES = {
     },
   },
   mono: {
-    name: "Monochrome",
+    name: "Silver Halide 银盐胶片",
+    tagline: "没有颜色，只有光与银盐的层次",
+    story:
+      "全套只用黑、白与银灰：墨黑负责态度，石墨负责结构，银灰负责呼吸，容器甚至故意反相成深色。像一张银盐胶片，克制、锐利、过目不忘。",
+    mood: ["克制", "锐利", "经典"],
+    useCase: "摄影与出版 · 极简品牌 · 高对比无障碍界面",
+    pattern: "halftone",
+    signature: [
+      { name: "墨黑", hex: "#111111", note: "态度" },
+      { name: "石墨灰", hex: "#6E6E6E", note: "结构" },
+      { name: "银盐白", hex: "#F5F5F5", note: "呼吸" },
+    ],
     light: {
       primary: "#0d0d0d",
       onPrimary: "#ffffff",
@@ -304,6 +455,14 @@ export const M3_SCHEMES = {
       onTertiary: "#ffffff",
       tertiaryContainer: "#d4d4d4",
       onTertiaryContainer: "#0d0d0d",
+      accent: "#000000",
+      onAccent: "#ffffff",
+      accent2: "#8a8a8a",
+      onAccent2: "#111111",
+      gradientFrom: "#111111",
+      gradientVia: "#6e6e6e",
+      gradientTo: "#d9d9d9",
+      patternColor: "#111111",
       surface: "#fafafa",
       surfaceContainerLowest: "#ffffff",
       surfaceContainerLow: "#f4f4f4",
@@ -331,6 +490,14 @@ export const M3_SCHEMES = {
       onTertiary: "#0d0d0d",
       tertiaryContainer: "#383838",
       onTertiaryContainer: "#f5f5f5",
+      accent: "#ffffff",
+      onAccent: "#000000",
+      accent2: "#b5b5b5",
+      onAccent2: "#111111",
+      gradientFrom: "#ffffff",
+      gradientVia: "#9e9e9e",
+      gradientTo: "#3d3d3d",
+      patternColor: "#ffffff",
       surface: "#0a0a0a",
       surfaceContainerLowest: "#040404",
       surfaceContainerLow: "#141414",
@@ -361,6 +528,15 @@ const TOKEN_MAP = {
   onTertiary: "--md-sys-color-on-tertiary",
   tertiaryContainer: "--md-sys-color-tertiary-container",
   onTertiaryContainer: "--md-sys-color-on-tertiary-container",
+  // cerlui 专属强调色与渐变：每套方案的标志性颜色，超出 M3 标准角色
+  accent: "--cerl-accent",
+  onAccent: "--cerl-on-accent",
+  accent2: "--cerl-accent-2",
+  onAccent2: "--cerl-on-accent-2",
+  gradientFrom: "--cerl-gradient-from",
+  gradientVia: "--cerl-gradient-via",
+  gradientTo: "--cerl-gradient-to",
+  patternColor: "--md-sys-pattern-color",
   surface: "--md-sys-color-surface",
   surfaceContainerLowest: "--md-sys-color-surface-container-lowest",
   surfaceContainerLow: "--md-sys-color-surface-container-low",
@@ -382,10 +558,18 @@ export const M3_PATTERNS = {
   waves: { name: "波浪律动", cssVar: "var(--md-sys-pattern-waves)" },
   diamonds: { name: "菱格星阵", cssVar: "var(--md-sys-pattern-diamonds)" },
   capsules: { name: "胶囊节拍", cssVar: "var(--md-sys-pattern-capsules)" },
+  halftone: { name: "银盐网点", cssVar: "var(--md-sys-pattern-halftone)" },
 };
 
 let activeSchemeKey = "baseline";
 let activePatternKey = "concentric";
+
+/** 取某套方案的独特内容（名称 / 故事 / 标志色 / 配对纹理等）。 */
+export function getSchemeMeta(schemeKey = activeSchemeKey) {
+  const key = schemeKey in M3_SCHEMES ? schemeKey : "baseline";
+  const { name, tagline, story, mood, useCase, pattern, signature } = M3_SCHEMES[key];
+  return { key, name, tagline, story, mood, useCase, pattern, signature };
+}
 
 export function getColorMode(target = document.documentElement) {
   return target.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -405,6 +589,7 @@ export function applyTheme(schemeKey = activeSchemeKey, mode = getColorMode(), t
   const resolvedMode = mode === "dark" ? "dark" : "light";
 
   target.setAttribute("data-theme", resolvedMode);
+  target.setAttribute("data-scheme", activeSchemeKey);
   const palette = scheme[resolvedMode];
 
   Object.entries(TOKEN_MAP).forEach(([key, cssVar]) => {
@@ -412,13 +597,19 @@ export function applyTheme(schemeKey = activeSchemeKey, mode = getColorMode(), t
       target.style.setProperty(cssVar, palette[key]);
     }
   });
-  if (palette.primary) {
+  if (!palette.patternColor && palette.primary) {
     target.style.setProperty("--md-sys-pattern-color", palette.primary);
   }
 
   window.dispatchEvent(
     new CustomEvent("md-theme-change", {
-      detail: { scheme: activeSchemeKey, mode: resolvedMode, palette, pattern: activePatternKey },
+      detail: {
+        scheme: activeSchemeKey,
+        mode: resolvedMode,
+        palette,
+        pattern: activePatternKey,
+        meta: getSchemeMeta(activeSchemeKey),
+      },
     })
   );
 
@@ -427,6 +618,38 @@ export function applyTheme(schemeKey = activeSchemeKey, mode = getColorMode(), t
 
 export function setColorMode(mode, target = document.documentElement) {
   return applyTheme(activeSchemeKey, mode, target);
+}
+
+/**
+ * Circular-reveal color-mode switch: the new mode expands as a circle
+ * from the given point (usually the toggle button center) via the
+ * View Transitions API. Falls back to an instant switch when the API
+ * is unavailable or the user prefers reduced motion.
+ * revealColorMode("dark", { x: 120, y: 64 })
+ */
+export function revealColorMode(mode, { x, y, duration = 620, target = document.documentElement } = {}) {
+  const apply = () => applyTheme(activeSchemeKey, mode, target);
+  const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || typeof document.startViewTransition !== "function" || x == null || y == null) {
+    return apply();
+  }
+  if (!document.getElementById("cerl-reveal-style")) {
+    const style = document.createElement("style");
+    style.id = "cerl-reveal-style";
+    style.textContent =
+      "::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}" +
+      "::view-transition-new(root){z-index:1}::view-transition-old(root){z-index:0}";
+    document.head.appendChild(style);
+  }
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const transition = document.startViewTransition(apply);
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration, easing: "cubic-bezier(0.2, 0, 0, 1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  }).catch(() => {});
+  return transition;
 }
 
 export function toggleColorMode(target = document.documentElement) {

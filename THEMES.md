@@ -1,19 +1,38 @@
 # cerlui-kit 预设主题一键使用指南
 
-本文档提供 **cerlui-kit** 全部 **6 套内置预设主题**（浅色 + 深色）与 **5 套全局联动几何纹理** 的一键调用代码，支持原生 JS、React、Vue 3 及纯 CSS，复制即可生效。
+本文档提供 **cerlui-kit** 全部 **6 套内置预设主题**（浅色 + 深色）与 **6 套全局联动几何纹理** 的一键调用代码，支持原生 JS、React、Vue 3 及纯 CSS，复制即可生效。
 
 ---
 
 ## 1. 内置 6 套预设主题一览
 
-| 主题 Key | 名称 | 浅色 Primary | 深色 Primary | 风格说明 |
+每套方案不只是主色不同：`secondary` / `tertiary` 分属不同色相家族，并各有三枚**标志色**、专属强调色与渐变、配对纹理和一段主题故事。方案 Key 保持不变，旧代码无需修改。
+
+| 主题 Key | 名称 | 标志色（主 / 辅 / 点缀） | 配对纹理 | 风格与适用场景 |
 | --- | --- | --- | --- | --- |
-| `baseline` | M3 Baseline | `#6750A4` | `#D0BCFF` | Material Design 3 默认基准紫 |
-| `blue` | Google Blue | `#0B57D0` | `#A8C7FA` | 专业冷静的钴蓝科技风 |
-| `sage` | M3 Sage Green | `#386A20` | `#9CD67D` | 柔和自然的鼠尾草绿 |
-| `teal` | Ocean Teal | `#006A6A` | `#80D5D4` | 清爽通透的海洋青 |
-| `amber` | Amber Gold | `#7A5900` | `#F5C144` | 温暖高质感的琥珀暖黄 |
-| `mono` | Monochrome | `#0D0D0D` | `#FFFFFF` | 极简高对比反相黑白（选中态强反差） |
+| `baseline` | Iris Nebula 鸢尾星云 | 鸢尾紫 `#6750A4` · 霓虹玫红 `#D81B7A` · 星尘青 `#22B8CF` | 同心圆环 | 星云晕染的灵感感，适合创意工具、AI 产品 |
+| `blue` | Cobalt Depth 深海钴蓝 | 钴蓝 `#0B57D0` · 电光青 `#00A3C7` · 信号黄 `#F5B800` | 几何半圆 | 冷静精密带一记提醒黄，适合数据平台、金融科技 |
+| `sage` | Sage & Clay 苔原陶土 | 鼠尾草绿 `#386A20` · 陶土赭红 `#C75B39` · 奶油黄 `#E9C46A` | 胶囊节拍 | 植物配手作陶土，适合健康生活、有机品牌 |
+| `teal` | Coral Lagoon 珊瑚礁湖 | 礁湖青 `#006A6A` · 珊瑚橙 `#FF7A59` · 沙滩金 `#F4C95D` | 波浪律动 | 清爽里带热带心跳，适合旅行、年轻消费品牌 |
+| `amber` | Honey Lava 蜂蜜熔岩 | 蜂蜜金 `#D99B00` · 熔岩橙 `#FF7A00` · 浆果紫 `#8E2A5C` | 菱格星阵 | 温暖浓郁有食欲，适合餐饮、电商促销 |
+| `mono` | Silver Halide 银盐胶片 | 墨黑 `#111111` · 石墨灰 `#6E6E6E` · 银盐白 `#F5F5F5` | 银盐网点 | 纯黑白银灰、容器反相，适合摄影出版、极简品牌 |
+
+`applyTheme()` 除 M3 标准角色外，还会写入每套方案专属的强调色与渐变变量，可直接用于横幅、徽章、图表等需要“这套主题的味道”的地方：
+
+```css
+--cerl-accent        /* 标志性强调色 */
+--cerl-on-accent
+--cerl-accent-2      /* 第二强调色 */
+--cerl-on-accent-2
+--cerl-gradient-from /* 专属三色渐变 */
+--cerl-gradient-via
+--cerl-gradient-to
+--cerl-gradient      /* 现成的 linear-gradient(...) */
+```
+
+主题故事等独特内容可通过 `getSchemeMeta(key)` 读取（名称、标语、故事、情绪词、适用场景、配对纹理、标志色），`md-theme-change` 事件的 `detail.meta` 也会携带；根元素同时会被打上 `data-scheme` 属性。演示页切换方案时会自动配对专属纹理并展示故事卡，库本身不强制切换纹理。
+
+纹理强度由两个令牌控制：`--md-sys-pattern-opacity`（默认 `0.07`，卡片 / 顶栏 / Hero 等大面积表面，仅作若有若无的底纹）与 `--md-sys-pattern-opacity-strong`（默认 `0.20`，彩色色块、图片占位等以纹理为展示主体的区域，仍可辨认）。想更淡或更浓时在 `:root` 覆盖这两个值即可，无需改组件。
 
 ---
 
@@ -27,19 +46,19 @@ import "cerlui-kit";
 import { applyTheme, applyPattern, toggleColorMode } from "cerlui-kit";
 
 // 一键启用预设主题（第二个参数支持 "light" | "dark"，省略则保持当前深浅色）
-applyTheme("mono", "light");     // 黑白浅色主题
-applyTheme("mono", "dark");      // 黑白深色主题
-applyTheme("amber", "light");    // 琥珀黄浅色主题
-applyTheme("baseline", "light"); // 默认基准紫
-applyTheme("blue", "light");     // 钴蓝
-applyTheme("sage", "light");     // 鼠尾草绿
-applyTheme("teal", "light");     // 海洋青
+applyTheme("mono", "light");     // 银盐胶片浅色
+applyTheme("mono", "dark");      // 银盐胶片深色
+applyTheme("amber", "light");    // 蜂蜜熔岩
+applyTheme("baseline", "light"); // 鸢尾星云（默认）
+applyTheme("blue", "light");     // 深海钴蓝
+applyTheme("sage", "light");     // 苔原陶土
+applyTheme("teal", "light");     // 珊瑚礁湖
 
 // 一键切换当前主题的浅色 / 深色模式
 toggleColorMode();
 
 // 一键切换全局几何矢量纹理（自动跟随当前主题色）
-// 可选: "concentric" | "arcs" | "waves" | "diamonds" | "capsules"
+// 可选: "concentric" | "arcs" | "waves" | "diamonds" | "capsules" | "halftone"
 applyPattern("concentric");
 ```
 
@@ -143,12 +162,12 @@ export function useCerluiTheme(initialScheme = "mono", initialMode = "light") {
 
 ```jsx
 const PRESETS = [
-  { key: "mono", label: "黑白" },
-  { key: "amber", label: "琥珀黄" },
-  { key: "baseline", label: "基准紫" },
-  { key: "blue", label: "钴蓝" },
-  { key: "sage", label: "鼠尾草绿" },
-  { key: "teal", label: "海洋青" },
+  { key: "baseline", label: "鸢尾星云" },
+  { key: "blue", label: "深海钴蓝" },
+  { key: "sage", label: "苔原陶土" },
+  { key: "teal", label: "珊瑚礁湖" },
+  { key: "amber", label: "蜂蜜熔岩" },
+  { key: "mono", label: "银盐胶片" },
 ];
 
 export function ThemeToolbar() {
@@ -183,7 +202,7 @@ import "cerlui-kit/tokens.css";
 import { CerluiPlugin, applyTheme } from "cerlui-kit/vue";
 import App from "./App.vue";
 
-// 启用琥珀黄预设主题
+// 启用蜂蜜熔岩预设主题
 applyTheme("amber", "light");
 
 createApp(App).use(CerluiPlugin).mount("#app");
@@ -205,7 +224,7 @@ console.log(exportThemeCSS());
 也可直接复制以下两套常用预设的纯 CSS 变量覆盖（放在 `cerlui-kit/tokens.css` 之后即可生效）：
 
 <details>
-<summary><b>点击展开：Monochrome 高对比黑白主题（Light &amp; Dark）纯 CSS</b></summary>
+<summary><b>点击展开：Silver Halide 银盐胶片主题（Light &amp; Dark）纯 CSS</b></summary>
 
 ```css
 :root {
@@ -229,7 +248,14 @@ console.log(exportThemeCSS());
   --md-sys-color-surface-container-highest: #dadada;
   --md-sys-color-on-surface: #0d0d0d;
   --md-sys-color-on-surface-variant: #4a4a4a;
-  --md-sys-pattern-color: #0d0d0d;
+  --md-sys-pattern-color: #111111;
+  --cerl-accent: #000000;
+  --cerl-on-accent: #ffffff;
+  --cerl-accent-2: #8a8a8a;
+  --cerl-on-accent-2: #111111;
+  --cerl-gradient-from: #111111;
+  --cerl-gradient-via: #6e6e6e;
+  --cerl-gradient-to: #d9d9d9;
 }
 
 [data-theme="dark"] {
@@ -254,13 +280,20 @@ console.log(exportThemeCSS());
   --md-sys-color-on-surface: #f5f5f5;
   --md-sys-color-on-surface-variant: #b5b5b5;
   --md-sys-pattern-color: #ffffff;
+  --cerl-accent: #ffffff;
+  --cerl-on-accent: #000000;
+  --cerl-accent-2: #b5b5b5;
+  --cerl-on-accent-2: #111111;
+  --cerl-gradient-from: #ffffff;
+  --cerl-gradient-via: #9e9e9e;
+  --cerl-gradient-to: #3d3d3d;
 }
 ```
 
 </details>
 
 <details>
-<summary><b>点击展开：Amber Gold 琥珀黄主题（Light &amp; Dark）纯 CSS</b></summary>
+<summary><b>点击展开：Honey Lava 蜂蜜熔岩主题（Light &amp; Dark）纯 CSS</b></summary>
 
 ```css
 :root {
@@ -268,14 +301,14 @@ console.log(exportThemeCSS());
   --md-sys-color-on-primary: #ffffff;
   --md-sys-color-primary-container: #ffdea1;
   --md-sys-color-on-primary-container: #261900;
-  --md-sys-color-secondary: #6c5c3f;
+  --md-sys-color-secondary: #9a3d00;
   --md-sys-color-on-secondary: #ffffff;
-  --md-sys-color-secondary-container: #f6e0bb;
-  --md-sys-color-on-secondary-container: #251a04;
-  --md-sys-color-tertiary: #4b6546;
+  --md-sys-color-secondary-container: #ffdcc4;
+  --md-sys-color-on-secondary-container: #331200;
+  --md-sys-color-tertiary: #3f6b35;
   --md-sys-color-on-tertiary: #ffffff;
   --md-sys-color-tertiary-container: #cdebc4;
-  --md-sys-color-on-tertiary-container: #092008;
+  --md-sys-color-on-tertiary-container: #0c2b08;
   --md-sys-color-surface: #fff9ee;
   --md-sys-color-surface-container-lowest: #ffffff;
   --md-sys-color-surface-container-low: #fbf3e4;
@@ -284,7 +317,14 @@ console.log(exportThemeCSS());
   --md-sys-color-surface-container-highest: #e9e1d0;
   --md-sys-color-on-surface: #201b13;
   --md-sys-color-on-surface-variant: #4e4639;
-  --md-sys-pattern-color: #7a5900;
+  --md-sys-pattern-color: #9a3d00;
+  --cerl-accent: #c24e00;
+  --cerl-on-accent: #ffffff;
+  --cerl-accent-2: #8e2a5c;
+  --cerl-on-accent-2: #ffffff;
+  --cerl-gradient-from: #d99b00;
+  --cerl-gradient-via: #ff7a00;
+  --cerl-gradient-to: #c2185b;
 }
 
 [data-theme="dark"] {
@@ -292,13 +332,13 @@ console.log(exportThemeCSS());
   --md-sys-color-on-primary: #402d00;
   --md-sys-color-primary-container: #5c4300;
   --md-sys-color-on-primary-container: #ffdea1;
-  --md-sys-color-secondary: #d9c4a0;
-  --md-sys-color-on-secondary: #3b2e15;
-  --md-sys-color-secondary-container: #53452a;
-  --md-sys-color-on-secondary-container: #f6e0bb;
-  --md-sys-color-tertiary: #b1cfa9;
-  --md-sys-color-on-tertiary: #1e361b;
-  --md-sys-color-tertiary-container: #344d30;
+  --md-sys-color-secondary: #ffb98a;
+  --md-sys-color-on-secondary: #4a2200;
+  --md-sys-color-secondary-container: #6e3408;
+  --md-sys-color-on-secondary-container: #ffdcc4;
+  --md-sys-color-tertiary: #a5d69a;
+  --md-sys-color-on-tertiary: #1c3a16;
+  --md-sys-color-tertiary-container: #2e5228;
   --md-sys-color-on-tertiary-container: #cdebc4;
   --md-sys-color-surface: #17130b;
   --md-sys-color-surface-container-lowest: #120e07;
@@ -308,7 +348,14 @@ console.log(exportThemeCSS());
   --md-sys-color-surface-container-highest: #3a342b;
   --md-sys-color-on-surface: #ece1d4;
   --md-sys-color-on-surface-variant: #d1c5b4;
-  --md-sys-pattern-color: #f5c144;
+  --md-sys-pattern-color: #ffb98a;
+  --cerl-accent: #ff9a3d;
+  --cerl-on-accent: #3d1e00;
+  --cerl-accent-2: #f28bbd;
+  --cerl-on-accent-2: #3d0f28;
+  --cerl-gradient-from: #f5c144;
+  --cerl-gradient-via: #ff9a3d;
+  --cerl-gradient-to: #f28bbd;
 }
 ```
 

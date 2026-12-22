@@ -4,10 +4,11 @@
  *   <option value="amber">Amber Gold 琥珀黄</option>
  * </md-select>
  *
- * cerlui standardized dropdown select:
- * - 8px tonal trigger distinct from base surface, rotating spring chevron
- * - 12px floating menu panel with 4px padding -> 8px concentric options
- * - High-contrast secondary-container selected state with checkmark
+ * Material 3 filled select, aligned with md-text-field:
+ * - 56px filled trigger (surface-container-highest, 4px 4px 0 0,
+ *   1px bottom indicator, 2px primary when open/focused), floating label
+ * - Menu: surface-container, extra-small (4px) corners, elevation-2,
+ *   48px options, 8% hover state layer, secondary-container selected
  * - Full keyboard navigation (ArrowUp / ArrowDown / Enter / Escape)
  */
 import { upgradeProperty } from "../utils/dom.js";
@@ -176,72 +177,72 @@ export class MdSelect extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; width: 100%; position: relative; }
-        .field {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          width: 100%;
-        }
-        .label {
-          font-family: var(--md-sys-typescale-brand-font, inherit);
-          font-size: 0.8rem;
-          font-weight: 500;
-          color: var(--md-sys-color-on-surface-variant, #49454f);
-        }
-        .select-wrap {
-          position: relative;
-          width: 100%;
-        }
+        .field { width: 100%; }
+        .field.is-disabled { opacity: 0.38; pointer-events: none; }
+        .select-wrap { position: relative; width: 100%; }
         .trigger {
           width: 100%;
-          height: 44px;
-          padding: 0 14px;
-          border-radius: var(--md-sys-shape-corner-medium, 8px);
-          border: var(--md-sys-stroke-width, 1px) solid transparent;
+          height: 56px;
+          box-sizing: border-box;
+          padding: 0 12px 0 16px;
+          border-radius: var(--md-sys-shape-corner-extra-small, 4px) var(--md-sys-shape-corner-extra-small, 4px) 0 0;
+          border: none;
+          border-bottom: 1px solid var(--md-sys-color-on-surface-variant, #49454f);
           background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
           color: var(--md-sys-color-on-surface, #1d1b20);
           font-family: var(--md-sys-typescale-plain-font, inherit);
-          font-size: 0.92rem;
-          font-weight: 500;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: 12px;
           cursor: pointer;
           text-align: left;
           transition:
             background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            border-color var(--md-sys-motion-duration-fast-effects, 150ms) ease,
-            box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) ease;
+            border-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .trigger:hover:not([disabled]) {
-          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) 6%, var(--md-sys-color-surface-container-highest, #e6e0e9));
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-surface-container-highest, #e6e0e9));
+          border-bottom-color: var(--md-sys-color-on-surface, #1d1b20);
         }
         .trigger:focus-visible,
         .select-wrap.open .trigger {
           outline: none;
-          border-color: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 75%, transparent);
-          box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 14%, transparent);
+          border-bottom: 2px solid var(--md-sys-color-primary, #6750a4);
         }
-        .trigger[disabled] {
-          opacity: 0.38;
-          pointer-events: none;
+        .texts {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          min-width: 0;
+        }
+        .label {
+          font-size: 12px;
+          line-height: 16px;
+          color: var(--md-sys-color-on-surface-variant, #49454f);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          transition: color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
+        }
+        .trigger:focus-visible .label,
+        .select-wrap.open .label {
+          color: var(--md-sys-color-primary, #6750a4);
         }
         .value-text {
+          font-size: 16px;
+          line-height: 24px;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
         }
-        .placeholder {
-          color: var(--md-sys-color-on-surface-variant, #49454f);
-          font-weight: 400;
-        }
+        .placeholder { color: var(--md-sys-color-on-surface-variant, #49454f); }
         .chevron {
-          width: 18px;
-          height: 18px;
+          width: 24px;
+          height: 24px;
           flex-shrink: 0;
           color: var(--md-sys-color-on-surface-variant, #49454f);
-          transition: transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1));
+          transition: transform var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .select-wrap.open .chevron {
           transform: rotate(180deg);
@@ -249,92 +250,88 @@ export class MdSelect extends HTMLElement {
         }
         .menu {
           position: absolute;
-          top: calc(100% + 6px);
+          top: 100%;
           left: 0;
           right: 0;
           z-index: 120;
-          padding: 4px;
-          border-radius: 12px;
-          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
-          border: var(--md-sys-stroke-width, 1px) solid var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
-          box-shadow: var(--md-sys-elevation-3);
+          padding: 8px 0;
+          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+          background-color: var(--md-sys-color-surface-container, #f3edf7);
+          box-shadow: var(--md-sys-elevation-2);
           display: flex;
           flex-direction: column;
-          gap: 2px;
-          max-height: 240px;
+          max-height: 288px;
           overflow-y: auto;
           opacity: 0;
           visibility: hidden;
-          transform: translateY(-6px) scale(0.97);
-          transform-origin: top center;
+          transform: translateY(-4px);
           pointer-events: none;
           transition:
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            transform var(--md-sys-motion-duration-fast-effects, 150ms) ease,
             opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease,
             visibility 0s linear 150ms;
         }
         .select-wrap.open .menu {
           opacity: 1;
           visibility: visible;
-          transform: translateY(0) scale(1);
+          transform: translateY(0);
           pointer-events: auto;
           transition:
-            transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            transform var(--md-sys-motion-duration-fast-effects, 150ms) ease,
             opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease,
             visibility 0s linear 0s;
         }
         .option {
           width: 100%;
-          min-height: 36px;
-          padding: 6px 12px;
-          border-radius: var(--md-sys-shape-corner-medium, 8px);
+          height: 48px;
+          box-sizing: border-box;
+          padding: 0 12px;
           border: none;
           background: transparent;
           color: var(--md-sys-color-on-surface, #1d1b20);
           font-family: var(--md-sys-typescale-plain-font, inherit);
-          font-size: 0.88rem;
-          font-weight: 500;
+          font-size: 16px;
+          line-height: 24px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
+          gap: 12px;
           cursor: pointer;
           text-align: left;
-          transition: background-color 140ms ease, color 140ms ease;
+          transition: background-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .option:hover,
         .option.focused {
-          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) 8%, transparent);
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), transparent);
+        }
+        .option:active {
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-pressed-opacity, 0.12) * 100%), transparent);
         }
         .option.selected {
           background-color: var(--md-sys-color-secondary-container, #e8def8);
           color: var(--md-sys-color-on-secondary-container, #1d192b);
-          font-weight: 600;
         }
-        .option[disabled] {
-          opacity: 0.38;
-          pointer-events: none;
+        .option.selected:hover,
+        .option.selected.focused {
+          background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container, #1d192b) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-secondary-container, #e8def8));
         }
+        .option[disabled] { opacity: 0.38; pointer-events: none; }
         .check {
-          width: 16px;
-          height: 16px;
+          width: 20px;
+          height: 20px;
           flex-shrink: 0;
           opacity: 0;
-          transform: scale(0.5);
-          transition: transform 220ms ease, opacity 140ms ease;
         }
-        .option.selected .check {
-          opacity: 1;
-          transform: scale(1);
-        }
+        .option.selected .check { opacity: 1; }
         .helper {
-          font-size: 0.76rem;
+          display: block;
+          font-size: 12px;
+          line-height: 16px;
           color: var(--md-sys-color-on-surface-variant, #49454f);
-          padding-left: 2px;
+          padding: 4px 16px 0;
         }
       </style>
-      <div class="field">
-        ${label ? `<span class="label">${this._escapeHtml(label)}</span>` : ""}
+      <div class="field ${disabled ? "is-disabled" : ""}">
         <div class="select-wrap ${this._open ? "open" : ""}">
           <button
             class="trigger"
@@ -342,10 +339,14 @@ export class MdSelect extends HTMLElement {
             role="combobox"
             aria-haspopup="listbox"
             aria-expanded="${this._open}"
+            aria-label="${this._escapeHtml(label || placeholder)}"
             ${disabled ? "disabled" : ""}
           >
-            <span class="value-text ${current ? "" : "placeholder"}">
-              ${this._escapeHtml(current ? current.label : placeholder)}
+            <span class="texts">
+              ${label ? `<span class="label">${this._escapeHtml(label)}</span>` : ""}
+              <span class="value-text ${current ? "" : "placeholder"}">
+                ${this._escapeHtml(current ? current.label : placeholder)}
+              </span>
             </span>
             <svg class="chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>

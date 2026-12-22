@@ -4,25 +4,37 @@ const CARD_SHEET = createSheet(`
   :host { display: block; }
   .card {
     position: relative;
-    border-radius: var(--md-sys-shape-corner-large, 16px);
-    padding: 20px;
-    border: var(--md-sys-stroke-width, 1px) solid var(--md-sys-stroke-subtle, rgba(202, 196, 208, 0.55));
+    border-radius: var(--md-sys-shape-corner-medium, 12px);
+    padding: 16px;
+    border: none;
+    color: var(--md-sys-color-on-surface, #1d1b20);
     transition:
-      background-color 0.25s ease,
-      box-shadow 0.22s ease,
-      border-color 0.25s ease,
-      transform var(--md-sys-motion-duration-fast-spatial, 340ms) var(--md-sys-motion-spring-fast-spatial, ease);
+      background-color 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
   }
   .card.interactive {
     cursor: pointer;
   }
-  .card.interactive:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--md-sys-elevation-2);
-    border-color: var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
+  /* M3 state layer: on-surface at hover opacity, above the container
+     (and texture) but below the content. */
+  .card.interactive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--md-sys-color-on-surface, #1d1b20);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.15s ease;
   }
-  .card.interactive:active {
-    transform: translateY(0) scale(0.99);
+  .card.interactive:hover::after {
+    opacity: var(--md-sys-state-hover-opacity, 0.08);
+  }
+  :host(:focus-visible) .card {
+    outline: 2px solid var(--md-sys-color-primary, #6750a4);
+    outline-offset: 2px;
   }
   .card.textured::before {
     content: "";
@@ -30,7 +42,7 @@ const CARD_SHEET = createSheet(`
     inset: 0;
     border-radius: inherit;
     background-color: var(--md-sys-pattern-color, var(--md-sys-color-primary, #6750a4));
-    opacity: 0.08;
+    opacity: var(--md-sys-pattern-opacity, 0.07);
     -webkit-mask-image: var(--_card-pattern, var(--md-sys-pattern-active, var(--md-sys-pattern-concentric)));
     mask-image: var(--_card-pattern, var(--md-sys-pattern-active, var(--md-sys-pattern-concentric)));
     -webkit-mask-size: 180px 120px;
@@ -39,33 +51,38 @@ const CARD_SHEET = createSheet(`
     mask-repeat: repeat;
     pointer-events: none;
     z-index: 0;
-    transition: background-color 0.25s ease;
+    transition: background-color 0.2s ease;
   }
   .card-body {
     position: relative;
     z-index: 1;
   }
-  .filled {
-    background-color: var(--md-sys-color-surface-container, #f3edf7);
-  }
-  .tonal {
-    background-color: var(--md-sys-color-surface-container-high, #ece6f0);
-    border-color: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 12%, var(--md-sys-stroke-subtle, rgba(202, 196, 208, 0.55)));
-  }
+  /* M3 card types. Legacy "tonal" is kept as an alias of "filled". */
   .elevated {
-    background-color: var(--md-sys-color-surface-container-lowest, #ffffff);
+    background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+  .elevated.interactive:hover {
     box-shadow: var(--md-sys-elevation-2);
   }
+  .filled,
+  .tonal {
+    background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+    box-shadow: none;
+  }
   .outlined {
-    background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
-    border-color: var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
+    background-color: var(--md-sys-color-surface, #fef7ff);
+    border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    box-shadow: none;
   }
 `);
 
-const VALID_PATTERNS = new Set(["concentric", "arcs", "waves", "diamonds", "capsules"]);
+const VALID_PATTERNS = new Set(["concentric", "arcs", "waves", "diamonds", "capsules", "halftone"]);
 
 /**
- * <md-card variant="filled|elevated|outlined|tonal" textured interactive>
+ * <md-card variant="elevated|filled|outlined|tonal" textured interactive>
+ * Material 3 card: medium (12px) corners, flat tonal surfaces, no texture
+ * unless `textured` is set. "tonal" is a legacy alias of "filled".
  * High-performance card using a shared constructable stylesheet (zero CSS re-parse per card).
  */
 export class MdCard extends HTMLElement {
@@ -100,6 +117,13 @@ export class MdCard extends HTMLElement {
     const interactive = this.hasAttribute("interactive");
 
     this._card.className = `card ${variant}${textured ? " textured" : ""}${interactive ? " interactive" : ""}`;
+    if (interactive && !this.hasAttribute("tabindex")) {
+      this.setAttribute("tabindex", "0");
+      this._autoTabIndex = true;
+    } else if (!interactive && this._autoTabIndex) {
+      this.removeAttribute("tabindex");
+      this._autoTabIndex = false;
+    }
     if (texturedAttr && VALID_PATTERNS.has(texturedAttr)) {
       this._card.style.setProperty("--_card-pattern", `var(--md-sys-pattern-${texturedAttr})`);
     } else {

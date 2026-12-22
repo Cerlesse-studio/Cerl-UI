@@ -1,12 +1,14 @@
 /**
- * <md-dialog headline="标题">
- * M3 Expressive two-phase spring enter & exit modal (20px large container).
+ * <md-dialog headline="标题" textured>
+ * Material 3 basic dialog: extra-large (28px) corners on
+ * surface-container-high, elevation-3, 32% black scrim, 24px padding.
+ * No texture unless `textured` is set.
  */
 import { upgradeProperty } from "../utils/dom.js";
 
 export class MdDialog extends HTMLElement {
   static get observedAttributes() {
-    return ["open", "headline"];
+    return ["open", "headline", "textured"];
   }
 
   constructor() {
@@ -45,13 +47,22 @@ export class MdDialog extends HTMLElement {
     window.removeEventListener("keydown", this._onKeyDown);
   }
 
-  attributeChangedCallback() {
-    if (this.isConnected) this.sync();
+  attributeChangedCallback(name, oldVal, newVal) {
+    if (!this.isConnected || oldVal === newVal) return;
+    if (name === "headline") {
+      this.render();
+      return;
+    }
+    this.sync();
   }
 
   sync() {
     const scrim = this.shadowRoot.querySelector(".scrim");
     if (scrim) scrim.classList.toggle("open", this.open);
+    const dialog = this.shadowRoot.querySelector(".dialog");
+    if (dialog) dialog.classList.toggle("textured", this.hasAttribute("textured"));
+    const headline = this.shadowRoot.querySelector(".headline");
+    if (headline) headline.textContent = this.getAttribute("headline") || "";
   }
 
   render() {
@@ -61,8 +72,7 @@ export class MdDialog extends HTMLElement {
         .scrim {
           position: fixed;
           inset: 0;
-          background-color: rgba(0, 0, 0, 0.42);
-          backdrop-filter: blur(4px);
+          background-color: rgba(0, 0, 0, 0.32);
           display: grid;
           place-items: center;
           z-index: 300;
@@ -71,85 +81,127 @@ export class MdDialog extends HTMLElement {
           visibility: hidden;
           pointer-events: none;
           transition:
-            opacity var(--md-sys-motion-duration-default-effects, 220ms) var(--md-sys-motion-spring-default-effects, ease),
-            visibility 0s linear 220ms;
+            opacity 200ms ease,
+            visibility 0s linear 200ms;
         }
         .scrim.open {
           opacity: 1;
           visibility: visible;
           pointer-events: auto;
           transition:
-            opacity var(--md-sys-motion-duration-default-effects, 220ms) var(--md-sys-motion-spring-default-effects, ease),
+            opacity 200ms ease,
             visibility 0s linear 0s;
         }
         .dialog {
+          position: relative;
           background-color: var(--md-sys-color-surface-container-high, #ece6f0);
-          border: var(--md-sys-stroke-width, 1px) solid var(--md-sys-stroke-medium, rgba(121, 116, 126, 0.35));
-          border-radius: var(--md-sys-shape-corner-extra-large, 20px);
-          max-width: 420px;
+          color: var(--md-sys-color-on-surface, #1d1b20);
+          border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+          max-width: 560px;
           width: 100%;
+          box-sizing: border-box;
+          padding: 24px;
           overflow: hidden;
           box-shadow: var(--md-sys-elevation-3);
-          transform: translateY(20px) scale(0.92);
+          transform: translateY(8px);
           opacity: 0;
-          will-change: transform, opacity;
           transition:
-            transform var(--md-sys-motion-duration-default-spatial, 460ms) var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
-            opacity var(--md-sys-motion-duration-fast-effects, 150ms) ease;
+            transform 250ms cubic-bezier(0.2, 0, 0, 1),
+            opacity 200ms ease;
         }
         .scrim.open .dialog {
-          transform: translateY(0) scale(1);
+          transform: translateY(0);
           opacity: 1;
         }
-        .header {
-          position: relative;
-          overflow: hidden;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 18px 22px 14px;
-          border-bottom: 1px solid var(--md-sys-stroke-subtle, rgba(202, 196, 208, 0.55));
-          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
-        }
-        .header::before {
+        .dialog.textured::before {
           content: "";
           position: absolute;
           inset: 0;
           background-color: var(--md-sys-pattern-color, var(--md-sys-color-primary, #6750a4));
-          opacity: 0.09;
+          opacity: var(--md-sys-pattern-opacity, 0.07);
           -webkit-mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
           mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
           -webkit-mask-size: 160px 106px;
           mask-size: 160px 106px;
           pointer-events: none;
-          transition: background-color 0.25s ease;
         }
-        .icon, .headline { position: relative; z-index: 1; }
-        .icon { color: var(--md-sys-color-primary, #6750a4); display: inline-flex; }
+        .header, .content, .actions { position: relative; z-index: 1; }
+        .header {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 16px;
+        }
+        .header.empty { display: none; }
+        .icon { color: var(--md-sys-color-secondary, #625b71); display: inline-flex; }
+        .icon:empty { display: none; }
         .headline {
-          font-family: var(--md-sys-typescale-brand-font, inherit);
-          font-size: 1.15rem;
-          font-weight: 600;
+          font-family: var(--md-sys-typescale-plain-font, inherit);
+          font-size: 24px;
+          line-height: 32px;
+          font-weight: 400;
           margin: 0;
           color: var(--md-sys-color-on-surface, #1d1b20);
         }
         .content {
-          padding: 18px 22px;
-          font-size: 0.9rem;
+          font-family: var(--md-sys-typescale-plain-font, inherit);
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0.25px;
           color: var(--md-sys-color-on-surface-variant, #49454f);
-          line-height: 1.6;
         }
         .actions {
           display: flex;
           justify-content: flex-end;
+          align-items: center;
           gap: 8px;
-          padding: 12px 22px 18px;
-          border-top: 1px solid var(--md-sys-stroke-subtle, rgba(202, 196, 208, 0.55));
-          background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+          margin-top: 24px;
+        }
+        .actions.empty { display: none; }
+        /* Plain slotted <button>s get the M3 text-button treatment;
+           component buttons (e.g. <md-button variant="text">) style themselves. */
+        .actions ::slotted(button) {
+          border: none;
+          background: none;
+          color: var(--md-sys-color-primary, #6750a4);
+          font-family: var(--md-sys-typescale-plain-font, inherit);
+          font-size: 14px;
+          line-height: 20px;
+          font-weight: 500;
+          letter-spacing: 0.1px;
+          height: 40px;
+          padding: 0 12px;
+          border-radius: var(--md-sys-shape-corner-small, 8px);
+          cursor: pointer;
+          transition: background-color 0.15s ease;
+        }
+        .actions ::slotted(button):hover {
+          background-color: color-mix(in srgb, var(--md-sys-color-primary, #6750a4) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), transparent);
+        }
+        .actions ::slotted(button):focus-visible {
+          outline: 2px solid var(--md-sys-color-primary, #6750a4);
+          outline-offset: 2px;
+        }
+
+        /* Non-linear press: quick squash in, springy overshoot release */
+        .actions ::slotted(button) {
+          transition:
+            transform var(--md-sys-motion-press-release-duration, 340ms) var(--md-sys-motion-spring-fast-spatial, cubic-bezier(0.34, 1.56, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+            color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+        }
+        .actions ::slotted(button):active:not(:disabled) {
+          transform: scale(0.94);
+          transition:
+            transform var(--md-sys-motion-press-in-duration, 120ms) var(--md-sys-motion-press-in-easing, cubic-bezier(0.34, 1.3, 0.64, 1)),
+            background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .actions ::slotted(button), .actions ::slotted(button):active { transition: none; transform: none; }
         }
       </style>
       <div class="scrim ${this.open ? "open" : ""}" role="dialog" aria-modal="true">
-        <div class="dialog">
+        <div class="dialog ${this.hasAttribute("textured") ? "textured" : ""}">
           <div class="header">
             <div class="icon"><slot name="icon"></slot></div>
             ${headline ? `<h3 class="headline">${headline}</h3>` : ""}
@@ -164,6 +216,21 @@ export class MdDialog extends HTMLElement {
     scrim.addEventListener("click", (e) => {
       if (e.target === scrim) this.close();
     });
+
+    // Hide the header/actions rows when nothing is slotted into them,
+    // so the 24px padding stays exact.
+    const syncSlotRow = (slotName, rowSelector, alwaysShow) => {
+      const slot = this.shadowRoot.querySelector(`slot[name="${slotName}"]`);
+      const row = this.shadowRoot.querySelector(rowSelector);
+      if (!slot || !row) return;
+      const update = () => {
+        row.classList.toggle("empty", !alwaysShow && slot.assignedNodes().length === 0);
+      };
+      slot.addEventListener("slotchange", update);
+      update();
+    };
+    syncSlotRow("icon", ".header", Boolean(headline));
+    syncSlotRow("actions", ".actions", false);
   }
 }
 

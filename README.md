@@ -5,7 +5,7 @@
 <br />
 
 <h3>一套零依赖、原生驱动全前端框架的现代化 Web Components UI 组件库</h3>
-<p>物理弹簧动效 · 4px 同心圆规范 · Tonal 动态色彩 · 5 套全局联动几何矢量纹理</p>
+<p>物理弹簧动效 · 4px 同心圆规范 · Tonal 动态色彩 · 6 套全局联动几何矢量纹理</p>
 
 <p>
   <a href="https://www.npmjs.com/package/cerlui-kit">
@@ -44,10 +44,10 @@
 | 维度 | cerlui (`cerlui-kit`) |
 | --- | --- |
 | **全框架原生通用** | 基于标准 W3C Web Components 与 Shadow DOM，零运行时框架绑定，原生兼容 **Vanilla JS / HTML、React 18–19、Vue 3、Svelte、Angular** |
-| **物理弹簧动效** | 内置 Spatial（弹性空间过冲）与 Effects（临界阻尼无过冲）两套 CSS `linear()` 弹簧曲线及 JS 实时弹簧求解器 `animateSpring()` |
-| **4px 同心圆规范** | 全组件遵循 `4px / 6px / 8px / 12px / 16px / 20px / 9999px` 阶梯与 `外圆角 = 内圆角 + 内边距` 同心圆法则，边缘曲线自然平行 |
-| **纯色调表面分层** | 每个交互组件均使用独立 Tonal Surface 层级，与页面最底层背景形成清晰视觉区分，去除冗余外框割裂感 |
-| **全局联动几何纹理** | 内置 5 套 Bauhaus 风格 SVG 矢量遮罩纹理（`concentric` / `arcs` / `waves` / `diamonds` / `capsules`），自动随全局主题色与深浅色模式实时变色 |
+| **物理弹簧动效** | 内置 Spatial（弹性空间过冲）与 Effects（临界阻尼无过冲）两套 CSS `linear()` 弹簧曲线及 JS 实时弹簧求解器 `animateSpring()`；所有按钮带非线性点击动画（按下 120ms 减速收缩、松开弹簧过冲回弹，深度由 `--md-sys-motion-press-scale` 控制，尊重 `prefers-reduced-motion`） |
+| **M3 形状刻度** | 全组件遵循 Material 3 官方刻度 `4 / 8 / 12 / 16 / 20 / 28 / full`：按钮 8px 圆角四边形、搜索栏胶囊形、chip 8px、卡片 12px、FAB 与抽屉 16px、对话框 28px |
+| **现代简洁表面分层** | 以 surface-container 色调分层为主、阴影克制（仅 elevation 1–3 且只给 elevated/FAB/浮层），无彩色阴影与发光；状态层 hover 8% / pressed 12%，禁用态 38% |
+| **全局联动几何纹理** | 内置 6 套 Bauhaus 风格 SVG 矢量遮罩纹理（`concentric` / `arcs` / `waves` / `diamonds` / `capsules` / `halftone`），强度可由 `--md-sys-pattern-opacity` / `--md-sys-pattern-opacity-strong` 调节，自动随全局主题色与深浅色模式实时变色 |
 
 ---
 
@@ -123,7 +123,7 @@ import { applyTheme } from "cerlui-kit/theme";
 
 ### 1. 按钮与全包式图文按钮（`<md-button>` & `<md-fab>`）
 
-支持 5 种纯色强调层级（`filled` / `tonal` / `elevated` / `outlined` / `text`），按压时具备微缩 + 圆角形变（`8px → 6px`）的弹簧回弹，支持 `layout="vertical"` 上下图文全包布局：
+支持 5 种纯色强调层级（`filled` / `tonal` / `elevated` / `outlined` / `text`），高 40px、8px 圆角四边形、label-large 排版，支持 `layout="vertical"` 上下图文全包布局：
 
 ```html
 <md-button variant="filled">Filled 填充</md-button>
@@ -169,7 +169,7 @@ import { applyTheme } from "cerlui-kit/theme";
 
 ### 3. 圆角图片组件（`<md-image>`）
 
-默认 `12px` 中等容器圆角（完美契合 `16px` 卡片的同心圆嵌套），内置纯色调几何纹理占位、懒加载渐显与弹簧圆角形变：
+默认 `12px` 圆角（M3 medium），内置克制的几何纹理占位与懒加载渐显：
 
 ```html
 <md-image
@@ -183,7 +183,7 @@ import { applyTheme } from "cerlui-kit/theme";
 
 ### 4. 可排序多选数据表格（`<md-table>`）
 
-内置 XSS 安全转义、表头点击排序（弹簧旋转箭头）、全选/行多选（`4px` 圆角勾选框弹跳）、代码标签列与纯色状态徽章列：
+内置 XSS 安全转义、表头点击排序（弹簧旋转箭头）、全选/行多选（18px、2px 圆角勾选框）、代码标签列与纯色状态徽章列：
 
 ```html
 <md-table id="component-table" selectable></md-table>
@@ -204,30 +204,39 @@ import { applyTheme } from "cerlui-kit/theme";
 </script>
 ```
 
-### 5. 全部 20 个内置组件速查
+### 5. 全部 28 个内置组件速查
 
 | 组件标签 | 核心属性 / 插槽 / 事件 | 默认圆角 |
 | --- | --- | --- |
 | `<md-button>` | `variant`、`size="md\|lg"`、`layout="horizontal\|vertical"`、`href`、`disabled` | `8px` |
-| `<md-fab>` | `variant="primary\|secondary\|tertiary\|surface"`、`label`、`slot="icon"` | `8px` |
-| `<md-card>` | `variant="filled\|tonal\|elevated\|outlined"`、`textured[="..."]`、`interactive` | `16px` |
+| `<md-fab>` | `variant="primary\|secondary\|tertiary\|surface"`、`label`、`slot="icon"` | `16px` |
+| `<md-card>` | `variant="filled\|tonal\|elevated\|outlined"`、`textured[="..."]`、`interactive` | `12px` |
 | `<md-switch>` | `checked`、`disabled`、按压横向拉伸 + 弹簧滑移，`change` | `9999px` |
-| `<md-checkbox>` | `checked`、`indeterminate`、`disabled`、4px 微圆角 + 弹簧勾选，`change` | `4px` |
-| `<md-select>` | `label`、`value`、`placeholder`、`helper`、12px 弹簧下拉菜单 + 键盘导航，`change` | `8px / 12px` |
-| `<md-text-field>` | `variant="filled\|outlined"`、`label`、`value`、`helper`、`error`、`input` / `change` | `8px` |
-| `<md-chip>` | `variant="filter\|assist\|suggestion"`、`selected`、`change` | `6px` |
-| `<md-badge>` | `variant="primary\|secondary\|tertiary\|neutral\|error"`、`size="sm\|md"`、`dot` | `4px / 6px` |
-| `<md-segmented-button>` | 搭配 `<md-segmented-option>`，物理滑动指示块，`change` | `8px / 4px` |
-| `<md-tabs>` | 搭配 `<md-tab>` / `<md-tab-panel>`，`slot="icon"` / `slot="badge"`，`change` | `12px / 8px` |
+| `<md-checkbox>` | `checked`、`indeterminate`、`disabled`、18px 盒 + 2px 圆角，`change` | `2px` |
+| `<md-select>` | `label`、`value`、`placeholder`、`helper`、56px filled 样式 + 下拉菜单键盘导航，`change` | `4px / 4px` |
+| `<md-text-field>` | `variant="filled\|outlined"`、`label`、`value`、`helper`、`error`、`input` / `change` | `4px` |
+| `<md-chip>` | `variant="filter\|assist\|suggestion"`、`selected`、`change` | `8px` |
+| `<md-badge>` | `variant="primary\|secondary\|tertiary\|neutral\|error"`、`size="sm\|md"`、`dot` | `full` |
+| `<md-segmented-button>` | 搭配 `<md-segmented-option>`，选中 secondary-container，`change` | `8px` |
+| `<md-tabs>` | 搭配 `<md-tab>` / `<md-tab-panel>`，`slot="icon"` / `slot="badge"`，3px 主指示器，`change` | `3px 指示器` |
 | `<md-slider>` | `min`、`max`、`step`、`value`、`label`，`input` | `4px` |
 | `<md-progress>` | `value`、`max`、`label`、`color`、`size="sm\|md\|lg"`、`indeterminate` | `9999px` |
 | `<md-loading-indicator>` | `variant="contained\|plain"`、`size="sm\|md\|lg\|xl"`、`color`、`speed`、`label`、`paused` | `9999px` |
-| `<md-dialog>` | `headline`、`.show()` / `.close()`、`Esc` 关闭、`slot="icon\|content\|actions"` | `20px` |
-| `<md-snackbar>` | 反色表面通知条，命令式 `showSnackbar(msg, actionLabel, duration)` | `8px / 4px` |
+| `<md-dialog>` | `headline`、`.show()` / `.close()`、`Esc` 关闭、`slot="icon\|content\|actions"` | `28px` |
+| `<md-snackbar>` | 反色表面通知条，命令式 `showSnackbar(msg, actionLabel, duration)` | `4px` |
+| 主题 API | `revealColorMode(mode, { x, y })` 从点击点圆形扩散切换深浅模式（View Transitions，无支持/减少动效时直接切换） | — |
 | `<md-image>` | `src`、`alt`、`radius`、`ratio`、`fit`、`caption` | `12px` |
-| `<md-table>` | `selectable`、`.data = { columns, rows }`、`sort` / `selection-change` | `16px / 4px` |
-| `<md-search-bar>` | `placeholder`、`value`、`shortcut="⌘K"`、弹簧清除按钮，`input` / `search` / `clear` | `12px / 8px` |
-| `<md-drawer>` | `placement="left\|right"`、`headline`、`.show()` / `.close()`、纹理顶栏 + 弹簧侧滑 | `20px` |
+| `<md-table>` | `selectable`、`.data = { columns, rows }`、`sort` / `selection-change` | `12px / 2px` |
+| `<md-search-bar>` | `placeholder`、`value`、`shortcut="⌘K"`、56px 胶囊搜索栏，`input` / `search` / `clear` | `full` |
+| `<md-drawer>` | `placement="left\|right"`、`headline`、`variant="modal\|standard"`、`textured`、`.show()` / `.close()` / `.toggle()`；导航项用 `<a data-nav-item>`（56px、8px 圆角、选中 `aria-current`），分组用 `.nav-section` + `<hr>`；modal 带遮罩、焦点锁定与 Esc 关闭 | `16px` |
+| `<md-icon-button>` | `variant="standard\|filled\|tonal\|outlined"`、`toggle`、`selected`、`label`，`change` | `8px` |
+| `<md-avatar>` | `name`（首字头像）、`src`、`size`、`shape="circle\|square"` | `full / 8px` |
+| `<md-list>` / `<md-list-item>` | `headline`、`supporting`、`clickable`、`selected`、`slot="leading\|trailing"` | `12px` |
+| `<md-menu>` / `<md-menu-item>` | `slot="anchor"`、`value`、Esc/点外关闭，`change` | `12px / 8px` |
+| `<md-tooltip>` | `text`、`position="top\|bottom\|left\|right"`，悬停/聚焦显示 | `8px` |
+| `<md-rating>` | `value`、`max`、`readonly`，星星弹簧悬停，`change` | `8px` |
+| `<md-skeleton>` | `variant="text\|circular\|rect"`、`width`、`height`，微光扫过 | `12px` |
+| `<md-divider>` | `inset`、`vertical`、`label` | — |
 
 ---
 
@@ -335,10 +344,11 @@ $$\text{外圆角} = \text{内圆角} + \text{内边距 (Padding)}$$
 
 ```js
 import {
-  M3_SCHEMES,      // 预设配色: baseline | blue | sage | teal
-  M3_PATTERNS,     // 预设纹理: concentric | arcs | waves | diamonds | capsules
+  M3_SCHEMES,      // 6 套独特预设: baseline 鸢尾星云 | blue 深海钴蓝 | sage 苔原陶土 | teal 珊瑚礁湖 | amber 蜂蜜熔岩 | mono 银盐胶片
+  M3_PATTERNS,     // 预设纹理: concentric | arcs | waves | diamonds | capsules | halftone
+  getSchemeMeta,   // 读取某套方案的独特内容: 名称 / 故事 / 标志色 / 配对纹理 / 适用场景
   M3_SPRINGS,      // 弹簧物理参数: fastSpatial | defaultSpatial | slowSpatial | fastEffects | defaultEffects
-  applyTheme,      // applyTheme("teal", "dark") — 自动同步 --md-sys-pattern-color
+  applyTheme,      // applyTheme("teal", "dark") — 同步纹理色与专属强调色/渐变 (--cerl-accent 等)
   applyPattern,    // applyPattern("diamonds") — 全局切换几何纹理
   toggleColorMode, // 一键切换 light / dark 模式
   exportThemeCSS,  // 导出当前主题完整 :root CSS 变量
@@ -361,7 +371,7 @@ import {
 │   └── publish-npm.yml           # GitHub Actions 一键发布 npm 工作流
 └── src/
     ├── index.js                  # 组件库主入口
-    ├── tokens/m3-tokens.css      # 色彩、圆角、弹簧动效与 5 套几何纹理令牌
+    ├── tokens/m3-tokens.css      # 色彩、圆角、弹簧动效与 6 套几何纹理令牌
     ├── theme/theme.js            # 动态主题与纹理引擎
     ├── utils/
     │   ├── motion.js             # 物理弹簧求解器
