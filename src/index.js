@@ -31,6 +31,7 @@ export { MdList, MdListItem } from "./components/md-list.js";
 export { MdMenu, MdMenuItem } from "./components/md-menu.js";
 export { MdTooltip } from "./components/md-tooltip.js";
 export { MdRating } from "./components/md-rating.js";
+export { MdScrollbar } from "./components/md-scrollbar.js";
 
 export {
   M3_SCHEMES,

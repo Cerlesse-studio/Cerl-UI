@@ -5,7 +5,7 @@
 <br />
 
 <h3>一套零依赖、原生驱动全前端框架的现代化 Web Components UI 组件库</h3>
-<p>物理弹簧动效 · 4px 同心圆规范 · Tonal 动态色彩 · 6 套全局联动几何矢量纹理</p>
+<p>29 个组件 · 物理弹簧动效 · Material 3 设计规范 · 6 套预设配色与全局联动几何矢量纹理</p>
 
 <p>
   <a href="https://www.npmjs.com/package/cerlui-kit">
@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/npm/dm/cerlui-kit?color=006a6a&style=flat-square" alt="npm downloads" />
   </a>
   <a href="./package.json">
-    <img src="https://img.shields.io/badge/gzip-~23%20kB-386a20?style=flat-square" alt="bundle size" />
+    <img src="https://img.shields.io/badge/gzip-~47%20kB-386a20?style=flat-square" alt="bundle size" />
   </a>
   <a href="./package.json">
     <img src="https://img.shields.io/badge/dependencies-0-625b71?style=flat-square" alt="zero dependencies" />
@@ -47,6 +47,8 @@
 | **物理弹簧动效** | 内置 Spatial（弹性空间过冲）与 Effects（临界阻尼无过冲）两套 CSS `linear()` 弹簧曲线及 JS 实时弹簧求解器 `animateSpring()`；所有按钮带非线性点击动画（按下 120ms 减速收缩、松开弹簧过冲回弹，深度由 `--md-sys-motion-press-scale` 控制，尊重 `prefers-reduced-motion`） |
 | **M3 形状刻度** | 全组件遵循 Material 3 官方刻度 `4 / 8 / 12 / 16 / 20 / 28 / full`：按钮 8px 圆角四边形、搜索栏胶囊形、chip 8px、卡片 12px、FAB 与抽屉 16px、对话框 28px |
 | **现代简洁表面分层** | 以 surface-container 色调分层为主、阴影克制（仅 elevation 1–3 且只给 elevated/FAB/浮层），无彩色阴影与发光；状态层 hover 8% / pressed 12%，禁用态 38% |
+| **6 套预设配色** | 鸢尾星云 / 深海钴蓝 / 苔原陶土 / 珊瑚礁湖 / 蜂蜜熔岩 / 银盐胶片，每套有专属标志色、渐变、配对纹理与主题故事（见 [THEMES.md](./THEMES.md)）；深色模式整体提亮、层级分明，六套深浅文字对比度均 ≥ 4.5:1（WCAG AA）；深浅切换支持从点击点圆形扩散的 `revealColorMode()` |
+| **定制滚动条** | `<md-scrollbar>` 三线细轨道 + 跟随配色方案的渐变圆形徽章滑块，徽章显示滚动百分比，可拖拽、点轨道跳转、箭头与键盘滚动 |
 | **全局联动几何纹理** | 内置 6 套 Bauhaus 风格 SVG 矢量遮罩纹理（`concentric` / `arcs` / `waves` / `diamonds` / `capsules` / `halftone`），强度可由 `--md-sys-pattern-opacity` / `--md-sys-pattern-opacity-strong` 调节，自动随全局主题色与深浅色模式实时变色 |
 
 ---
@@ -197,14 +199,14 @@ import { applyTheme } from "cerlui-kit/theme";
     ],
     rows: [
       { id: "1", tag: "<md-button>", radius: "8px", status: "稳定", statusTone: "primary" },
-      { id: "2", tag: "<md-table>", radius: "16px / 4px", status: "新增", statusTone: "tertiary" },
+      { id: "2", tag: "<md-table>", radius: "12px", status: "新增", statusTone: "tertiary" },
     ],
   };
   table.addEventListener("selection-change", (e) => console.log("已选数量:", e.detail.count));
 </script>
 ```
 
-### 5. 全部 28 个内置组件速查
+### 5. 全部 29 个内置组件速查
 
 | 组件标签 | 核心属性 / 插槽 / 事件 | 默认圆角 |
 | --- | --- | --- |
@@ -237,6 +239,7 @@ import { applyTheme } from "cerlui-kit/theme";
 | `<md-rating>` | `value`、`max`、`readonly`，星星弹簧悬停，`change` | `8px` |
 | `<md-skeleton>` | `variant="text\|circular\|rect"`、`width`、`height`，微光扫过 | `12px` |
 | `<md-divider>` | `inset`、`vertical`、`label` | — |
+| `<md-scrollbar>` | `height`、`label`、`slot="icon"`，定制滚动条：细轨道 + 渐变徽章滑块显示百分比，可拖拽/点轨道/箭头，`scroll` 事件 | `full` |
 
 ---
 
@@ -331,12 +334,13 @@ $$\text{外圆角} = \text{内圆角} + \text{内边距 (Padding)}$$
 
 | 层级 | CSS 令牌 | 数值 | 典型组件 |
 | --- | --- | --- | --- |
-| **微小元素** | `--md-sys-shape-corner-extra-small` | `4px` | 勾选框、微徽章、内嵌分段项、滑块轨道 |
-| **紧凑控件** | `--md-sys-shape-corner-small` | `6px` | 筛选芯片（Chip）、按钮按压形变态 |
-| **常规控件** | `--md-sys-shape-corner-medium` | `8px` | 按钮、输入框、FAB、Snackbar、导航按钮 |
-| **中等容器** | `--md-sys-shape-corner-large` | `16px` | 卡片容器、数据表格（内部图片 `12px`） |
-| **大型容器** | `--md-sys-shape-corner-extra-large` | `20px` | 模态弹窗（Dialog）、Hero 大横幅 |
-| **胶囊/全圆** | `--md-sys-shape-corner-full` | `9999px` | 开关轨道与滑块（Switch） |
+| **微小元素** | `--md-sys-shape-corner-extra-small` | `4px` | 文本框、Snackbar、菜单内嵌项 |
+| **紧凑控件** | `--md-sys-shape-corner-small` | `8px` | 按钮、Chip、图标按钮、导航项 |
+| **常规容器** | `--md-sys-shape-corner-medium` | `12px` | 卡片、图片、数据表格、列表 |
+| **中等容器** | `--md-sys-shape-corner-large` | `16px` | FAB、抽屉（Drawer） |
+| **大型容器** | `--md-sys-shape-corner-large-increased` | `20px` | 大型容器、Hero 大横幅 |
+| **特大容器** | `--md-sys-shape-corner-extra-large` | `28px` | 模态弹窗（Dialog） |
+| **胶囊/全圆** | `--md-sys-shape-corner-full` | `9999px` | 搜索栏、开关轨道与滑块、头像、滚动条徽章 |
 
 ---
 
@@ -350,9 +354,13 @@ import {
   M3_SPRINGS,      // 弹簧物理参数: fastSpatial | defaultSpatial | slowSpatial | fastEffects | defaultEffects
   applyTheme,      // applyTheme("teal", "dark") — 同步纹理色与专属强调色/渐变 (--cerl-accent 等)
   applyPattern,    // applyPattern("diamonds") — 全局切换几何纹理
+  getColorMode,    // 读取当前 light / dark 模式
+  setColorMode,    // 直接设置 light / dark 模式
+  revealColorMode, // revealColorMode("dark", { x, y }) — 从点击点圆形扩散切换深浅模式
   toggleColorMode, // 一键切换 light / dark 模式
   exportThemeCSS,  // 导出当前主题完整 :root CSS 变量
   animateSpring,   // 实时阻尼谐振弹簧动画驱动器
+  prefersReducedMotion, // 是否开启了系统「减少动效」
   showSnackbar,    // 命令式弹出底部通知条
 } from "cerlui-kit";
 ```
@@ -363,6 +371,7 @@ import {
 
 ```text
 ├── package.json                  # npm 包配置与子路径 exports
+├── THEMES.md                     # 6 套预设配色与纹理指南
 ├── index.html                    # 原生 Web Components 演示网站
 ├── styles.css                    # 演示站布局样式
 ├── app.js                        # 演示站交互逻辑
@@ -375,11 +384,12 @@ import {
     ├── theme/theme.js            # 动态主题与纹理引擎
     ├── utils/
     │   ├── motion.js             # 物理弹簧求解器
-    │   └── ripple.js             # 三段式触控物理水波纹
+    │   ├── ripple.js             # 三段式触控物理水波纹
+    │   └── dom.js                # DOM 工具函数
     ├── adapters/
     │   ├── react.js              # React 18/19 适配工具
     │   └── vue.js                # Vue 3 插件 (CerluiPlugin)
-    └── components/               # 13 个标准 Web Components 组件
+    └── components/               # 29 个标准 Web Components 组件
 ```
 
 ---
@@ -397,7 +407,7 @@ for f in src/*.js src/*/*.js; do node --check "$f"; done
 npm pack --dry-run
 ```
 
-**一键发布到 npm**：在 GitHub 仓库 `Settings → Secrets and variables → Actions` 配置 `NPM_TOKEN` 后，进入 `Actions → Publish cerlui to npm → Run workflow`，选择版本升级方式（`patch` / `minor` / `major` / `none`）即可自动完成校验、打标并带 Provenance 签名发布。
+**发布到 npm**：在 GitHub 仓库 `Settings → Secrets and variables → Actions` 配置 `NPM_TOKEN` 后，有三种触发方式——推送 `v*` 标签、发布 GitHub Release，或进入 `Actions → Publish cerlui to npm → Run workflow` 手动运行并选择版本升级方式（`patch` / `minor` / `major` / `none`）；工作流会自动校验并带 Provenance 签名发布。
 
 ## 📄 License
 

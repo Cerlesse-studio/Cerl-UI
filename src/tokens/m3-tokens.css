@@ -158,20 +158,20 @@
 
 [data-theme="dark"] {
   /* M3 Baseline Color Roles (Dark) */
-  --md-sys-color-primary: #d0bcff;
+  --md-sys-color-primary: #e2d6ff;
   --md-sys-color-on-primary: #381e72;
-  --md-sys-color-primary-container: #4f378b;
-  --md-sys-color-on-primary-container: #eaddff;
+  --md-sys-color-primary-container: #5b3aab;
+  --md-sys-color-on-primary-container: #f5f0ff;
 
-  --md-sys-color-secondary: #f0a6d2;
+  --md-sys-color-secondary: #f7b9de;
   --md-sys-color-on-secondary: #4a1030;
-  --md-sys-color-secondary-container: #7c2a5c;
-  --md-sys-color-on-secondary-container: #ffd9ec;
+  --md-sys-color-secondary-container: #a53076;
+  --md-sys-color-on-secondary-container: #fff0f7;
 
-  --md-sys-color-tertiary: #7fd4ea;
+  --md-sys-color-tertiary: #90def3;
   --md-sys-color-on-tertiary: #003644;
-  --md-sys-color-tertiary-container: #004d63;
-  --md-sys-color-on-tertiary-container: #bfe9f7;
+  --md-sys-color-tertiary-container: #006987;
+  --md-sys-color-on-tertiary-container: #e1f4fb;
 
   --md-sys-color-error: #f2b8b5;
   --md-sys-color-on-error: #601410;
@@ -179,19 +179,19 @@
   --md-sys-color-on-error-container: #f9dedc;
 
   /* M3 Tonal Elevation Surface Hierarchy (Dark) */
-  --md-sys-color-surface: #141218;
-  --md-sys-color-surface-dim: #141218;
+  --md-sys-color-surface: #1f1b26;
+  --md-sys-color-surface-dim: #1f1b26;
   --md-sys-color-surface-bright: #3b383e;
-  --md-sys-color-surface-container-lowest: #0f0d13;
-  --md-sys-color-surface-container-low: #1d1b20;
-  --md-sys-color-surface-container: #211f26;
-  --md-sys-color-surface-container-high: #2b2930;
-  --md-sys-color-surface-container-highest: #36343b;
+  --md-sys-color-surface-container-lowest: #17141e;
+  --md-sys-color-surface-container-low: #29262f;
+  --md-sys-color-surface-container: #2e2a37;
+  --md-sys-color-surface-container-high: #393642;
+  --md-sys-color-surface-container-highest: #45414f;
 
-  --md-sys-color-on-surface: #e6e0e9;
-  --md-sys-color-on-surface-variant: #cac4d0;
-  --md-sys-color-outline: #938f99;
-  --md-sys-color-outline-variant: #49454f;
+  --md-sys-color-on-surface: #ece7ee;
+  --md-sys-color-on-surface-variant: #e1dde5;
+  --md-sys-color-outline: #aca8b3;
+  --md-sys-color-outline-variant: #5f5869;
 
   --md-sys-color-inverse-surface: #e6e0e9;
   --md-sys-color-inverse-on-surface: #322f35;
