@@ -78,16 +78,8 @@
 
 ```bash
 # npm
-npm install cerlui-kit
+npm install cerlui-kit2
 
-# pnpm
-pnpm add cerlui-kit
-
-# yarn
-yarn add cerlui-kit
-
-# bun
-bun add cerlui-kit
 ```
 
 ### 按需引入（Tree-Shaking）
