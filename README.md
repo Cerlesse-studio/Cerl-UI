@@ -58,14 +58,14 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./assets/preview-hero.png" alt="cerlui 组件库总览与动态纹理" />
+      <img src="./assets/preview-hero.png" alt="cerlui 演示站首页（浅色模式）" />
       <br />
-      <sub><b>原生 Web Components 演示站</b>：Tonal 表面层级、动态主题色与几何矢量纹理</sub>
+      <sub><b>演示站首页（浅色）</b>：可收缩侧栏、顶栏搜索、Tonal 表面层级与几何矢量纹理</sub>
     </td>
     <td align="center" width="50%">
-      <img src="./assets/preview-react.png" alt="cerlui-kit × React 演示项目" />
+      <img src="./assets/preview-components-dark.png" alt="cerlui 核心组件实验室（深色模式）" />
       <br />
-      <sub><b>React 19 集成演示</b>：实时状态联动、关键词搜索表格与弹簧交互</sub>
+      <sub><b>核心组件实验室（深色）</b>：提亮后的深色主题、按钮/表单/标签页等真实组件</sub>
     </td>
   </tr>
 </table>
