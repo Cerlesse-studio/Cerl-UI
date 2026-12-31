@@ -200,7 +200,7 @@
                 </md-tab>
                 <md-tab-panel slot="panel" value="tokens" active>
                   <p style="font-size: 0.9rem; color: var(--md-sys-color-on-surface-variant);">
-                    遵循 cerlui 色彩角色与 4px 同心圆嵌套体系（外框 12px − 内边距 4px = 内项 8px）。
+                    遵循 cerlui 色彩角色与启动器式大圆角体系（胶囊托盘 + 反相实心选中块）。
                   </p>
                 </md-tab-panel>
                 <md-tab-panel slot="panel" value="motion">
@@ -252,7 +252,7 @@
             <md-card variant="filled" style="grid-column: 1 / -1;">
               <div class="m3-card-header">
                 <h3 class="m3-card-title">&lt;md-image&gt; 圆角图片组件</h3>
-                <span class="m3-card-tag">默认圆角 12px</span>
+                <span class="m3-card-tag">默认圆角 20px</span>
               </div>
               <div class="m3-grid-2" style="align-items: center;">
                 <md-image
@@ -260,19 +260,19 @@
                   src="./assets/demo-artwork.jpg"
                   alt="cerlui 雕塑视觉示例"
                   ratio="16/9"
-                  caption="默认圆角 (radius='lg' · 12px)，遵循 4px 网格与同心圆嵌套法则"
+                  caption="默认圆角 (radius='md' · 20px)，启动器式大圆角面板"
                 ></md-image>
                 <div class="m3-stack">
                   <div style="font-size: 0.92rem; color: var(--md-sys-color-on-surface-variant);">
-                    <code>&lt;md-image&gt;</code> 默认采用 <code>12px</code> 中等容器圆角（适配外层 <code>16px</code> 卡片的同心圆嵌套），支持 <code>4px / 8px / 12px / 16px</code> 切换与懒加载渐显。
+                    <code>&lt;md-image&gt;</code> 默认采用 <code>20px</code> 中等容器圆角（与外层 <code>20px</code> 卡片面板同档），支持 <code>14px / 20px / 24px / 32px</code> 切换与懒加载渐显，几何纹理占位清晰可见。
                   </div>
                   <div>
-                    <div style="font-size: 0.82rem; font-weight: 500; color: var(--md-sys-color-on-surface-variant); margin-bottom: 8px;">实时切换圆角档位 (4px 网格)</div>
+                    <div style="font-size: 0.82rem; font-weight: 500; color: var(--md-sys-color-on-surface-variant); margin-bottom: 8px;">实时切换圆角档位（大圆角刻度）</div>
                     <md-segmented-button id="image-radius-picker">
-                      <md-segmented-option value="sm">sm (4px)</md-segmented-option>
-                      <md-segmented-option value="md">md (8px)</md-segmented-option>
-                      <md-segmented-option value="lg" selected>默认 lg (12px)</md-segmented-option>
-                      <md-segmented-option value="xl">xl (16px)</md-segmented-option>
+                      <md-segmented-option value="sm">sm (14px)</md-segmented-option>
+                      <md-segmented-option value="md">md (20px)</md-segmented-option>
+                      <md-segmented-option value="lg" selected>lg (24px)</md-segmented-option>
+                      <md-segmented-option value="xl">xl (32px)</md-segmented-option>
                     </md-segmented-button>
                   </div>
                 </div>
@@ -316,7 +316,7 @@
               </div>
               <div class="m3-grid-2" style="align-items: start;">
                 <div class="m3-stack">
-                  <md-select id="demo-select" label="默认布局密度（支持键盘上下选择）" value="balanced" helper="12px 弹簧下拉面板 + 8px 同心圆选项">
+                  <md-select id="demo-select" label="默认布局密度（支持键盘上下选择）" value="balanced" helper="20px 大圆角下拉面板 + 14px 选项，反相选中">
                     <option value="compact">紧凑工具态（4px / 6px）</option>
                     <option value="balanced">现代平衡态（8px / 12px）</option>
                     <option value="expressive">柔和灵动态（16px / 20px）</option>
@@ -393,7 +393,7 @@
             <md-card variant="filled" style="grid-column: 1 / -1;">
               <div class="m3-card-header">
                 <h3 class="m3-card-title">&lt;md-search-bar&gt; &amp; &lt;md-drawer&gt; 搜索栏与侧边滑动抽屉</h3>
-                <span class="m3-card-tag">12px 搜索栏 · 20px 弹簧抽屉</span>
+                <span class="m3-card-tag">胶囊搜索栏 · 24px 弹簧抽屉</span>
               </div>
               <div class="m3-grid-2" style="align-items: center;">
                 <div class="m3-stack">
@@ -569,7 +569,7 @@ document.querySelector("md-button").addEventListener("click", () => {
   <!-- Standardized <md-drawer> Side Slide Components -->
   <md-drawer id="drawer-right" placement="right" headline="快捷配置抽屉（右侧）">
     <div class="m3-stack">
-      <p>遵循 Material 3 抽屉规范：360px 色调容器、内侧 16px 圆角、32% 遮罩，支持 <code>Esc</code> / 点遮罩关闭，焦点锁定并在关闭后返回。</p>
+      <p>启动器式抽屉：360px 色调容器、内侧 24px 圆角、48% 遮罩，支持 <code>Esc</code> / 点遮罩关闭，焦点锁定并在关闭后返回。</p>
       <md-text-field variant="filled" label="备注标签" value="cerlui v1.1"></md-text-field>
       <div class="m3-list-row">
         <span>启用物理弹簧动效</span>

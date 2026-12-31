@@ -2,16 +2,18 @@
  * <md-checkbox checked indeterminate disabled>同意设计系统规范</md-checkbox>
  *
  * Material 3 checkbox:
- * - 18x18 box, 2px corners, 2px outline border (transparent fill) unchecked,
+ * - 18x18 box, 6px corners, 2px outline border (transparent fill) unchecked,
  *   primary fill with on-primary check when checked/indeterminate
  * - 40px touch target with 40px circular state layer (hover 8%, press 12%)
  * - Supports checked, indeterminate, disabled, and slotted label
  */
-import { upgradeProperty } from "../utils/dom.js";
+import { upgradeProperty, CerlElement, defineElement } from "../utils/dom.js";
 
-export class MdCheckbox extends HTMLElement {
+export class MdCheckbox extends CerlElement {
+  static formAssociated = true;
+
   static get observedAttributes() {
-    return ["checked", "indeterminate", "disabled"];
+    return ["checked", "indeterminate", "disabled", "name", "value", "required"];
   }
 
   constructor() {
@@ -37,14 +39,43 @@ export class MdCheckbox extends HTMLElement {
     else this.removeAttribute("indeterminate");
   }
 
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get value() { return this.getAttribute("value") || "on"; }
+  set value(val) { this.setAttribute("value", String(val ?? "on")); }
+  get required() { return this.hasAttribute("required"); }
+  set required(val) { val ? this.setAttribute("required", "") : this.removeAttribute("required"); }
+  get disabled() { return this.hasAttribute("disabled"); }
+  set disabled(val) { val ? this.setAttribute("disabled", "") : this.removeAttribute("disabled"); }
+
+  focus(options) { this.shadowRoot.querySelector(".wrap")?.focus(options); }
+
+  _syncForm() {
+    const on = this.checked && !this.indeterminate;
+    this._setFormValue(on ? this.value : null, on ? this.value : null);
+    if (this.required && !on) this._setValidity({ valueMissing: true }, "请勾选此项", this.shadowRoot.querySelector(".wrap"));
+    else this._clearValidity();
+  }
+
+  _formReset() {
+    this.indeterminate = this._defaultIndeterminate ?? false;
+    this.checked = this._defaultChecked ?? false;
+  }
+  _formRestore(state) { this.checked = state != null; }
+
   connectedCallback() {
     upgradeProperty(this, "checked");
     upgradeProperty(this, "indeterminate");
+    if (this._defaultChecked === undefined) {
+      this._defaultChecked = this.checked;
+      this._defaultIndeterminate = this.indeterminate;
+    }
     this.render();
+    this._syncForm();
   }
 
   attributeChangedCallback() {
-    if (this.isConnected) this._sync();
+    if (this.isConnected) { this._sync(); this._syncForm(); }
   }
 
   _sync() {
@@ -93,7 +124,7 @@ export class MdCheckbox extends HTMLElement {
           height: 18px;
           box-sizing: border-box;
           flex-shrink: 0;
-          border-radius: 2px;
+          border-radius: 6px;
           background-color: transparent;
           border: 2px solid var(--md-sys-color-outline, #79747e);
           display: grid;
@@ -147,7 +178,7 @@ export class MdCheckbox extends HTMLElement {
         .icon-minus { position: absolute; }
       </style>
       <button class="wrap" type="button" role="checkbox" aria-checked="false">
-        <span class="box" aria-hidden="true">
+        <span class="box" part="box" aria-hidden="true">
           <svg class="icon icon-check" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
           </svg>
@@ -179,6 +210,4 @@ export class MdCheckbox extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-checkbox")) {
-  customElements.define("md-checkbox", MdCheckbox);
-}
+defineElement("md-checkbox", MdCheckbox);

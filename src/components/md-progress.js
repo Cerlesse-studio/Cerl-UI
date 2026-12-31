@@ -9,7 +9,8 @@
  * - Circular: 4px stroke, primary active arc on a tonal track.
  * - Optional label and percentage readout.
  */
-export class MdProgress extends HTMLElement {
+import { CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
+export class MdProgress extends CerlElement {
   static get observedAttributes() {
     return ["value", "max", "label", "color", "size", "indeterminate", "variant"];
   }
@@ -50,7 +51,7 @@ export class MdProgress extends HTMLElement {
     const height = heightMap[size] || heightMap.md;
 
     const head = label
-      ? `<div class="head"><span class="label">${label}</span>${indeterminate ? '<span class="pct">处理中…</span>' : `<span class="pct">${pct}%</span>`}</div>`
+      ? `<div class="head"><span class="label">${escapeHtml(label)}</span>${indeterminate ? '<span class="pct">处理中…</span>' : `<span class="pct">${pct}%</span>`}</div>`
       : "";
     const aria = indeterminate
       ? 'aria-busy="true"'
@@ -63,7 +64,7 @@ export class MdProgress extends HTMLElement {
       const circumference = 2 * Math.PI * r;
       const dash = indeterminate ? circumference * 0.75 : (pct / 100) * circumference;
       body = `
-        <div class="circular" role="progressbar" aria-label="${label || "进度"}" ${aria}>
+        <div class="circular" role="progressbar" aria-label="${escapeHtml(label || "进度")}" ${aria}>
           <svg class="ring ${indeterminate ? "indeterminate" : ""}" width="${d}" height="${d}" viewBox="0 0 ${d} ${d}" aria-hidden="true">
             <circle class="ring-track" cx="${d / 2}" cy="${d / 2}" r="${r}" />
             <circle class="ring-bar" cx="${d / 2}" cy="${d / 2}" r="${r}"
@@ -75,7 +76,7 @@ export class MdProgress extends HTMLElement {
       const barWidth =
         pct <= 0 ? "0" : pct >= 100 ? "100%" : `max(0px, calc(${pct}% - 4px))`;
       body = `
-        <div class="track" role="progressbar" aria-label="${label || "进度"}" ${aria}>
+        <div class="track" role="progressbar" aria-label="${escapeHtml(label || "进度")}" ${aria}>
           <div class="bar ${indeterminate ? "indeterminate" : ""}" style="${indeterminate ? "" : `width: ${barWidth};`}"></div>
           ${indeterminate ? "" : '<span class="stop"></span>'}
         </div>`;
@@ -172,6 +173,4 @@ export class MdProgress extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-progress")) {
-  customElements.define("md-progress", MdProgress);
-}
+defineElement("md-progress", MdProgress);

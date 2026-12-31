@@ -5,7 +5,8 @@
  *   <span slot="badge">3</span>
  * </md-tab>
  */
-export class MdTab extends HTMLElement {
+import { CerlElement, defineElement } from "../utils/dom.js";
+export class MdTab extends CerlElement {
   static get observedAttributes() {
     return ["active", "disabled"];
   }
@@ -52,11 +53,11 @@ export class MdTab extends HTMLElement {
           align-items: center;
           justify-content: center;
           gap: 0;
-          min-height: 48px;
+          min-height: 44px;
           min-width: 40px;
           padding: 0 16px;
           border: none;
-          border-radius: 0;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
           background: transparent;
           font-family: var(--md-sys-typescale-brand-font, inherit);
           font-size: var(--md-sys-typescale-title-small-size, 14px);
@@ -91,7 +92,8 @@ export class MdTab extends HTMLElement {
           outline-offset: -2px;
         }
         button.active {
-          color: var(--md-sys-color-primary, #6750a4);
+          color: var(--md-sys-color-inverse-on-surface, #f5eff7);
+          font-weight: 600;
         }
         button[disabled] {
           opacity: 0.38;
@@ -162,7 +164,7 @@ export class MdTab extends HTMLElement {
 /**
  * <md-tab-panel value="tokens" active>Panel Content</md-tab-panel>
  */
-export class MdTabPanel extends HTMLElement {
+export class MdTabPanel extends CerlElement {
   static get observedAttributes() {
     return ["active"];
   }
@@ -203,13 +205,13 @@ export class MdTabPanel extends HTMLElement {
 
 /**
  * <md-tabs variant="primary|secondary" borderless>
- * Material 3 tabs: primary uses a 3px rounded underline indicator inset to
- * the tab content; secondary uses a 2px full-width indicator. Panels are
+ * Launcher-style pill tabs: surface-container pill tray, the active tab is
+ * an inverse solid pill that slides between tabs (no underline). Panels are
  * synced automatically by value.
  */
-export class MdTabs extends HTMLElement {
+export class MdTabs extends CerlElement {
   static get observedAttributes() {
-    return ["variant", "borderless"];
+    return ["variant", "borderless", "value"];
   }
 
   constructor() {
@@ -223,6 +225,20 @@ export class MdTabs extends HTMLElement {
     return this.getAttribute("variant") === "secondary" ? "secondary" : "primary";
   }
 
+  get value() {
+    const active = this.querySelector("md-tab[active]");
+    return active ? (active.getAttribute("value") || active.textContent.trim()) : (this.getAttribute("value") || "");
+  }
+
+  set value(val) {
+    const next = String(val ?? "");
+    const tab = Array.from(this.querySelectorAll("md-tab")).find(
+      (t) => (t.getAttribute("value") || t.textContent.trim()) === next
+    );
+    if (this.getAttribute("value") !== next) this.setAttribute("value", next);
+    if (tab) this._select(tab, true, false);
+  }
+
   connectedCallback() {
     const hasPanels = Boolean(this.querySelector("md-tab-panel"));
     this.shadowRoot.innerHTML = `
@@ -231,36 +247,39 @@ export class MdTabs extends HTMLElement {
         .tray {
           position: relative;
           display: inline-flex;
+          gap: 2px;
           max-width: 100%;
-          border-bottom: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+          padding: 4px;
+          border: none;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          background-color: var(--md-sys-color-surface-container, #f3edf7);
           overflow-x: auto;
           scrollbar-width: none;
         }
         .tray::-webkit-scrollbar { display: none; }
-        :host([borderless]) .tray { border-bottom-color: transparent; }
+        :host([borderless]) .tray { background-color: transparent; }
         .indicator {
           position: absolute;
-          bottom: 0;
+          top: 4px;
+          bottom: 4px;
           left: 0;
-          height: 3px;
-          border-radius: 3px 3px 0 0;
-          background-color: var(--md-sys-color-primary, #6750a4);
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          background-color: var(--md-sys-color-inverse-surface, #322f35);
           pointer-events: none;
-          z-index: 1;
+          z-index: 0;
           transition:
-            transform 200ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
-            width 200ms var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+            transform 260ms var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.2, 0, 0, 1)),
+            width 260ms var(--md-sys-motion-spring-default-spatial, cubic-bezier(0.2, 0, 0, 1));
         }
         .tray.secondary .indicator {
-          height: 2px;
-          border-radius: 0;
+          background-color: var(--md-sys-color-inverse-surface, #322f35);
         }
         .indicator.no-anim { transition: none; }
         .panels {
           margin-top: ${hasPanels ? "14px" : "0"};
         }
       </style>
-      <div class="tray${this.variant === "secondary" ? " secondary" : ""}" role="tablist">
+      <div part="tray" class="tray${this.variant === "secondary" ? " secondary" : ""}" role="tablist">
         <div class="indicator no-anim"></div>
         <slot></slot>
       </div>
@@ -312,6 +331,12 @@ export class MdTabs extends HTMLElement {
 
   attributeChangedCallback(name) {
     if (!this.isConnected) return;
+    if (name === "value") {
+      const tab = Array.from(this.querySelectorAll("md-tab")).find(
+        (t) => (t.getAttribute("value") || t.textContent.trim()) === this.getAttribute("value")
+      );
+      if (tab && !tab.active) this._select(tab, true, false);
+    }
     if (name === "variant") {
       const tray = this.shadowRoot.querySelector(".tray");
       if (tray) {
@@ -330,13 +355,20 @@ export class MdTabs extends HTMLElement {
   }
 
   selectTab(targetTab, animate = true) {
+    this._select(targetTab, animate, true);
+  }
+
+  _select(targetTab, animate = true, dispatch = true) {
     const value = targetTab.getAttribute("value") || targetTab.textContent.trim();
     this.querySelectorAll("md-tab").forEach((t) => {
       t.active = t === targetTab;
     });
+    if (this.getAttribute("value") !== value) this.setAttribute("value", value);
     this.syncPanels(value);
     this.updateIndicator(animate);
-    this.dispatchEvent(new CustomEvent("change", { detail: { value }, bubbles: true, composed: true }));
+    if (dispatch) {
+      this.dispatchEvent(new CustomEvent("change", { detail: { value }, bubbles: true, composed: true }));
+    }
   }
 
   syncPanels(activeVal) {
@@ -358,21 +390,15 @@ export class MdTabs extends HTMLElement {
     const tRect = active.getBoundingClientRect();
     if (!tRect.width) return;
 
-    // Primary: inset to the tab's content box (16px padding each side).
-    // Secondary: full tab width.
-    const inset = this.variant === "secondary" || tRect.width <= 32 ? 0 : 16;
+    // Pill indicator covers the full tab; tray padding is accounted for
+    // because tab rects are measured inside the padded tray.
+    const inset = 0;
     indicator.classList.toggle("no-anim", !animate);
     indicator.style.width = `${tRect.width - inset * 2}px`;
     indicator.style.transform = `translateX(${tRect.left - cRect.left + tray.scrollLeft + inset}px)`;
   }
 }
 
-if (!customElements.get("md-tab")) {
-  customElements.define("md-tab", MdTab);
-}
-if (!customElements.get("md-tab-panel")) {
-  customElements.define("md-tab-panel", MdTabPanel);
-}
-if (!customElements.get("md-tabs")) {
-  customElements.define("md-tabs", MdTabs);
-}
+defineElement("md-tab", MdTab);
+defineElement("md-tab-panel", MdTabPanel);
+defineElement("md-tabs", MdTabs);

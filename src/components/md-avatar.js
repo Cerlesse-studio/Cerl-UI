@@ -1,5 +1,6 @@
 /** <md-avatar name="刘小明" size="40" shape="circle|square" src="..."></md-avatar> */
-export class MdAvatar extends HTMLElement {
+import { CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
+export class MdAvatar extends CerlElement {
   static observedAttributes = ["name", "size", "shape", "src"];
   constructor() { super(); this.attachShadow({ mode: "open" }); }
   connectedCallback() { this._render(); }
@@ -13,13 +14,13 @@ export class MdAvatar extends HTMLElement {
     this.shadowRoot.innerHTML = `<style>
       :host { display: inline-flex; flex: none; }
       .avatar { width: ${size}px; height: ${size}px; display: grid; place-items: center; overflow: hidden;
-        border-radius: ${square ? "var(--md-sys-shape-corner-small, 8px)" : "50%"};
+        border-radius: ${square ? "28%" : "50%"};
         background: var(--cerl-gradient, var(--md-sys-color-primary-container, #eaddff));
         color: #fff; font-family: var(--md-sys-typescale-plain-font, inherit);
         font-size: ${Math.round(size * 0.38)}px; font-weight: 650; user-select: none; }
       img { width: 100%; height: 100%; object-fit: cover; display: block; }
     </style>
-    <span class="avatar" role="img" aria-label="${name}">${src ? `<img src="${src}" alt="" />` : initials}</span>`;
+    <span class="avatar" role="img" aria-label="${escapeHtml(name)}">${src ? `<img src="${escapeHtml(src)}" alt="" />` : escapeHtml(initials)}</span>`;
   }
 }
-if (!customElements.get("md-avatar")) customElements.define("md-avatar", MdAvatar);
+defineElement("md-avatar", MdAvatar);

@@ -5,11 +5,13 @@
  * handle, 40px state layer, 2px stop indicators on discrete steps,
  * inverse-surface value readout.
  */
-import { upgradeProperty } from "../utils/dom.js";
+import { upgradeProperty, CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
 
-export class MdSlider extends HTMLElement {
+export class MdSlider extends CerlElement {
+  static formAssociated = true;
+
   static get observedAttributes() {
-    return ["min", "max", "value", "step", "label", "disabled"];
+    return ["min", "max", "value", "step", "label", "disabled", "name"];
   }
 
   constructor() {
@@ -28,9 +30,22 @@ export class MdSlider extends HTMLElement {
     this._sync();
   }
 
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get disabled() { return this.hasAttribute("disabled"); }
+  set disabled(val) { val ? this.setAttribute("disabled", "") : this.removeAttribute("disabled"); }
+
+  focus(options) { this.shadowRoot.querySelector("input")?.focus(options); }
+
+  _syncForm() { this._setFormValue(String(this.value), String(this.value)); }
+  _formReset() { this.value = this._defaultValue ?? 50; }
+  _formRestore(state) { if (state != null) this.value = Number(state); }
+
   connectedCallback() {
     upgradeProperty(this, "value");
+    if (this._defaultValue === undefined) this._defaultValue = Number(this.getAttribute("value") ?? 50);
     this.render();
+    this._syncForm();
   }
 
   attributeChangedCallback(name, oldVal, newVal) {
@@ -39,6 +54,7 @@ export class MdSlider extends HTMLElement {
       const input = this.shadowRoot.querySelector("input");
       if (input && input.value !== newVal) input.value = newVal || "0";
       this._sync();
+      this._syncForm();
       return;
     }
     this.render();
@@ -209,10 +225,10 @@ export class MdSlider extends HTMLElement {
         }
         input[type="range"]:active::-moz-range-thumb { width: 2px; }
       </style>
-      ${label ? `<div class="header"><span class="label">${label}</span><span class="val">${value}%</span></div>` : ""}
+      ${label ? `<div class="header"><span class="label">${escapeHtml(label)}</span><span class="val">${value}%</span></div>` : ""}
       <div class="slider-wrap">
         ${stops.map((pct) => `<span class="stop" data-pct="${pct}" style="left: calc(2px + ${pct / 100} * (100% - 4px))"></span>`).join("")}
-        <input type="range" min="${min}" max="${max}" value="${value}" step="${step}" ${disabled ? "disabled" : ""} aria-label="${label || "滑块"}" />
+        <input type="range" min="${min}" max="${max}" value="${value}" step="${step}" ${disabled ? "disabled" : ""} aria-label="${escapeHtml(label || "滑块")}" />
       </div>
     `;
 
@@ -220,11 +236,10 @@ export class MdSlider extends HTMLElement {
     this._sync();
     input.addEventListener("input", () => {
       this._sync();
+      this._syncForm();
       this.dispatchEvent(new CustomEvent("input", { detail: { value: Number(input.value) }, bubbles: true, composed: true }));
     });
   }
 }
 
-if (!customElements.get("md-slider")) {
-  customElements.define("md-slider", MdSlider);
-}
+defineElement("md-slider", MdSlider);

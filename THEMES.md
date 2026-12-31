@@ -2,6 +2,11 @@
 
 本文档提供 **cerlui-kit** 全部 **6 套内置预设主题**（浅色 + 深色）与 **6 套全局联动几何纹理** 的一键调用代码，支持原生 JS、React、Vue 3 及纯 CSS，复制即可生效。
 
+> 库的默认方案是 `baseline` 鸢尾星云（浅色）+ `concentric` 同心圆环纹理，
+> 不调用任何 API 即呈现该外观；`mono` 银盐胶片只是可选预设，不是默认值。
+> 默认样式的完整规则见 [默认样式规范](./docs/STYLE_GUIDE.md)，
+> API 签名与行为细节见 [开发文档](./docs/DEVELOPMENT.md) 第 4 节。
+
 ---
 
 ## 1. 内置 6 套预设主题一览
@@ -32,7 +37,7 @@
 
 主题故事等独特内容可通过 `getSchemeMeta(key)` 读取（名称、标语、故事、情绪词、适用场景、配对纹理、标志色），`md-theme-change` 事件的 `detail.meta` 也会携带；根元素同时会被打上 `data-scheme` 属性。演示页切换方案时会自动配对专属纹理并展示故事卡，库本身不强制切换纹理。
 
-纹理强度由两个令牌控制：`--md-sys-pattern-opacity`（默认 `0.07`，卡片 / 顶栏 / Hero 等大面积表面，仅作若有若无的底纹）与 `--md-sys-pattern-opacity-strong`（默认 `0.20`，彩色色块、图片占位等以纹理为展示主体的区域，仍可辨认）。想更淡或更浓时在 `:root` 覆盖这两个值即可，无需改组件。
+纹理强度由两个令牌控制：`--md-sys-pattern-opacity`（默认 `0.10`，卡片 / 抽屉头 / 对话框 / Hero 等大面积表面，淡淡可辨的底纹）与 `--md-sys-pattern-opacity-strong`（默认 `0.30`，彩色色块、图片占位、主题故事横幅等以纹理为展示主体的区域，明显可辨）。启动器式大圆角风格保留全部几何纹理；想更淡或更浓时在 `:root` 覆盖这两个值即可，无需改组件。
 
 ---
 
@@ -75,7 +80,7 @@ import { applyTheme, applyPattern } from "cerlui-kit";
 
 const STORAGE_KEY = "cerlui-theme-pref";
 
-export function initCerluiTheme(defaultScheme = "mono", defaultPattern = "concentric") {
+export function initCerluiTheme(defaultScheme = "baseline", defaultPattern = "concentric") {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
   const scheme = saved?.scheme || defaultScheme;
@@ -89,7 +94,7 @@ export function initCerluiTheme(defaultScheme = "mono", defaultPattern = "concen
 export function switchCerluiTheme(scheme, mode) {
   const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
   const next = {
-    scheme: scheme || current.scheme || "mono",
+    scheme: scheme || current.scheme || "baseline",
     mode: mode || current.mode || document.documentElement.getAttribute("data-theme") || "light",
     pattern: current.pattern || "concentric",
   };
@@ -97,8 +102,8 @@ export function switchCerluiTheme(scheme, mode) {
   return applyTheme(next.scheme, next.mode);
 }
 
-// 启动时一键初始化
-initCerluiTheme("mono");
+// 启动时一键初始化（默认 baseline + concentric；想默认银盐胶片传 "mono"）
+initCerluiTheme();
 ```
 
 ---
@@ -116,7 +121,7 @@ import { applyTheme } from "cerlui-kit/react";
 import App from "./App.jsx";
 
 // 首屏渲染前同步应用预设主题，零闪屏
-applyTheme("mono", "light");
+applyTheme("baseline", "light");
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -131,7 +136,7 @@ createRoot(document.getElementById("root")).render(
 import { useEffect, useState } from "react";
 import { applyTheme, applyPattern, toggleColorMode } from "cerlui-kit/react";
 
-export function useCerluiTheme(initialScheme = "mono", initialMode = "light") {
+export function useCerluiTheme(initialScheme = "baseline", initialMode = "light") {
   const [scheme, setScheme] = useState(initialScheme);
   const [mode, setMode] = useState(initialMode);
   const [pattern, setPattern] = useState("concentric");
@@ -171,7 +176,7 @@ const PRESETS = [
 ];
 
 export function ThemeToolbar() {
-  const { scheme, mode, setScheme, toggleMode } = useCerluiTheme("mono", "light");
+  const { scheme, mode, setScheme, toggleMode } = useCerluiTheme();
   return (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {PRESETS.map((p) => (

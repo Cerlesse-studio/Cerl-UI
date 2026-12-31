@@ -1,7 +1,7 @@
 {
   "name": "cerlui-kit",
   "version": "1.3.0",
-  "description": "cerlui — 通用性现代化 Web Components UI 组件库，内置物理弹簧动效、动态色彩与几何纹理系统，支持原生 JS、React、Vue 3 与所有现代框架。",
+  "description": "cerlui — 通用性现代化 Web Components UI 组件库，内置物理弹簧动效、动态色彩与几何纹理系统，强兼容 React、Vue 3、Angular、Svelte、Solid、Preact 与原生 JS，SSR 安全、表单关联、附 TypeScript 类型。",
   "type": "module",
   "publishConfig": {
     "access": "public"
@@ -9,15 +9,44 @@
   "main": "./src/index.js",
   "module": "./src/index.js",
   "exports": {
-    ".": "./src/index.js",
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
     "./tokens.css": "./src/tokens/m3-tokens.css",
-    "./theme": "./src/theme/theme.js",
-    "./components/*": "./src/components/*.js",
-    "./react": "./src/adapters/react.js",
-    "./vue": "./src/adapters/vue.js"
+    "./theme": {
+      "types": "./src/theme/theme.d.ts",
+      "default": "./src/theme/theme.js"
+    },
+    "./components/*": {
+      "types": "./src/components/*.d.ts",
+      "default": "./src/components/*.js"
+    },
+    "./react": {
+      "types": "./src/adapters/react.d.ts",
+      "default": "./src/adapters/react.js"
+    },
+    "./vue": {
+      "types": "./src/adapters/vue.d.ts",
+      "default": "./src/adapters/vue.js"
+    },
+    "./svelte": {
+      "types": "./src/adapters/svelte.d.ts",
+      "default": "./src/adapters/svelte.js"
+    },
+    "./angular": {
+      "types": "./src/adapters/angular.d.ts",
+      "default": "./src/adapters/angular.js"
+    },
+    "./solid": {
+      "types": "./src/adapters/solid.d.ts",
+      "default": "./src/adapters/solid.js"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "docs",
     "README.md",
     "THEMES.md"
   ],
@@ -29,12 +58,26 @@
     "spring-physics",
     "vanilla-js",
     "react",
-    "vue"
+    "vue",
+    "angular",
+    "svelte",
+    "solid",
+    "preact",
+    "typescript",
+    "ssr",
+    "form-associated"
   ],
   "repository": {
     "type": "git",
     "url": "https://github.com/Cerlesse-studio/Cerl-UI.git"
   },
   "homepage": "https://github.com/Cerlesse-studio/Cerl-UI#readme",
-  "license": "MIT"
+  "license": "MIT",
+  "types": "./src/index.d.ts",
+  "sideEffects": [
+    "./src/index.js",
+    "./src/components/*.js",
+    "./src/adapters/*.js",
+    "./src/tokens/*.css"
+  ]
 }

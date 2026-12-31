@@ -1,9 +1,10 @@
+import { CerlElement, defineElement } from "../utils/dom.js";
 import { RIPPLE_STYLES, PRESS_STYLES, attachRipple } from "../utils/ripple.js";
 
 /**
  * <md-segmented-option value="day" selected>日视图</md-segmented-option>
  */
-export class MdSegmentedOption extends HTMLElement {
+export class MdSegmentedOption extends CerlElement {
   static get observedAttributes() {
     return ["selected", "disabled"];
   }
@@ -46,20 +47,19 @@ export class MdSegmentedOption extends HTMLElement {
           position: relative;
           flex: 1 1 auto;
         }
-        :host(:not(:last-of-type)) {
-          border-inline-end: 1px solid var(--md-sys-color-outline, #79747e);
-        }
+
         button {
           position: relative;
           overflow: hidden;
           box-sizing: border-box;
           flex: 1 1 auto;
-          height: 38px;
+          height: 40px;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
           min-width: 40px;
           padding: 0 16px;
           border: none;
           background-color: transparent;
-          color: var(--md-sys-color-on-surface, #1d1b20);
+          color: var(--md-sys-color-on-surface-variant, #49454f);
           font-family: var(--md-sys-typescale-brand-font, inherit);
           font-size: var(--md-sys-typescale-label-large-size, 14px);
           line-height: var(--md-sys-typescale-label-large-line, 20px);
@@ -98,8 +98,9 @@ export class MdSegmentedOption extends HTMLElement {
           outline-offset: -2px;
         }
         button.selected {
-          background-color: var(--md-sys-color-secondary-container, #e8def8);
-          color: var(--md-sys-color-on-secondary-container, #1d192b);
+          background-color: var(--md-sys-color-inverse-surface, #322f35);
+          color: var(--md-sys-color-inverse-on-surface, #f5eff7);
+          font-weight: 600;
         }
         button[disabled] {
           opacity: 0.38;
@@ -132,16 +133,58 @@ export class MdSegmentedOption extends HTMLElement {
 
 /**
  * <md-segmented-button>
- * Material 3 segmented button: 40px high, full-corner outline frame with
- * 1px dividers; the selected segment fills with secondary-container.
+ * Launcher-style segmented control: pill tray (surface-container, 4px inset,
+ * no outline/dividers); the selected segment is an inverse solid pill.
  */
-export class MdSegmentedButton extends HTMLElement {
+export class MdSegmentedButton extends CerlElement {
+  static formAssociated = true;
+  static observedAttributes = ["name", "required", "value"];
+
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
   }
 
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get required() { return this.hasAttribute("required"); }
+  set required(val) { val ? this.setAttribute("required", "") : this.removeAttribute("required"); }
+
+  get value() {
+    const selected = this.querySelector("md-segmented-option[selected]");
+    return selected ? (selected.getAttribute("value") || selected.textContent.trim()) : (this.getAttribute("value") || "");
+  }
+
+  set value(val) {
+    const next = String(val ?? "");
+    this.querySelectorAll("md-segmented-option").forEach((opt) => {
+      opt.selected = (opt.getAttribute("value") || opt.textContent.trim()) === next;
+    });
+    if (this.getAttribute("value") !== next) this.setAttribute("value", next);
+    this._syncForm();
+  }
+
+  _syncForm() {
+    const value = this.value;
+    this._setFormValue(value || null, value || null);
+    if (this.required && !value) this._setValidity({ valueMissing: true }, "请选择一项");
+    else this._clearValidity();
+  }
+  _formReset() { this.value = this._defaultValue ?? ""; }
+  _formRestore(state) { if (typeof state === "string") this.value = state; }
+
+  attributeChangedCallback(name, oldVal, newVal) {
+    if (!this.isConnected || oldVal === newVal) return;
+    if (name === "value") this.value = newVal || "";
+    else this._syncForm();
+  }
+
   connectedCallback() {
+    if (this._defaultValue === undefined) {
+      const selected = this.querySelector("md-segmented-option[selected]");
+      this._defaultValue = selected ? (selected.getAttribute("value") || selected.textContent.trim()) : (this.getAttribute("value") || "");
+      if (this._defaultValue && !selected) this.value = this._defaultValue;
+    }
     if (!this.shadowRoot.querySelector(".group")) {
       this.shadowRoot.innerHTML = `
         <style>
@@ -150,16 +193,17 @@ export class MdSegmentedButton extends HTMLElement {
             box-sizing: border-box;
             display: inline-flex;
             align-items: stretch;
+            gap: 2px;
             max-width: 100%;
-            height: 40px;
+            padding: 4px;
             overflow: hidden;
-            background-color: transparent;
-            border: 1px solid var(--md-sys-color-outline, #79747e);
-            border-radius: var(--md-sys-shape-corner-small, 8px);
+            background-color: var(--md-sys-color-surface-container, #f3edf7);
+            border: none;
+            border-radius: var(--md-sys-shape-corner-full, 9999px);
           }
           ::slotted(md-segmented-option) { min-width: 0; }
         </style>
-        <div class="group" role="group">
+        <div class="group" part="group" role="group">
           <slot></slot>
         </div>
       `;
@@ -170,15 +214,14 @@ export class MdSegmentedButton extends HTMLElement {
         options.forEach((opt) => {
           opt.selected = opt === e.detail.option;
         });
+        if (this.getAttribute("value") !== e.detail.value) this.setAttribute("value", e.detail.value);
+        this._syncForm();
         this.dispatchEvent(new CustomEvent("change", { detail: { value: e.detail.value }, bubbles: true, composed: true }));
       });
     }
+    this._syncForm();
   }
 }
 
-if (!customElements.get("md-segmented-option")) {
-  customElements.define("md-segmented-option", MdSegmentedOption);
-}
-if (!customElements.get("md-segmented-button")) {
-  customElements.define("md-segmented-button", MdSegmentedButton);
-}
+defineElement("md-segmented-option", MdSegmentedOption);
+defineElement("md-segmented-button", MdSegmentedButton);

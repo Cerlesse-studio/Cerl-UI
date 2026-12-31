@@ -211,10 +211,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Image Radius Switcher
   const demoImage = document.getElementById("demo-image");
   const radiusLabels = {
-    sm: "微小圆角 (radius='sm' · 4px)",
-    md: "常规圆角 (radius='md' · 8px)",
-    lg: "默认圆角 (radius='lg' · 12px)",
-    xl: "容器圆角 (radius='xl' · 16px)",
+    sm: "紧凑圆角 (radius='sm' · 14px)",
+    md: "默认圆角 (radius='md' · 20px)",
+    lg: "面板圆角 (radius='lg' · 24px)",
+    xl: "特大圆角 (radius='xl' · 32px)",
   };
   document.getElementById("image-radius-picker")?.addEventListener("change", (e) => {
     if (!demoImage) return;
@@ -233,14 +233,14 @@ document.addEventListener("DOMContentLoaded", () => {
     { key: "status", label: "状态", type: "badge", sortable: true },
   ];
   const allTableRows = [
-    { id: "1", tag: "<md-button>", category: "基础控件", radius: "8px", motion: "Fast Spatial 弹簧回弹", status: "稳定", statusTone: "primary" },
-    { id: "2", tag: "<md-tabs>", category: "导航切换", radius: "12px / 8px", motion: "Default Spatial 滑动指示块", status: "稳定", statusTone: "secondary" },
-    { id: "3", tag: "<md-table>", category: "数据展示", radius: "16px / 4px", motion: "排序箭头旋转 + 勾选弹跳", status: "稳定", statusTone: "primary" },
-    { id: "4", tag: "<md-search-bar>", category: "搜索输入", radius: "12px / 8px", motion: "清除按钮弹簧弹出", status: "新增", statusTone: "tertiary" },
-    { id: "5", tag: "<md-drawer>", category: "导航抽屉", radius: "16px", motion: "300ms 侧滑 + 焦点锁定", status: "新增", statusTone: "tertiary" },
+    { id: "1", tag: "<md-button>", category: "基础控件", radius: "14px", motion: "Fast Spatial 弹簧回弹", status: "稳定", statusTone: "primary" },
+    { id: "2", tag: "<md-tabs>", category: "导航切换", radius: "full 胶囊", motion: "Default Spatial 滑动指示块", status: "稳定", statusTone: "secondary" },
+    { id: "3", tag: "<md-table>", category: "数据展示", radius: "20px / 6px", motion: "排序箭头旋转 + 勾选弹跳", status: "稳定", statusTone: "primary" },
+    { id: "4", tag: "<md-search-bar>", category: "搜索输入", radius: "full 胶囊", motion: "清除按钮弹簧弹出", status: "新增", statusTone: "tertiary" },
+    { id: "5", tag: "<md-drawer>", category: "导航抽屉", radius: "24px", motion: "300ms 侧滑 + 焦点锁定", status: "新增", statusTone: "tertiary" },
     { id: "6", tag: "<md-loading-indicator>", category: "加载反馈", radius: "9999px", motion: "持续旋转 + 8 形态液态弹簧切换", status: "新增", statusTone: "tertiary" },
     { id: "7", tag: "<md-switch>", category: "选择控件", radius: "9999px", motion: "按压拉伸 + 滑块回弹", status: "稳定", statusTone: "primary" },
-    { id: "8", tag: "<md-image>", category: "媒体容器", radius: "12px", motion: "Slow Spatial 缩放渐显", status: "稳定", statusTone: "secondary" },
+    { id: "8", tag: "<md-image>", category: "媒体容器", radius: "20px", motion: "Slow Spatial 缩放渐显", status: "稳定", statusTone: "secondary" },
     { id: "9", tag: "<md-dialog>", category: "浮层反馈", radius: "20px", motion: "两段式弹性缩放进出场", status: "稳定", statusTone: "primary" },
   ];
 

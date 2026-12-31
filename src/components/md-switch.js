@@ -3,11 +3,13 @@
  * Material 3 switch: 52x32 track, 16px thumb (24px selected, 28px pressed),
  * 40px circular state layer on hover/focus/press.
  */
-import { upgradeProperty } from "../utils/dom.js";
+import { upgradeProperty, CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
 
-export class MdSwitch extends HTMLElement {
+export class MdSwitch extends CerlElement {
+  static formAssociated = true;
+
   static get observedAttributes() {
-    return ["checked", "disabled"];
+    return ["checked", "disabled", "name", "value", "required"];
   }
 
   constructor() {
@@ -24,13 +26,35 @@ export class MdSwitch extends HTMLElement {
     else this.removeAttribute("checked");
   }
 
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get value() { return this.getAttribute("value") || "on"; }
+  set value(val) { this.setAttribute("value", String(val ?? "on")); }
+  get required() { return this.hasAttribute("required"); }
+  set required(val) { val ? this.setAttribute("required", "") : this.removeAttribute("required"); }
+  get disabled() { return this.hasAttribute("disabled"); }
+  set disabled(val) { val ? this.setAttribute("disabled", "") : this.removeAttribute("disabled"); }
+
+  focus(options) { this.shadowRoot.querySelector(".track")?.focus(options); }
+
+  _syncForm() {
+    this._setFormValue(this.checked ? this.value : null, this.checked ? this.value : null);
+    if (this.required && !this.checked) this._setValidity({ valueMissing: true }, "请打开此开关", this.shadowRoot.querySelector(".track"));
+    else this._clearValidity();
+  }
+
+  _formReset() { this.checked = this._defaultChecked ?? false; }
+  _formRestore(state) { this.checked = state != null; }
+
   connectedCallback() {
     upgradeProperty(this, "checked");
+    if (this._defaultChecked === undefined) this._defaultChecked = this.checked;
     this.render();
+    this._syncForm();
   }
 
   attributeChangedCallback() {
-    if (this.isConnected) this.syncState();
+    if (this.isConnected) { this.syncState(); this._syncForm(); }
   }
 
   syncState() {
@@ -51,7 +75,7 @@ export class MdSwitch extends HTMLElement {
           box-sizing: border-box;
           border-radius: var(--md-sys-shape-corner-full, 9999px);
           background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
-          border: 2px solid var(--md-sys-color-outline, #79747e);
+          border: 2px solid transparent;
           cursor: pointer;
           padding: 0;
           transition:
@@ -137,11 +161,11 @@ export class MdSwitch extends HTMLElement {
         .track[aria-checked="true"] .thumb svg { opacity: 1; }
       </style>
       <button
-        class="track"
+        class="track" part="track"
         type="button"
         role="switch"
         aria-checked="${this.checked}"
-        aria-label="${this.getAttribute("aria-label") || "开关"}"
+        aria-label="${escapeHtml(this.getAttribute("aria-label") || "开关")}"
         ${this.hasAttribute("disabled") ? "disabled" : ""}
       >
         <span class="thumb">
@@ -160,6 +184,4 @@ export class MdSwitch extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-switch")) {
-  customElements.define("md-switch", MdSwitch);
-}
+defineElement("md-switch", MdSwitch);

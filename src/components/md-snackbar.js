@@ -1,9 +1,10 @@
 /**
  * <md-snackbar></md-snackbar> & imperative showSnackbar(message, actionLabel)
- * Material 3 snackbar: inverse-surface bar, extra-small (4px) corners,
- * elevation-3, 48px single-line height, inverse-primary text action.
+ * Launcher-style snackbar: inverse-surface bar, medium (20px) corners,
+ * soft elevation-3, 52px single-line height, inverse-primary text action.
  */
-export class MdSnackbar extends HTMLElement {
+import { CerlElement, defineElement } from "../utils/dom.js";
+export class MdSnackbar extends CerlElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
@@ -11,6 +12,7 @@ export class MdSnackbar extends HTMLElement {
   }
 
   connectedCallback() {
+    if (this.shadowRoot.querySelector(".bar")) return; // reconnect: keep state
     this.shadowRoot.innerHTML = `
       <style>
         .bar {
@@ -21,9 +23,9 @@ export class MdSnackbar extends HTMLElement {
           background-color: var(--md-sys-color-inverse-surface, #322f35);
           color: var(--md-sys-color-inverse-on-surface, #f5eff7);
           box-sizing: border-box;
-          min-height: 48px;
-          padding: 6px 8px 6px 16px;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+          min-height: 52px;
+          padding: 6px 8px 6px 20px;
+          border-radius: var(--md-sys-shape-corner-medium, 20px);
           border: none;
           min-width: 288px;
           max-width: min(568px, calc(100vw - 32px));
@@ -62,9 +64,9 @@ export class MdSnackbar extends HTMLElement {
           font-weight: 500;
           letter-spacing: 0.1px;
           cursor: pointer;
-          height: 36px;
-          padding: 0 12px;
-          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          height: 40px;
+          padding: 0 14px;
+          border-radius: var(--md-sys-shape-corner-small, 14px);
           transition: background-color 0.15s ease;
         }
         .action:hover {
@@ -95,7 +97,7 @@ export class MdSnackbar extends HTMLElement {
           .action, .action:active { transition: none; transform: none; }
         }
       </style>
-      <div class="bar" role="status" aria-live="polite">
+      <div class="bar" part="bar" role="status" aria-live="polite">
         <span class="msg"></span>
         <button class="action" type="button">知道了</button>
       </div>
@@ -125,13 +127,12 @@ export class MdSnackbar extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-snackbar")) {
-  customElements.define("md-snackbar", MdSnackbar);
-}
+defineElement("md-snackbar", MdSnackbar);
 
 let singletonSnackbar = null;
 
 export function showSnackbar(message, actionLabel = "知道了", duration = 3200) {
+  if (typeof document === "undefined") return; // SSR: nothing to show yet
   if (!singletonSnackbar || !singletonSnackbar.isConnected) {
     singletonSnackbar = document.querySelector("md-snackbar") || document.createElement("md-snackbar");
     if (!singletonSnackbar.isConnected) document.body.appendChild(singletonSnackbar);

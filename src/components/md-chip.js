@@ -1,12 +1,14 @@
+import { CerlElement, defineElement } from "../utils/dom.js";
 import { RIPPLE_STYLES, PRESS_STYLES, attachRipple } from "../utils/ripple.js";
 
 /**
  * <md-chip variant="filter|assist|suggestion" selected>Label</md-chip>
- * Material 3 chip: 32px visual height, 8px corner, outlined when unselected.
+ * Launcher-style chip: 32px visual height, 14px corner, tonal fill when
+ * unselected, inverse solid block when selected.
  * The button is 40px tall with a 32px visual container (::before);
  * negative host block margins keep the layout height at 32px.
  */
-export class MdChip extends HTMLElement {
+export class MdChip extends CerlElement {
   static get observedAttributes() {
     return ["variant", "selected", "disabled"];
   }
@@ -44,7 +46,7 @@ export class MdChip extends HTMLElement {
   }
 
   render() {
-    const variant = this.getAttribute("variant") || "filter";
+    const variant = ["filter","assist","suggestion"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "filter";
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: inline-block; margin-block: -4px; }
@@ -57,10 +59,10 @@ export class MdChip extends HTMLElement {
           height: 40px;
           min-width: 40px;
           padding: 0 16px;
-          border-radius: var(--md-sys-shape-corner-small, 8px);
+          border-radius: var(--md-sys-shape-corner-small, 14px);
           border: none;
           background-color: transparent;
-          color: var(--md-sys-color-on-surface-variant, #49454f);
+          color: var(--md-sys-color-on-surface, #1d1b20);
           font-family: var(--md-sys-typescale-plain-font, inherit);
           font-size: var(--md-sys-typescale-label-large-size, 14px);
           line-height: var(--md-sys-typescale-label-large-line, 20px);
@@ -79,9 +81,9 @@ export class MdChip extends HTMLElement {
           inset: 4px 0;
           z-index: 0;
           box-sizing: border-box;
-          border-radius: var(--md-sys-shape-corner-small, 8px);
-          border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
-          background-color: transparent;
+          border-radius: var(--md-sys-shape-corner-small, 14px);
+          border: none;
+          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
           transition:
             background-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
             border-color var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
@@ -101,9 +103,9 @@ export class MdChip extends HTMLElement {
           outline: 2px solid var(--md-sys-color-primary, #6750a4);
           outline-offset: 2px;
         }
-        .chip.selected { color: var(--md-sys-color-on-secondary-container, #1d192b); }
+        .chip.selected { color: var(--md-sys-color-inverse-on-surface, #f5eff7); }
         .chip.selected::before {
-          background-color: var(--md-sys-color-secondary-container, #e8def8);
+          background-color: var(--md-sys-color-inverse-surface, #322f35);
           border-color: transparent;
         }
         .chip.filter.selected { padding-inline-start: 8px; }
@@ -148,7 +150,7 @@ export class MdChip extends HTMLElement {
         ${PRESS_STYLES}
         .chip { --md-sys-motion-press-scale: 0.94; }
       </style>
-      <button class="chip md-pressable ${variant} ${this.selected ? "selected" : ""}" type="button" aria-pressed="${this.selected}" ${this.hasAttribute("disabled") ? "disabled" : ""}>
+      <button part="chip" class="chip md-pressable ${variant} ${this.selected ? "selected" : ""}" type="button" aria-pressed="${this.selected}" ${this.hasAttribute("disabled") ? "disabled" : ""}>
         ${variant === "filter" ? '<span class="box" aria-hidden="true"><span class="box-mark">✓</span></span>' : ""}
         <span class="label"><slot></slot></span>
       </button>
@@ -165,6 +167,4 @@ export class MdChip extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-chip")) {
-  customElements.define("md-chip", MdChip);
-}
+defineElement("md-chip", MdChip);

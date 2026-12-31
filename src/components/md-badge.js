@@ -1,4 +1,4 @@
-import { createSheet, adoptStyles } from "../utils/dom.js";
+import { createSheet, adoptStyles, CerlElement, defineElement } from "../utils/dom.js";
 
 const BADGE_SHEET = createSheet(`
   :host { display: inline-flex; vertical-align: middle; }
@@ -82,7 +82,7 @@ const BADGE_SHEET = createSheet(`
  * size="small|large" are accepted as aliases for sm|md. Named variants keep
  * their container colors at the large size. Uses a shared stylesheet.
  */
-export class MdBadge extends HTMLElement {
+export class MdBadge extends CerlElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
@@ -97,6 +97,4 @@ export class MdBadge extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-badge")) {
-  customElements.define("md-badge", MdBadge);
-}
+defineElement("md-badge", MdBadge);

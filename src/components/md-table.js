@@ -1,12 +1,12 @@
-import { createSheet, adoptStyles, upgradeProperty } from "../utils/dom.js";
+import { createSheet, adoptStyles, upgradeProperty, CerlElement, defineElement } from "../utils/dom.js";
 
 const TABLE_SHEET = createSheet(`
   :host { display: block; width: 100%; }
   .table-shell {
-    background-color: var(--md-sys-color-surface, #fef7ff);
-    border-radius: var(--md-sys-shape-corner-medium, 12px);
+    background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+    border-radius: var(--md-sys-shape-corner-medium, 20px);
     overflow: hidden;
-    border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    border: 1px solid var(--md-sys-stroke-subtle, color-mix(in srgb, var(--md-sys-color-outline-variant, #cac4d0) 32%, transparent));
   }
   :host([variant="plain"]) .table-shell,
   :host([variant="borderless"]) .table-shell {
@@ -27,7 +27,7 @@ const TABLE_SHEET = createSheet(`
     text-align: left;
   }
   thead {
-    background-color: var(--md-sys-color-surface, #fef7ff);
+    background-color: var(--md-sys-color-surface-container, #f3edf7);
   }
   th {
     height: 52px;
@@ -41,7 +41,7 @@ const TABLE_SHEET = createSheet(`
     color: var(--md-sys-color-on-surface-variant, #49454f);
     white-space: nowrap;
     user-select: none;
-    border-bottom: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    border-bottom: 1px solid var(--md-sys-stroke-subtle, color-mix(in srgb, var(--md-sys-color-outline-variant, #cac4d0) 32%, transparent));
   }
   .sort-btn {
     display: inline-flex;
@@ -54,7 +54,7 @@ const TABLE_SHEET = createSheet(`
     cursor: pointer;
     padding: 2px 4px;
     margin: -2px -4px;
-    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+    border-radius: var(--md-sys-shape-corner-extra-small, 10px);
     transition: color 0.15s ease;
   }
   .sort-btn:hover { color: var(--md-sys-color-on-surface, #1d1b20); }
@@ -78,7 +78,7 @@ const TABLE_SHEET = createSheet(`
     transform: rotate(180deg);
   }
   tbody tr {
-    border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    border-top: 1px solid var(--md-sys-stroke-subtle, color-mix(in srgb, var(--md-sys-color-outline-variant, #cac4d0) 32%, transparent));
     transition: background-color 0.15s ease;
   }
   tbody tr:first-child { border-top: none; }
@@ -110,7 +110,7 @@ const TABLE_SHEET = createSheet(`
     width: 18px;
     height: 18px;
     box-sizing: border-box;
-    border-radius: 2px;
+    border-radius: 6px;
     border: 2px solid var(--md-sys-color-on-surface-variant, #49454f);
     background: none;
     color: var(--md-sys-color-on-primary, #ffffff);
@@ -147,7 +147,7 @@ const TABLE_SHEET = createSheet(`
     font-family: var(--md-sys-typescale-mono-font, monospace);
     font-size: 0.8rem;
     padding: 3px 7px;
-    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+    border-radius: var(--md-sys-shape-corner-extra-small, 10px);
     background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
     color: var(--md-sys-color-on-surface, #1d1b20);
   }
@@ -156,7 +156,7 @@ const TABLE_SHEET = createSheet(`
     align-items: center;
     height: 24px;
     padding: 0 9px;
-    border-radius: var(--md-sys-shape-corner-small, 8px);
+    border-radius: var(--md-sys-shape-corner-small, 14px);
     font-size: 12px;
     line-height: 16px;
     font-weight: 500;
@@ -184,7 +184,7 @@ const TABLE_SHEET = createSheet(`
     min-height: 52px;
     box-sizing: border-box;
     padding: 0 16px;
-    border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    border-top: 1px solid var(--md-sys-stroke-subtle, color-mix(in srgb, var(--md-sys-color-outline-variant, #cac4d0) 32%, transparent));
     font-size: 12px;
     line-height: 16px;
     font-weight: 500;
@@ -200,14 +200,14 @@ const TABLE_SHEET = createSheet(`
 
 /**
  * <md-table selectable striped variant="outlined|plain"></md-table>
- * Material 3 data table: medium (12px) outlined container, 52px rows,
+ * Launcher-style data table: medium (20px) tonal container, faint stroke, 52px rows,
  * label-medium headers, body-medium cells, 8% hover state layer.
  * High-performance Data Table Web Component:
  * - Shared constructable CSSStyleSheet (zero CSS re-parse on sort/filter/data update)
  * - Pre-upgrade .data property hydration (prevents blank table when data loads before upgrade)
  * - Single delegated click listener for instant interaction
  */
-export class MdTable extends HTMLElement {
+export class MdTable extends CerlElement {
   static get observedAttributes() {
     return ["selectable", "striped", "variant"];
   }
@@ -417,6 +417,4 @@ export class MdTable extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-table")) {
-  customElements.define("md-table", MdTable);
-}
+defineElement("md-table", MdTable);

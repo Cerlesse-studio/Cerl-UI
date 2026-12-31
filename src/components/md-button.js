@@ -1,5 +1,5 @@
 import { RIPPLE_STYLES, PRESS_STYLES, attachRipple } from "../utils/ripple.js";
-import { createSheet, adoptStyles } from "../utils/dom.js";
+import { createSheet, adoptStyles, CerlElement, defineElement } from "../utils/dom.js";
 
 const BUTTON_SHEET = createSheet(`
   :host { display: inline-block; }
@@ -12,11 +12,11 @@ const BUTTON_SHEET = createSheet(`
     align-items: center;
     justify-content: center;
     gap: 0;
-    height: 40px;
-    min-height: 40px;
-    min-width: 40px;
-    padding: 0 24px;
-    border-radius: var(--md-sys-shape-corner-small, 8px);
+    height: 44px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 22px;
+    border-radius: var(--md-sys-shape-corner-small, 14px);
     border: 1px solid transparent;
     background: transparent;
     box-shadow: none;
@@ -36,8 +36,8 @@ const BUTTON_SHEET = createSheet(`
       box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
   }
   .btn.size-lg {
-    height: 48px;
-    min-height: 48px;
+    height: 52px;
+    min-height: 52px;
     padding: 0 24px;
   }
   .btn.has-icon {
@@ -91,8 +91,8 @@ const BUTTON_SHEET = createSheet(`
     color: var(--md-sys-color-on-primary, #ffffff);
   }
   .tonal {
-    background-color: var(--md-sys-color-secondary-container, #e8def8);
-    color: var(--md-sys-color-on-secondary-container, #1d192b);
+    background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+    color: var(--md-sys-color-on-surface, #1d1b20);
   }
   .elevated {
     background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
@@ -104,8 +104,8 @@ const BUTTON_SHEET = createSheet(`
   }
   .outlined {
     background-color: transparent;
-    border-color: var(--md-sys-color-outline, #79747e);
-    color: var(--md-sys-color-primary, #6750a4);
+    border-color: var(--md-sys-stroke-medium, color-mix(in srgb, var(--md-sys-color-outline, #79747e) 20%, transparent));
+    color: var(--md-sys-color-on-surface, #1d1b20);
   }
   .text {
     background-color: transparent;
@@ -123,11 +123,12 @@ const BUTTON_SHEET = createSheet(`
 
 /**
  * <md-button variant="filled|tonal|elevated|outlined|text" size="md|lg" layout="horizontal|vertical" href="..." disabled>
- * Material 3 common button (40px, full corner) using a shared constructable stylesheet.
+ * Launcher-style button (44px, lg 52px, 14px rounded rectangle — never a pill)
+ * using a shared constructable stylesheet.
  */
-export class MdButton extends HTMLElement {
+export class MdButton extends CerlElement {
   static get observedAttributes() {
-    return ["variant", "size", "layout", "disabled", "href", "type"];
+    return ["variant", "size", "layout", "disabled", "href", "type", "name", "value"];
   }
 
   constructor() {
@@ -139,8 +140,33 @@ export class MdButton extends HTMLElement {
     this._hasIcon = false;
   }
 
+  get disabled() { return this.hasAttribute("disabled"); }
+  set disabled(val) { val ? this.setAttribute("disabled", "") : this.removeAttribute("disabled"); }
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get value() { return this.getAttribute("value") || ""; }
+  set value(val) { this.setAttribute("value", String(val ?? "")); }
+  get type() { return this.getAttribute("type") || "button"; }
+  set type(val) { this.setAttribute("type", val || "button"); }
+
+  focus(options) { this._el?.focus(options); }
+  click() { this._el?.click(); }
+
   connectedCallback() {
     this._sync();
+    if (!this._formClickBound) {
+      this._formClickBound = true;
+      // A <button> inside Shadow DOM cannot submit/reset its form
+      // natively; bridge type=submit/reset to the owning form so
+      // md-button behaves like a native button in any framework.
+      this.addEventListener("click", () => {
+        if (this.hasAttribute("disabled") || this.hasAttribute("href")) return;
+        const form = this.closest("form");
+        if (!form) return;
+        if (this.type === "submit") form.requestSubmit();
+        else if (this.type === "reset") form.reset();
+      });
+    }
   }
 
   attributeChangedCallback() {
@@ -148,7 +174,7 @@ export class MdButton extends HTMLElement {
   }
 
   _sync() {
-    const variant = this.getAttribute("variant") || "filled";
+    const variant = ["filled","tonal","elevated","outlined","text"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "filled";
     const size = this.getAttribute("size") || "md";
     const layout = this.getAttribute("layout") || "horizontal";
     const isVertical = layout === "vertical";
@@ -160,6 +186,7 @@ export class MdButton extends HTMLElement {
     if (this._currentTag !== tag || !this._el) {
       this._currentTag = tag;
       const el = document.createElement(tag);
+      el.setAttribute("part", "button");
       const iconSlot = document.createElement("slot");
       iconSlot.name = "icon";
       iconSlot.addEventListener("slotchange", () => {
@@ -200,6 +227,4 @@ export class MdButton extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-button")) {
-  customElements.define("md-button", MdButton);
-}
+defineElement("md-button", MdButton);

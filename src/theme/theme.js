@@ -563,6 +563,24 @@ export const M3_PATTERNS = {
 
 let activeSchemeKey = "baseline";
 let activePatternKey = "concentric";
+let activeMode = "light";
+
+/** SSR-safe root element lookup (undefined on the server). */
+function rootTarget(target) {
+  if (target) return target;
+  return typeof document !== "undefined" ? document.documentElement : undefined;
+}
+
+function dispatchGlobal(name, detail) {
+  if (typeof window !== "undefined" && typeof CustomEvent !== "undefined") {
+    window.dispatchEvent(new CustomEvent(name, { detail }));
+  }
+}
+
+/** Current scheme / pattern / mode snapshot (works on the server too). */
+export function getThemeState() {
+  return { scheme: activeSchemeKey, pattern: activePatternKey, mode: activeMode };
+}
 
 /** 取某套方案的独特内容（名称 / 故事 / 标志色 / 配对纹理等）。 */
 export function getSchemeMeta(schemeKey = activeSchemeKey) {
@@ -571,52 +589,54 @@ export function getSchemeMeta(schemeKey = activeSchemeKey) {
   return { key, name, tagline, story, mood, useCase, pattern, signature };
 }
 
-export function getColorMode(target = document.documentElement) {
-  return target.getAttribute("data-theme") === "dark" ? "dark" : "light";
+export function getColorMode(target) {
+  const el = rootTarget(target);
+  if (!el) return activeMode;
+  return el.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
-export function applyPattern(patternKey = activePatternKey, target = document.documentElement) {
+export function applyPattern(patternKey = activePatternKey, target) {
   const key = patternKey in M3_PATTERNS ? patternKey : "concentric";
   activePatternKey = key;
-  target.style.setProperty("--md-sys-pattern-active", M3_PATTERNS[key].cssVar);
-  window.dispatchEvent(new CustomEvent("md-pattern-change", { detail: { pattern: key } }));
+  const el = rootTarget(target);
+  if (el) el.style.setProperty("--md-sys-pattern-active", M3_PATTERNS[key].cssVar);
+  dispatchGlobal("md-pattern-change", { pattern: key });
   return key;
 }
 
-export function applyTheme(schemeKey = activeSchemeKey, mode = getColorMode(), target = document.documentElement) {
+export function applyTheme(schemeKey = activeSchemeKey, mode = getColorMode(), target) {
   const scheme = M3_SCHEMES[schemeKey] || M3_SCHEMES.baseline;
   activeSchemeKey = schemeKey in M3_SCHEMES ? schemeKey : "baseline";
   const resolvedMode = mode === "dark" ? "dark" : "light";
-
-  target.setAttribute("data-theme", resolvedMode);
-  target.setAttribute("data-scheme", activeSchemeKey);
+  activeMode = resolvedMode;
   const palette = scheme[resolvedMode];
 
-  Object.entries(TOKEN_MAP).forEach(([key, cssVar]) => {
-    if (palette[key]) {
-      target.style.setProperty(cssVar, palette[key]);
+  // On the server there is no DOM to paint: remember the choice and
+  // return the palette so SSR code can inline exportThemeCSS() etc.
+  const el = rootTarget(target);
+  if (el) {
+    el.setAttribute("data-theme", resolvedMode);
+    el.setAttribute("data-scheme", activeSchemeKey);
+    Object.entries(TOKEN_MAP).forEach(([key, cssVar]) => {
+      if (palette[key]) el.style.setProperty(cssVar, palette[key]);
+    });
+    if (!palette.patternColor && palette.primary) {
+      el.style.setProperty("--md-sys-pattern-color", palette.primary);
     }
-  });
-  if (!palette.patternColor && palette.primary) {
-    target.style.setProperty("--md-sys-pattern-color", palette.primary);
   }
 
-  window.dispatchEvent(
-    new CustomEvent("md-theme-change", {
-      detail: {
-        scheme: activeSchemeKey,
-        mode: resolvedMode,
-        palette,
-        pattern: activePatternKey,
-        meta: getSchemeMeta(activeSchemeKey),
-      },
-    })
-  );
+  dispatchGlobal("md-theme-change", {
+    scheme: activeSchemeKey,
+    mode: resolvedMode,
+    palette,
+    pattern: activePatternKey,
+    meta: getSchemeMeta(activeSchemeKey),
+  });
 
   return palette;
 }
 
-export function setColorMode(mode, target = document.documentElement) {
+export function setColorMode(mode, target) {
   return applyTheme(activeSchemeKey, mode, target);
 }
 
@@ -627,10 +647,10 @@ export function setColorMode(mode, target = document.documentElement) {
  * is unavailable or the user prefers reduced motion.
  * revealColorMode("dark", { x: 120, y: 64 })
  */
-export function revealColorMode(mode, { x, y, duration = 620, target = document.documentElement } = {}) {
+export function revealColorMode(mode, { x, y, duration = 620, target } = {}) {
   const apply = () => applyTheme(activeSchemeKey, mode, target);
   const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced || typeof document.startViewTransition !== "function" || x == null || y == null) {
+  if (reduced || typeof document === "undefined" || typeof document.startViewTransition !== "function" || x == null || y == null) {
     return apply();
   }
   if (!document.getElementById("cerl-reveal-style")) {
@@ -652,7 +672,7 @@ export function revealColorMode(mode, { x, y, duration = 620, target = document.
   return transition;
 }
 
-export function toggleColorMode(target = document.documentElement) {
+export function toggleColorMode(target) {
   const next = getColorMode(target) === "dark" ? "light" : "dark";
   return applyTheme(activeSchemeKey, next, target);
 }

@@ -1,4 +1,4 @@
-import { createSheet, adoptStyles } from "../utils/dom.js";
+import { createSheet, adoptStyles, CerlElement, defineElement } from "../utils/dom.js";
 
 const IMAGE_SHEET = createSheet(`
   :host {
@@ -16,7 +16,7 @@ const IMAGE_SHEET = createSheet(`
     width: 100%;
     height: var(--_img-height, auto);
     aspect-ratio: var(--_img-ratio, auto);
-    border-radius: var(--_img-radius, var(--md-sys-shape-corner-medium, 12px));
+    border-radius: var(--_img-radius, var(--md-sys-shape-corner-medium, 20px));
     overflow: hidden;
     background-color: var(--md-sys-color-surface-container-high, #ece6f0);
     border: none;
@@ -26,7 +26,7 @@ const IMAGE_SHEET = createSheet(`
     position: absolute;
     inset: 0;
     background-color: var(--md-sys-pattern-color, var(--md-sys-color-primary, #6750a4));
-    opacity: var(--md-sys-pattern-opacity-strong, 0.20);
+    opacity: var(--md-sys-pattern-opacity-strong, 0.30);
     -webkit-mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
     mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
     -webkit-mask-size: 180px 120px;
@@ -82,25 +82,25 @@ const IMAGE_SHEET = createSheet(`
   }
 `);
 
-// Aligned with the M3 shape scale: small 8 / medium 12 / large 16 / extra-large 28.
+// Aligned with the launcher shape scale: small 14 / medium 20 / large 24 / extra-large 32.
 const RADIUS_MAP = {
   none: "0px",
-  sm: "var(--md-sys-shape-corner-small, 8px)",
-  md: "var(--md-sys-shape-corner-medium, 12px)",
-  lg: "var(--md-sys-shape-corner-large, 16px)",
-  xl: "var(--md-sys-shape-corner-extra-large, 28px)",
+  sm: "var(--md-sys-shape-corner-small, 14px)",
+  md: "var(--md-sys-shape-corner-medium, 20px)",
+  lg: "var(--md-sys-shape-corner-large, 24px)",
+  xl: "var(--md-sys-shape-corner-extra-large, 32px)",
 };
 
 /**
  * <md-image src="..." alt="..." radius="lg|md|sm|xl|none" ratio="16/9" fit="cover" loading="eager|lazy" caption="...">
- * Material 3 image: medium (12px) corners by default, flat
- * surface-container-high placeholder with a restrained pattern, fade-in only.
+ * Launcher-style image: medium (20px) corners by default, flat
+ * surface-container-high placeholder with a visible geometric pattern, fade-in only.
  * High-performance rounded image component:
  * - Shared constructable stylesheet (zero CSS re-parse across feeds)
  * - Persistent <img> node (attribute changes like radius/caption never re-fetch or re-fade the image)
  * - Defaults to eager + async decoding for instant display once data arrives
  */
-export class MdImage extends HTMLElement {
+export class MdImage extends CerlElement {
   static get observedAttributes() {
     return ["src", "alt", "radius", "ratio", "fit", "caption", "width", "height", "loading"];
   }
@@ -184,11 +184,13 @@ export class MdImage extends HTMLElement {
 
   _syncLayoutVars() {
     const radiusKey = this.getAttribute("radius") || "md";
-    const radius = RADIUS_MAP[radiusKey] || radiusKey;
-    const ratio = this.getAttribute("ratio") || "auto";
-    const fit = this.getAttribute("fit") || "cover";
-    const width = this.getAttribute("width") || "100%";
-    const height = this.getAttribute("height") || "auto";
+    const len = (v, fallback) => (/^\d+(\.\d+)?(px|%|rem|em|vw|vh)?$/.test(v || "") ? v : fallback);
+    const radius = RADIUS_MAP[radiusKey] || len(radiusKey, RADIUS_MAP.md);
+    const ratioRaw = this.getAttribute("ratio") || "auto";
+    const ratio = ratioRaw === "auto" || /^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(ratioRaw) ? ratioRaw : "auto";
+    const fit = ["cover", "contain", "fill", "none", "scale-down"].includes(this.getAttribute("fit")) ? this.getAttribute("fit") : "cover";
+    const width = len(this.getAttribute("width"), "100%");
+    const height = this.getAttribute("height") === "auto" ? "auto" : len(this.getAttribute("height"), "auto");
 
     this.style.setProperty("--_img-radius", radius);
     this.style.setProperty("--_img-ratio", ratio);
@@ -244,6 +246,4 @@ export class MdImage extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-image")) {
-  customElements.define("md-image", MdImage);
-}
+defineElement("md-image", MdImage);

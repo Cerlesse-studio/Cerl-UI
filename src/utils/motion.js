@@ -29,7 +29,8 @@ export function animateSpring({
   onUpdate,
   onComplete,
 }) {
-  if (prefersReducedMotion()) {
+  if (prefersReducedMotion() || typeof requestAnimationFrame !== "function") {
+    // SSR / reduced motion: settle instantly instead of throwing.
     onUpdate?.(to);
     onComplete?.();
     return () => {};

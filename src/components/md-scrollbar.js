@@ -6,11 +6,21 @@
  * 徽章内显示滚动百分比，也可用 slot="icon" 放自定义图标。
  * 事件：scroll（detail.progress 0~1）
  */
-export class MdScrollbar extends HTMLElement {
+import { CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
+export class MdScrollbar extends CerlElement {
   static observedAttributes = ["height", "label"];
   constructor() { super(); this.attachShadow({ mode: "open" }); }
-  connectedCallback() { this._render(); }
-  attributeChangedCallback() { if (this.shadowRoot.firstChild) this._render(); }
+  connectedCallback() { if (!this.shadowRoot.querySelector(".viewport")) this._render(); else this._syncAttrs(); }
+  attributeChangedCallback() { if (this.shadowRoot.querySelector(".viewport")) this._syncAttrs(); }
+  _syncAttrs() {
+    // Update in place so scroll position survives attribute changes.
+    const viewport = this.shadowRoot.querySelector(".viewport");
+    if (!viewport) return;
+    const height = this.getAttribute("height") || "320";
+    viewport.style.height = /^\d+(\.\d+)?$/.test(height) ? `${height}px`
+      : /^\d+(\.\d+)?(px|%|rem|em|vh|vw)$/.test(height) ? height : "320px";
+    viewport.setAttribute("aria-label", this.getAttribute("label") || "滚动区域");
+  }
   get progress() {
     const v = this.shadowRoot.querySelector(".viewport");
     if (!v) return 0;
@@ -22,7 +32,8 @@ export class MdScrollbar extends HTMLElement {
     if (v) v.scrollTop = p * (v.scrollHeight - v.clientHeight);
   }
   _render() {
-    const height = this.getAttribute("height") || "320";
+    const rawHeight = this.getAttribute("height") || "320";
+    const height = /^\d+(\.\d+)?(px|%|rem|em|vh|vw)?$/.test(rawHeight) ? rawHeight : "320";
     this.shadowRoot.innerHTML = `<style>
       :host { display: block; position: relative; }
       .viewport {
@@ -40,7 +51,7 @@ export class MdScrollbar extends HTMLElement {
         flex: none; width: 30px; height: 22px; display: grid; place-items: center;
         border: none; background: none; cursor: pointer; padding: 0;
         color: var(--md-sys-color-on-surface-variant, #49454f);
-        border-radius: var(--md-sys-shape-corner-small, 8px);
+        border-radius: var(--md-sys-shape-corner-small, 14px);
       }
       .arrow:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); }
       .arrow:active { transform: scale(0.88); }
@@ -67,7 +78,7 @@ export class MdScrollbar extends HTMLElement {
       ::slotted([slot="icon"]) { width: 16px; height: 16px; }
       @media (prefers-reduced-motion: reduce) { .thumb { transition: none; } }
     </style>
-    <div class="viewport" tabindex="0" aria-label="${this.getAttribute("label") || "滚动区域"}"><slot></slot></div>
+    <div class="viewport" tabindex="0" aria-label="${escapeHtml(this.getAttribute("label") || "滚动区域")}"><slot></slot></div>
     <div class="rail" aria-hidden="true">
       <button class="arrow" data-dir="-1" tabindex="-1" aria-label="向上滚动">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5l8 10H4z"/></svg>
@@ -119,4 +130,4 @@ export class MdScrollbar extends HTMLElement {
     });
   }
 }
-if (!customElements.get("md-scrollbar")) customElements.define("md-scrollbar", MdScrollbar);
+defineElement("md-scrollbar", MdScrollbar);

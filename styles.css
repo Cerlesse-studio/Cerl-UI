@@ -175,7 +175,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   position: absolute;
   inset: 0;
   background-color: var(--md-sys-pattern-color);
-  opacity: var(--md-sys-pattern-opacity, 0.07);
+  opacity: var(--md-sys-pattern-opacity, 0.10);
   -webkit-mask-image: var(--md-sys-pattern-active);
   mask-image: var(--md-sys-pattern-active);
   -webkit-mask-size: 210px 140px;
@@ -274,7 +274,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   position: absolute;
   inset: 0;
   background-color: currentColor;
-  opacity: var(--md-sys-pattern-opacity-strong, 0.20);
+  opacity: var(--md-sys-pattern-opacity-strong, 0.30);
   -webkit-mask-image: var(--md-sys-pattern-active);
   mask-image: var(--md-sys-pattern-active);
   -webkit-mask-size: 160px 107px;
@@ -491,7 +491,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   position: absolute;
   inset: 0;
   background-color: currentColor;
-  opacity: var(--md-sys-pattern-opacity-strong, 0.20);
+  opacity: var(--md-sys-pattern-opacity-strong, 0.30);
   -webkit-mask-image: var(--md-sys-pattern-active);
   mask-image: var(--md-sys-pattern-active);
   -webkit-mask-size: 160px 107px;
@@ -996,7 +996,7 @@ html[data-sidebar="collapsed"] .rail-collapse-btn:active { transform: rotate(180
 
 /* Mobile buttons synced with desktop: 8px rounded rectangles everywhere,
    shell-colored bars, same selected/hover states and press animation. */
-.rail-item, .rail-indicator { border-radius: var(--md-sys-shape-corner-small, 8px); }
+.rail-item, .rail-indicator { border-radius: var(--md-sys-shape-corner-small, 14px); }
 @media (max-width: 768px) {
   .m3-nav-rail {
     background: var(--cerl-shell, var(--md-sys-color-surface-container));
@@ -1007,4 +1007,155 @@ html[data-sidebar="collapsed"] .rail-collapse-btn:active { transform: rotate(180
     background-color: var(--md-sys-color-secondary-container);
     color: var(--md-sys-color-on-secondary-container);
   }
+}
+
+/* ==========================================================================
+   Launcher style (OSML-inspired): near-black / off-white ground, floating
+   large-radius tonal panels, near-borderless, whole-block nav selection,
+   pill segmented/tabs, inverse selected blocks. Geometric texture stays
+   and reads stronger in hero / story banner / colour tiles.
+   ========================================================================== */
+:root {
+  --cerl-shell: var(--md-sys-color-surface-container-lowest);
+}
+body { background-color: var(--md-sys-color-surface-container-lowest); }
+.m3-nav-rail {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border-right: none;
+}
+.m3-main { background-color: var(--md-sys-color-surface-container-lowest); }
+.topbar { background: var(--md-sys-color-surface-container-lowest); }
+.m3-page { gap: 40px; }
+.m3-grid-2 { gap: 20px; }
+.m3-stack { gap: 20px; }
+.m3-row { gap: 12px; }
+
+/* Bigger, bolder titles; muted secondary text (already on-surface-variant) */
+.m3-display-title { font-weight: 700; letter-spacing: -0.02em; }
+.m3-headline { font-weight: 700; letter-spacing: -0.01em; }
+.m3-card-title { font-weight: 650; font-size: 1.05rem; }
+.m3-section-header { margin-bottom: 22px; }
+
+/* Nav: whole-block rounded-rectangle selection in every state */
+.rail-item { border-radius: var(--md-sys-shape-corner-small); }
+.rail-item.active {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+.rail-item.active .rail-indicator { background-color: transparent; color: inherit; }
+.rail-item:hover { background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent); }
+.rail-item:hover .rail-indicator { background-color: transparent; }
+.rail-item::before { display: none; }
+html[data-sidebar="collapsed"] .rail-item.active {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+html[data-sidebar="collapsed"] .rail-item.active .rail-indicator {
+  background-color: transparent;
+  color: inherit;
+}
+.m3-icon-btn-tonal {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+.m3-icon-btn-tonal:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-high));
+}
+
+/* Hero: floating panel, texture clearly visible */
+.m3-hero {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-large-increased);
+}
+.m3-hero::before { opacity: var(--md-sys-pattern-opacity-strong, 0.30); }
+.m3-install-pill {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-small);
+  padding: 8px 8px 8px 18px;
+}
+.m3-shape-tile { border-radius: var(--md-sys-shape-corner-medium); padding: 16px; }
+
+/* Theme scheme picker: large tonal cards + selected ring (launcher style) */
+.m3-theme-swatches { gap: 14px; }
+.m3-seed-btn {
+  flex: 1 1 190px;
+  min-height: 60px;
+  padding: 10px 18px 10px 14px;
+  gap: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container);
+  border: none;
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: background-color 0.18s, box-shadow 0.18s;
+}
+.m3-seed-btn:hover {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, var(--md-sys-color-surface-container));
+}
+.m3-seed-btn.active {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-on-surface);
+}
+.m3-seed-dot { width: 34px; height: 34px; }
+
+/* Theme story: borderless panel, tall textured gradient banner */
+.m3-theme-story {
+  border: none;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+.m3-theme-story-banner {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+}
+.m3-theme-story-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--md-sys-color-surface-container-lowest);
+  opacity: var(--md-sys-pattern-opacity-strong, 0.30);
+  -webkit-mask-image: var(--md-sys-pattern-active);
+  mask-image: var(--md-sys-pattern-active);
+  -webkit-mask-size: 180px 120px;
+  mask-size: 180px 120px;
+  pointer-events: none;
+}
+.m3-theme-story-body { padding: 24px 28px 20px; }
+.m3-signature-chip {
+  border: none;
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-surface-container);
+  padding: 8px 14px 8px 8px;
+}
+.m3-signature-chip:hover { background: var(--md-sys-color-surface-container-high); }
+.m3-signature-swatch { border: none; border-radius: 28%; }
+.m3-role-chip { padding: 20px; min-height: 88px; }
+.m3-code-block { border-radius: var(--md-sys-shape-corner-medium); padding: 22px 24px; }
+.m3-card-tag { border-radius: var(--md-sys-shape-corner-small); padding: 5px 12px; }
+.m3-list-row { border-bottom: 1px solid var(--md-sys-stroke-subtle); padding: 14px 0; }
+.m3-footer { border-top: 1px solid var(--md-sys-stroke-subtle); }
+
+/* Top bar search: pill tonal fill, no border */
+.topbar-search {
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  height: 46px;
+  padding: 0 18px;
+}
+.topbar-search:focus-within {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+}
+.topbar-search kbd { background: var(--md-sys-color-surface-container-highest); border-radius: 8px; }
+.topbar-actions a { border-radius: var(--md-sys-shape-corner-small); }
+
+@media (max-width: 768px) {
+  .m3-nav-rail {
+    background: var(--md-sys-color-surface-container-lowest);
+    border-top: none;
+  }
+  .rail-item.active { background-color: var(--md-sys-color-surface-container-high); }
+  .rail-item.active .rail-indicator { background-color: transparent; color: inherit; }
 }

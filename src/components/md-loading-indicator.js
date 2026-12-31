@@ -13,6 +13,7 @@
  *   label:   Optional visible & accessible caption
  *   paused:  Boolean — pauses the animation loop
  */
+import { CerlElement, defineElement } from "../utils/dom.js";
 
 import { prefersReducedMotion } from "../utils/motion.js";
 
@@ -102,8 +103,9 @@ const SPEED_MS = {
   fast: 560,
 };
 
-const template = document.createElement("template");
-template.innerHTML = `
+// Template is built lazily on first use so importing this module on
+// the server (SSR) does not touch document at module scope.
+const TEMPLATE_HTML = `
   <style>
     :host {
       display: inline-flex;
@@ -189,7 +191,16 @@ template.innerHTML = `
   <span class="caption" part="label"></span>
 `;
 
-export class MdLoadingIndicator extends HTMLElement {
+let templateEl = null;
+function getTemplate() {
+  if (!templateEl) {
+    templateEl = document.createElement("template");
+    templateEl.innerHTML = TEMPLATE_HTML;
+  }
+  return templateEl;
+}
+
+export class MdLoadingIndicator extends CerlElement {
   static get observedAttributes() {
     return ["variant", "size", "color", "speed", "label", "paused"];
   }
@@ -197,7 +208,7 @@ export class MdLoadingIndicator extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this.shadowRoot.appendChild(template.content.cloneNode(true));
+    this.shadowRoot.appendChild(getTemplate().content.cloneNode(true));
 
     this._shell = this.shadowRoot.querySelector(".shell");
     this._svg = this.shadowRoot.querySelector(".spinner-svg");
@@ -336,6 +347,4 @@ export class MdLoadingIndicator extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-loading-indicator")) {
-  customElements.define("md-loading-indicator", MdLoadingIndicator);
-}
+defineElement("md-loading-indicator", MdLoadingIndicator);

@@ -49,28 +49,28 @@
   --md-sys-state-focus-opacity: 0.12;
   --md-sys-state-pressed-opacity: 0.12;
   --md-sys-state-disabled-opacity: 0.38;
-  --md-sys-color-scrim: rgba(0, 0, 0, 0.32);
+  --md-sys-color-scrim: rgba(0, 0, 0, 0.48);
 
   /* Shape & Stroke Scale (4px Grid + Concentric Nesting Rule) */
   --md-sys-stroke-width: 1px;
-  --md-sys-stroke-subtle: color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
-  --md-sys-stroke-medium: color-mix(in srgb, var(--md-sys-color-outline) 35%, transparent);
-  --md-sys-stroke-accent: color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
-  /* M3 官方形状刻度 */
+  --md-sys-stroke-subtle: color-mix(in srgb, var(--md-sys-color-outline-variant) 32%, transparent);
+  --md-sys-stroke-medium: color-mix(in srgb, var(--md-sys-color-outline) 20%, transparent);
+  --md-sys-stroke-accent: color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
+  /* 启动器式大圆角形状刻度（悬浮面板 / 圆角矩形按钮 / 胶囊分段） */
   --md-sys-shape-corner-none: 0px;
-  --md-sys-shape-corner-extra-small: 4px;   /* 文本框、snackbar、菜单、小标签 */
-  --md-sys-shape-corner-small: 8px;         /* chip */
-  --md-sys-shape-corner-medium: 12px;       /* 卡片、图片 */
-  --md-sys-shape-corner-large: 16px;        /* FAB、抽屉 */
-  --md-sys-shape-corner-large-increased: 20px; /* 大型容器 */
-  --md-sys-shape-corner-extra-large: 28px;  /* 对话框 */
-  --md-sys-shape-corner-full: 9999px;       /* 按钮、搜索栏、开关、头像 */
+  --md-sys-shape-corner-extra-small: 10px;  /* 小标签、菜单内嵌项、快捷键徽标 */
+  --md-sys-shape-corner-small: 14px;        /* 按钮、chip、输入框、导航项 */
+  --md-sys-shape-corner-medium: 20px;       /* 卡片、图片、列表、菜单、表格 */
+  --md-sys-shape-corner-large: 24px;        /* FAB、抽屉、悬浮面板 */
+  --md-sys-shape-corner-large-increased: 28px; /* 大型容器、Hero */
+  --md-sys-shape-corner-extra-large: 32px;  /* 对话框 */
+  --md-sys-shape-corner-full: 9999px;       /* 分段/页签胶囊、搜索栏、开关、头像 */
 
   /* Elevation Levels */
   --md-sys-elevation-0: none;
-  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.10), 0 1px 3px 1px rgba(0, 0, 0, 0.06);
-  --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.10), 0 2px 6px 2px rgba(0, 0, 0, 0.08);
-  --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.12);
+  --md-sys-elevation-1: 0 2px 10px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --md-sys-elevation-2: 0 6px 24px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --md-sys-elevation-3: 0 16px 48px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
 
   /* M3 Expressive Physics Motion Tokens (Spatial = spring overshoot, Effects = critically damped) */
   --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -138,12 +138,12 @@
 
   --md-sys-pattern-active: var(--md-sys-pattern-concentric);
   --md-sys-pattern-color: var(--md-sys-color-primary);
-  /* 纹理强度（现代简洁版默认克制）：opacity 用于大面积表面
-     （卡片 / 顶栏 / Hero，0.07 仅作若有若无的底纹），
-     opacity-strong 用于彩色色块等以纹理为展示主体的区域（0.20，仍可辨认）。
-     想更淡或更浓，覆盖这两个令牌即可，无需改组件。 */
-  --md-sys-pattern-opacity: 0.07;
-  --md-sys-pattern-opacity-strong: 0.20;
+  /* 纹理强度（启动器风保留图形纹理并适当更明显）：opacity 用于大面积表面
+     （卡片 / 抽屉头 / 对话框 / Hero，0.10 淡淡可辨的底纹），
+     opacity-strong 用于彩色色块、图片占位、主题故事等以纹理为展示主体的
+     区域（0.30，明显可辨）。想更淡或更浓，覆盖这两个令牌即可。 */
+  --md-sys-pattern-opacity: 0.10;
+  --md-sys-pattern-opacity-strong: 0.30;
 
   /* cerlui 专属强调色与渐变（默认 = 鸢尾星云，applyTheme 时随方案切换） */
   --cerl-accent: #c2186b;
@@ -197,9 +197,9 @@
   --md-sys-color-inverse-on-surface: #322f35;
   --md-sys-color-inverse-primary: #6750a4;
 
-  --md-sys-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.45);
-  --md-sys-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.5);
-  --md-sys-elevation-3: 0 4px 10px 3px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.55);
+  --md-sys-elevation-1: 0 2px 12px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.22);
+  --md-sys-elevation-2: 0 8px 28px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.26);
+  --md-sys-elevation-3: 0 20px 56px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32);
 }
 
 @media (prefers-reduced-motion: reduce) {

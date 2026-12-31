@@ -1,3 +1,4 @@
+import { CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
 import { RIPPLE_STYLES, PRESS_STYLES, attachRipple } from "../utils/ripple.js";
 
 /**
@@ -7,7 +8,7 @@ import { RIPPLE_STYLES, PRESS_STYLES, attachRipple } from "../utils/ripple.js";
  * Elevation is restrained to level 1 (hover level 2) per design direction,
  * below the M3 default level 3.
  */
-export class MdFab extends HTMLElement {
+export class MdFab extends CerlElement {
   static get observedAttributes() {
     return ["variant", "size", "label", "disabled"];
   }
@@ -26,7 +27,7 @@ export class MdFab extends HTMLElement {
   }
 
   render() {
-    const variant = this.getAttribute("variant") || "primary";
+    const variant = ["primary","secondary","tertiary","surface"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "primary";
     const size = this.getAttribute("size") || "medium";
     const label = this.getAttribute("label") || "";
     const disabled = this.hasAttribute("disabled");
@@ -64,7 +65,7 @@ export class MdFab extends HTMLElement {
           height: 56px;
           min-width: 56px;
           padding: 0;
-          border-radius: var(--md-sys-shape-corner-large, 16px);
+          border-radius: var(--md-sys-shape-corner-large, 24px);
           border: none;
           background-color: ${bg};
           color: ${fg};
@@ -88,20 +89,20 @@ export class MdFab extends HTMLElement {
           width: 40px;
           height: 40px;
           min-width: 40px;
-          border-radius: var(--md-sys-shape-corner-medium, 12px);
+          border-radius: var(--md-sys-shape-corner-medium, 20px);
         }
         .fab.size-large {
           width: 96px;
           height: 96px;
           min-width: 96px;
-          border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+          border-radius: var(--md-sys-shape-corner-extra-large, 32px);
         }
         .fab.extended {
           width: auto;
           height: 56px;
           min-width: 80px;
           padding: 0 20px;
-          border-radius: var(--md-sys-shape-corner-large, 16px);
+          border-radius: var(--md-sys-shape-corner-large, 24px);
         }
         .fab > slot, .fab > span {
           position: relative;
@@ -151,13 +152,13 @@ export class MdFab extends HTMLElement {
         ${PRESS_STYLES}
         .fab { --md-sys-motion-press-scale: 0.93; }
       </style>
-      <button class="fab md-pressable${sizeClass}${extendedClass}" type="button" ${disabled ? "disabled" : ""} aria-label="${label || "操作按钮"}">
+      <button part="fab" class="fab md-pressable${sizeClass}${extendedClass}" type="button" ${disabled ? "disabled" : ""} aria-label="${escapeHtml(label || "操作按钮")}">
         <slot name="icon">
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
           </svg>
         </slot>
-        ${label ? `<span>${label}</span>` : ""}
+        ${label ? `<span>${escapeHtml(label)}</span>` : ""}
       </button>
     `;
 
@@ -165,6 +166,4 @@ export class MdFab extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-fab")) {
-  customElements.define("md-fab", MdFab);
-}
+defineElement("md-fab", MdFab);

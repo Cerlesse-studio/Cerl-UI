@@ -44,6 +44,9 @@ export {
   toggleColorMode,
   revealColorMode,
   exportThemeCSS,
+  getThemeState,
 } from "./theme/theme.js";
 
 export { M3_SPRINGS, animateSpring, prefersReducedMotion } from "./utils/motion.js";
+
+export { CerlElement, defineElement, escapeHtml, isBrowser } from "./utils/dom.js";

@@ -4,14 +4,15 @@
  *   <div slot="footer">底部操作</div>
  * </md-drawer>
  * Material 3 navigation drawer:
- * - 360px surface-container-low sheet, large (16px) corners on the inner edge only
- * - modal (default): 32% scrim + elevation-1; standard: no scrim tint, no shadow
+ * - 360px surface-container-low sheet, large (24px) corners on the inner edge only
+ * - modal (default): 48% scrim + soft elevation; standard: no scrim tint, no shadow
  * - No texture unless `textured` is set
- * - Slotted nav items (<a>, .nav-item, [data-nav-item]): 56px, 8px corners
+ * - Slotted nav items (<a>, .nav-item, [data-nav-item]): 56px, 14px corners
  *   (library-wide rounded rectangle, matching md-button),
- *   secondary-container when selected ([aria-current], .selected or .active)
+ *   whole-block surface-container-high when selected ([aria-current], .selected or .active)
  */
-export class MdDrawer extends HTMLElement {
+import { CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
+export class MdDrawer extends CerlElement {
   static get observedAttributes() {
     return ["open", "placement", "headline", "variant", "textured"];
   }
@@ -150,7 +151,7 @@ export class MdDrawer extends HTMLElement {
     const isLeft = placement === "left";
     const isStandard = !this._isModal();
     const textured = this.hasAttribute("textured");
-    const corner = "var(--md-sys-shape-corner-large, 16px)";
+    const corner = "var(--md-sys-shape-corner-large, 24px)";
 
     this.shadowRoot.innerHTML = `
       <style>
@@ -158,7 +159,7 @@ export class MdDrawer extends HTMLElement {
         .scrim {
           position: fixed;
           inset: 0;
-          background-color: ${isStandard ? "transparent" : "var(--md-sys-color-scrim, rgba(0, 0, 0, 0.32))"};
+          background-color: ${isStandard ? "transparent" : "var(--md-sys-color-scrim, rgba(0, 0, 0, 0.48))"};
           z-index: 320;
           opacity: 0;
           visibility: hidden;
@@ -213,7 +214,7 @@ export class MdDrawer extends HTMLElement {
           position: absolute;
           inset: 0;
           background-color: var(--md-sys-pattern-color, var(--md-sys-color-primary, #6750a4));
-          opacity: var(--md-sys-pattern-opacity, 0.07);
+          opacity: var(--md-sys-pattern-opacity, 0.10);
           -webkit-mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
           mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
           -webkit-mask-size: 160px 106px;
@@ -237,7 +238,7 @@ export class MdDrawer extends HTMLElement {
           width: 40px;
           height: 40px;
           flex: none;
-          border-radius: var(--md-sys-shape-corner-small, 8px);
+          border-radius: var(--md-sys-shape-corner-small, 14px);
           border: none;
           background: none;
           color: var(--md-sys-color-on-surface-variant, #49454f);
@@ -276,7 +277,7 @@ export class MdDrawer extends HTMLElement {
           height: 56px;
           box-sizing: border-box;
           padding: 0 16px;
-          border-radius: var(--md-sys-shape-corner-small, 8px);
+          border-radius: var(--md-sys-shape-corner-small, 14px);
           color: var(--md-sys-color-on-surface-variant, #49454f);
           font-size: var(--md-sys-typescale-label-large-size, 14px);
           line-height: var(--md-sys-typescale-label-large-line, 20px);
@@ -301,13 +302,14 @@ export class MdDrawer extends HTMLElement {
         .body ::slotted([aria-current]),
         .body ::slotted(.selected),
         .body ::slotted(.active) {
-          background-color: var(--md-sys-color-secondary-container, #e8def8);
-          color: var(--md-sys-color-on-secondary-container, #1d192b);
+          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+          color: var(--md-sys-color-on-surface, #1d1b20);
+          font-weight: 600;
         }
         .body ::slotted([aria-current]):hover,
         .body ::slotted(.selected):hover,
         .body ::slotted(.active):hover {
-          background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container, #1d192b) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-secondary-container, #e8def8));
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-surface-container-high, #ece6f0));
         }
         .body ::slotted([aria-disabled="true"]) {
           opacity: var(--md-sys-state-disabled-opacity, 0.38);
@@ -331,13 +333,13 @@ export class MdDrawer extends HTMLElement {
         }
         .body ::slotted(hr) {
           border: none;
-          border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+          border-top: 1px solid var(--md-sys-stroke-subtle, color-mix(in srgb, var(--md-sys-color-outline-variant, #cac4d0) 32%, transparent));
           margin: 8px 16px;
         }
         .footer {
           flex: none;
           padding: 16px;
-          border-top: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+          border-top: 1px solid var(--md-sys-stroke-subtle, color-mix(in srgb, var(--md-sys-color-outline-variant, #cac4d0) 32%, transparent));
           display: flex;
           justify-content: flex-end;
           gap: 8px;
@@ -364,17 +366,17 @@ export class MdDrawer extends HTMLElement {
           .close-btn, .close-btn:active { transition: none; transform: none; }
         }
       </style>
-      <div class="scrim ${this.open ? "open" : ""}" ${isStandard ? "" : 'role="dialog" aria-modal="true"'} aria-label="${headline}" aria-hidden="${!this.open}">
-        <aside class="drawer ${textured ? "textured" : ""}">
+      <div class="scrim ${this.open ? "open" : ""}" ${isStandard ? "" : 'role="dialog" aria-modal="true"'} aria-label="${escapeHtml(headline)}" aria-hidden="${!this.open}">
+        <aside part="drawer" class="drawer ${textured ? "textured" : ""}">
           <div class="header">
-            <h3 class="title">${headline}</h3>
+            <h3 class="title">${escapeHtml(headline)}</h3>
             <button class="close-btn" type="button" aria-label="关闭导航抽屉">
               <svg width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
               </svg>
             </button>
           </div>
-          <nav class="body" aria-label="${headline}"><slot></slot></nav>
+          <nav class="body" aria-label="${escapeHtml(headline)}"><slot></slot></nav>
           <div class="footer"><slot name="footer"></slot></div>
         </aside>
       </div>
@@ -394,6 +396,4 @@ export class MdDrawer extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-drawer")) {
-  customElements.define("md-drawer", MdDrawer);
-}
+defineElement("md-drawer", MdDrawer);

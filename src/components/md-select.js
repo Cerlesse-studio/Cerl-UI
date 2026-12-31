@@ -4,18 +4,20 @@
  *   <option value="amber">Amber Gold 琥珀黄</option>
  * </md-select>
  *
- * Material 3 filled select, aligned with md-text-field:
- * - 56px filled trigger (surface-container-highest, 4px 4px 0 0,
- *   1px bottom indicator, 2px primary when open/focused), floating label
- * - Menu: surface-container, extra-small (4px) corners, elevation-2,
- *   48px options, 8% hover state layer, secondary-container selected
+ * Launcher-style filled select, aligned with md-text-field:
+ * - 56px tonal trigger (surface-container-high, 14px corners all round,
+ *   no underline, 2px inset primary ring when open/focused), floating label
+ * - Menu: surface-container-high, medium (20px) corners, soft elevation-2,
+ *   48px options with 14px corners, inverse solid selected option
  * - Full keyboard navigation (ArrowUp / ArrowDown / Enter / Escape)
  */
-import { upgradeProperty } from "../utils/dom.js";
+import { upgradeProperty, CerlElement, defineElement } from "../utils/dom.js";
 
-export class MdSelect extends HTMLElement {
+export class MdSelect extends CerlElement {
+  static formAssociated = true;
+
   static get observedAttributes() {
-    return ["label", "value", "placeholder", "disabled", "helper"];
+    return ["label", "value", "placeholder", "disabled", "helper", "name", "required"];
   }
 
   constructor() {
@@ -58,7 +60,25 @@ export class MdSelect extends HTMLElement {
 
   set value(val) {
     this.setAttribute("value", val ?? "");
+    this._syncForm();
   }
+
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get required() { return this.hasAttribute("required"); }
+  set required(val) { val ? this.setAttribute("required", "") : this.removeAttribute("required"); }
+  get disabled() { return this.hasAttribute("disabled"); }
+  set disabled(val) { val ? this.setAttribute("disabled", "") : this.removeAttribute("disabled"); }
+
+  focus(options) { this.shadowRoot.querySelector(".trigger")?.focus(options); }
+
+  _syncForm() {
+    this._setFormValue(this.value, this.value);
+    if (this.required && !this.value) this._setValidity({ valueMissing: true }, "请选择一项", this.shadowRoot.querySelector(".trigger"));
+    else this._clearValidity();
+  }
+  _formReset() { this.value = this._defaultValue ?? ""; }
+  _formRestore(state) { if (typeof state === "string") this.value = state; }
 
   set options(list) {
     if (Array.isArray(list)) {
@@ -72,8 +92,10 @@ export class MdSelect extends HTMLElement {
   connectedCallback() {
     upgradeProperty(this, "options");
     upgradeProperty(this, "value");
+    if (this._defaultValue === undefined) this._defaultValue = this.getAttribute("value") || "";
     this._readOptions();
     this.render();
+    this._syncForm();
     document.addEventListener("click", this._onDocClick);
     document.addEventListener("keydown", this._onDocKeyDown);
     if (!this._mutationObserver && typeof MutationObserver !== "undefined") {
@@ -100,6 +122,7 @@ export class MdSelect extends HTMLElement {
     if (!this.isConnected || oldVal === newVal) return;
     this._readOptions();
     this.render();
+    this._syncForm();
   }
 
   _readOptions() {
@@ -185,10 +208,9 @@ export class MdSelect extends HTMLElement {
           height: 56px;
           box-sizing: border-box;
           padding: 0 12px 0 16px;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px) var(--md-sys-shape-corner-extra-small, 4px) 0 0;
+          border-radius: var(--md-sys-shape-corner-small, 14px);
           border: none;
-          border-bottom: 1px solid var(--md-sys-color-on-surface-variant, #49454f);
-          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
           color: var(--md-sys-color-on-surface, #1d1b20);
           font-family: var(--md-sys-typescale-plain-font, inherit);
           display: flex;
@@ -202,13 +224,12 @@ export class MdSelect extends HTMLElement {
             border-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .trigger:hover:not([disabled]) {
-          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-surface-container-highest, #e6e0e9));
-          border-bottom-color: var(--md-sys-color-on-surface, #1d1b20);
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-surface-container-high, #ece6f0));
         }
         .trigger:focus-visible,
         .select-wrap.open .trigger {
           outline: none;
-          border-bottom: 2px solid var(--md-sys-color-primary, #6750a4);
+          box-shadow: inset 0 0 0 2px var(--md-sys-color-primary, #6750a4);
         }
         .texts {
           display: flex;
@@ -250,13 +271,13 @@ export class MdSelect extends HTMLElement {
         }
         .menu {
           position: absolute;
-          top: 100%;
+          top: calc(100% + 6px);
           left: 0;
           right: 0;
           z-index: 120;
-          padding: 8px 0;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-          background-color: var(--md-sys-color-surface-container, #f3edf7);
+          padding: 8px;
+          border-radius: var(--md-sys-shape-corner-medium, 20px);
+          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
           box-shadow: var(--md-sys-elevation-2);
           display: flex;
           flex-direction: column;
@@ -285,8 +306,9 @@ export class MdSelect extends HTMLElement {
           width: 100%;
           height: 48px;
           box-sizing: border-box;
-          padding: 0 12px;
+          padding: 0 14px;
           border: none;
+          border-radius: var(--md-sys-shape-corner-small, 14px);
           background: transparent;
           color: var(--md-sys-color-on-surface, #1d1b20);
           font-family: var(--md-sys-typescale-plain-font, inherit);
@@ -308,12 +330,13 @@ export class MdSelect extends HTMLElement {
           background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-pressed-opacity, 0.12) * 100%), transparent);
         }
         .option.selected {
-          background-color: var(--md-sys-color-secondary-container, #e8def8);
-          color: var(--md-sys-color-on-secondary-container, #1d192b);
+          background-color: var(--md-sys-color-inverse-surface, #322f35);
+          color: var(--md-sys-color-inverse-on-surface, #f5eff7);
+          font-weight: 600;
         }
         .option.selected:hover,
         .option.selected.focused {
-          background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container, #1d192b) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-secondary-container, #e8def8));
+          background-color: color-mix(in srgb, var(--md-sys-color-inverse-on-surface, #f5eff7) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-inverse-surface, #322f35));
         }
         .option[disabled] { opacity: 0.38; pointer-events: none; }
         .check {
@@ -393,6 +416,4 @@ export class MdSelect extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-select")) {
-  customElements.define("md-select", MdSelect);
-}
+defineElement("md-select", MdSelect);

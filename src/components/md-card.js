@@ -1,11 +1,11 @@
-import { createSheet, adoptStyles } from "../utils/dom.js";
+import { createSheet, adoptStyles, CerlElement, defineElement } from "../utils/dom.js";
 
 const CARD_SHEET = createSheet(`
   :host { display: block; }
   .card {
     position: relative;
-    border-radius: var(--md-sys-shape-corner-medium, 12px);
-    padding: 16px;
+    border-radius: var(--md-sys-shape-corner-medium, 20px);
+    padding: 20px;
     border: none;
     color: var(--md-sys-color-on-surface, #1d1b20);
     transition:
@@ -42,7 +42,7 @@ const CARD_SHEET = createSheet(`
     inset: 0;
     border-radius: inherit;
     background-color: var(--md-sys-pattern-color, var(--md-sys-color-primary, #6750a4));
-    opacity: var(--md-sys-pattern-opacity, 0.07);
+    opacity: var(--md-sys-pattern-opacity, 0.10);
     -webkit-mask-image: var(--_card-pattern, var(--md-sys-pattern-active, var(--md-sys-pattern-concentric)));
     mask-image: var(--_card-pattern, var(--md-sys-pattern-active, var(--md-sys-pattern-concentric)));
     -webkit-mask-size: 180px 120px;
@@ -67,12 +67,12 @@ const CARD_SHEET = createSheet(`
   }
   .filled,
   .tonal {
-    background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
+    background-color: var(--md-sys-color-surface-container, #f3edf7);
     box-shadow: none;
   }
   .outlined {
-    background-color: var(--md-sys-color-surface, #fef7ff);
-    border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+    background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+    border: 1px solid var(--md-sys-stroke-subtle, color-mix(in srgb, var(--md-sys-color-outline-variant, #cac4d0) 32%, transparent));
     box-shadow: none;
   }
 `);
@@ -81,11 +81,12 @@ const VALID_PATTERNS = new Set(["concentric", "arcs", "waves", "diamonds", "caps
 
 /**
  * <md-card variant="elevated|filled|outlined|tonal" textured interactive>
- * Material 3 card: medium (12px) corners, flat tonal surfaces, no texture
+ * Launcher-style card: medium (20px) corners, floating tonal panel,
+ * near-borderless, no texture
  * unless `textured` is set. "tonal" is a legacy alias of "filled".
  * High-performance card using a shared constructable stylesheet (zero CSS re-parse per card).
  */
-export class MdCard extends HTMLElement {
+export class MdCard extends CerlElement {
   static get observedAttributes() {
     return ["variant", "textured", "interactive"];
   }
@@ -95,6 +96,7 @@ export class MdCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     adoptStyles(this.shadowRoot, CARD_SHEET);
     this._card = document.createElement("div");
+    this._card.setAttribute("part", "card");
     const body = document.createElement("div");
     body.className = "card-body";
     body.appendChild(document.createElement("slot"));
@@ -111,7 +113,7 @@ export class MdCard extends HTMLElement {
   }
 
   _sync() {
-    const variant = this.getAttribute("variant") || "filled";
+    const variant = ["filled","tonal","elevated","outlined"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "filled";
     const texturedAttr = this.getAttribute("textured");
     const textured = this.hasAttribute("textured");
     const interactive = this.hasAttribute("interactive");
@@ -132,6 +134,4 @@ export class MdCard extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-card")) {
-  customElements.define("md-card", MdCard);
-}
+defineElement("md-card", MdCard);

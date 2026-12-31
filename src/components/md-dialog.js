@@ -1,12 +1,12 @@
 /**
  * <md-dialog headline="标题" textured>
- * Material 3 basic dialog: extra-large (28px) corners on
- * surface-container-high, elevation-3, 32% black scrim, 24px padding.
+ * Launcher-style dialog: extra-large (32px) corners on
+ * surface-container-high, soft elevation-3, 48% scrim, 28px padding.
  * No texture unless `textured` is set.
  */
-import { upgradeProperty } from "../utils/dom.js";
+import { upgradeProperty, CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
 
-export class MdDialog extends HTMLElement {
+export class MdDialog extends CerlElement {
   static get observedAttributes() {
     return ["open", "headline", "textured"];
   }
@@ -72,7 +72,7 @@ export class MdDialog extends HTMLElement {
         .scrim {
           position: fixed;
           inset: 0;
-          background-color: rgba(0, 0, 0, 0.32);
+          background-color: var(--md-sys-color-scrim, rgba(0, 0, 0, 0.48));
           display: grid;
           place-items: center;
           z-index: 300;
@@ -96,11 +96,11 @@ export class MdDialog extends HTMLElement {
           position: relative;
           background-color: var(--md-sys-color-surface-container-high, #ece6f0);
           color: var(--md-sys-color-on-surface, #1d1b20);
-          border-radius: var(--md-sys-shape-corner-extra-large, 28px);
+          border-radius: var(--md-sys-shape-corner-extra-large, 32px);
           max-width: 560px;
           width: 100%;
           box-sizing: border-box;
-          padding: 24px;
+          padding: 28px;
           overflow: hidden;
           box-shadow: var(--md-sys-elevation-3);
           transform: translateY(8px);
@@ -118,7 +118,7 @@ export class MdDialog extends HTMLElement {
           position: absolute;
           inset: 0;
           background-color: var(--md-sys-pattern-color, var(--md-sys-color-primary, #6750a4));
-          opacity: var(--md-sys-pattern-opacity, 0.07);
+          opacity: var(--md-sys-pattern-opacity, 0.10);
           -webkit-mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
           mask-image: var(--md-sys-pattern-active, var(--md-sys-pattern-concentric));
           -webkit-mask-size: 160px 106px;
@@ -139,7 +139,8 @@ export class MdDialog extends HTMLElement {
           font-family: var(--md-sys-typescale-plain-font, inherit);
           font-size: 24px;
           line-height: 32px;
-          font-weight: 400;
+          font-weight: 650;
+          letter-spacing: -0.01em;
           margin: 0;
           color: var(--md-sys-color-on-surface, #1d1b20);
         }
@@ -169,9 +170,9 @@ export class MdDialog extends HTMLElement {
           line-height: 20px;
           font-weight: 500;
           letter-spacing: 0.1px;
-          height: 40px;
-          padding: 0 12px;
-          border-radius: var(--md-sys-shape-corner-small, 8px);
+          height: 44px;
+          padding: 0 16px;
+          border-radius: var(--md-sys-shape-corner-small, 14px);
           cursor: pointer;
           transition: background-color 0.15s ease;
         }
@@ -201,10 +202,10 @@ export class MdDialog extends HTMLElement {
         }
       </style>
       <div class="scrim ${this.open ? "open" : ""}" role="dialog" aria-modal="true">
-        <div class="dialog ${this.hasAttribute("textured") ? "textured" : ""}">
+        <div part="dialog" class="dialog ${this.hasAttribute("textured") ? "textured" : ""}">
           <div class="header">
             <div class="icon"><slot name="icon"></slot></div>
-            ${headline ? `<h3 class="headline">${headline}</h3>` : ""}
+            ${headline ? `<h3 class="headline">${escapeHtml(headline)}</h3>` : ""}
           </div>
           <div class="content"><slot name="content"><slot></slot></slot></div>
           <div class="actions"><slot name="actions"></slot></div>
@@ -234,6 +235,4 @@ export class MdDialog extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-dialog")) {
-  customElements.define("md-dialog", MdDialog);
-}
+defineElement("md-dialog", MdDialog);

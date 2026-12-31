@@ -32,7 +32,9 @@
   <a href="#-框架集成">框架集成</a> ·
   <a href="#-设计系统规范">设计规范</a> ·
   <a href="#-主题纹理与动效-api">API 文档</a> ·
-  <a href="./THEMES.md">预设主题指南</a>
+  <a href="./THEMES.md">预设主题指南</a> ·
+  <a href="./docs/STYLE_GUIDE.md">默认样式规范</a> ·
+  <a href="./docs/DEVELOPMENT.md">开发文档</a>
 </p>
 
 </div>
@@ -45,8 +47,8 @@
 | --- | --- |
 | **全框架原生通用** | 基于标准 W3C Web Components 与 Shadow DOM，零运行时框架绑定，原生兼容 **Vanilla JS / HTML、React 18–19、Vue 3、Svelte、Angular** |
 | **物理弹簧动效** | 内置 Spatial（弹性空间过冲）与 Effects（临界阻尼无过冲）两套 CSS `linear()` 弹簧曲线及 JS 实时弹簧求解器 `animateSpring()`；所有按钮带非线性点击动画（按下 120ms 减速收缩、松开弹簧过冲回弹，深度由 `--md-sys-motion-press-scale` 控制，尊重 `prefers-reduced-motion`） |
-| **M3 形状刻度** | 全组件遵循 Material 3 官方刻度 `4 / 8 / 12 / 16 / 20 / 28 / full`：按钮 8px 圆角四边形、搜索栏胶囊形、chip 8px、卡片 12px、FAB 与抽屉 16px、对话框 28px |
-| **现代简洁表面分层** | 以 surface-container 色调分层为主、阴影克制（仅 elevation 1–3 且只给 elevated/FAB/浮层），无彩色阴影与发光；状态层 hover 8% / pressed 12%，禁用态 38% |
+| **启动器式大圆角刻度** | 全组件遵循大圆角刻度 `10 / 14 / 20 / 24 / 28 / 32 / full`：按钮 14px 圆角四边形（高 44px、lg 52px）、分段与页签胶囊形、chip 14px、卡片 20px 悬浮色调面板、FAB 与抽屉 24px、对话框 32px；近乎无描边，靠 surface-container 色调分层，选中态多为反相实心色块 |
+| **启动器式表面分层** | 近黑/米白大背景上悬浮大圆角面板，以 surface-container 色调分层为主、几乎无描边线、阴影极软（仅 elevation 1–3 且只给 elevated/FAB/浮层），无彩色阴影与发光；状态层 hover 8% / pressed 12%，禁用态 38% |
 | **6 套预设配色** | 鸢尾星云 / 深海钴蓝 / 苔原陶土 / 珊瑚礁湖 / 蜂蜜熔岩 / 银盐胶片，每套有专属标志色、渐变、配对纹理与主题故事（见 [THEMES.md](./THEMES.md)）；深色模式整体提亮、层级分明，六套深浅文字对比度均 ≥ 4.5:1（WCAG AA）；深浅切换支持从点击点圆形扩散的 `revealColorMode()` |
 | **定制滚动条** | `<md-scrollbar>` 三线细轨道 + 跟随配色方案的渐变圆形徽章滑块，徽章显示滚动百分比，可拖拽、点轨道跳转、箭头与键盘滚动 |
 | **全局联动几何纹理** | 内置 6 套 Bauhaus 风格 SVG 矢量遮罩纹理（`concentric` / `arcs` / `waves` / `diamonds` / `capsules` / `halftone`），强度可由 `--md-sys-pattern-opacity` / `--md-sys-pattern-opacity-strong` 调节，自动随全局主题色与深浅色模式实时变色 |
@@ -117,7 +119,7 @@ import { applyTheme } from "cerlui-kit/theme";
 
 ### 1. 按钮与全包式图文按钮（`<md-button>` & `<md-fab>`）
 
-支持 5 种纯色强调层级（`filled` / `tonal` / `elevated` / `outlined` / `text`），高 40px、8px 圆角四边形、label-large 排版，支持 `layout="vertical"` 上下图文全包布局：
+支持 5 种纯色强调层级（`filled` / `tonal` / `elevated` / `outlined` / `text`），高 44px（lg 52px）、14px 圆角四边形、label-large 排版，支持 `layout="vertical"` 上下图文全包布局：
 
 ```html
 <md-button variant="filled">Filled 填充</md-button>
@@ -138,7 +140,7 @@ import { applyTheme } from "cerlui-kit/theme";
 
 ### 2. 同心圆弹簧标签页（`<md-tabs>` / `<md-tab>` / `<md-tab-panel>`）
 
-外框 `12px` − 内边距 `4px` = 内层滑动指示块 `8px`，切换时指示块以 `default-spatial` 弹簧惯性滑移并自动联动内容面板，支持 `←` / `→` 方向键导航：
+胶囊形页签托盘（surface-container 色、4px 内边距）+ 反相实心胶囊指示块，切换时指示块以 `default-spatial` 弹簧惯性滑移并自动联动内容面板，支持 `←` / `→` 方向键导航：
 
 ```html
 <md-tabs>
@@ -163,7 +165,7 @@ import { applyTheme } from "cerlui-kit/theme";
 
 ### 3. 圆角图片组件（`<md-image>`）
 
-默认 `12px` 圆角（M3 medium），内置克制的几何纹理占位与懒加载渐显：
+默认 `20px` 圆角（medium），内置几何纹理占位与懒加载渐显：
 
 ```html
 <md-image
@@ -171,7 +173,7 @@ import { applyTheme } from "cerlui-kit/theme";
   alt="cerlui 视觉示例"
   radius="lg"
   ratio="16/9"
-  caption="默认圆角 (12px)，支持 sm(4px) / md(8px) / lg(12px) / xl(16px)"
+  caption="默认圆角 (20px)，支持 sm(14px) / md(20px) / lg(24px) / xl(32px)"
 ></md-image>
 ```
 
@@ -190,8 +192,8 @@ import { applyTheme } from "cerlui-kit/theme";
       { key: "status", label: "状态", type: "badge", sortable: true },
     ],
     rows: [
-      { id: "1", tag: "<md-button>", radius: "8px", status: "稳定", statusTone: "primary" },
-      { id: "2", tag: "<md-table>", radius: "12px", status: "新增", statusTone: "tertiary" },
+      { id: "1", tag: "<md-button>", radius: "14px", status: "稳定", statusTone: "primary" },
+      { id: "2", tag: "<md-table>", radius: "20px", status: "新增", statusTone: "tertiary" },
     ],
   };
   table.addEventListener("selection-change", (e) => console.log("已选数量:", e.detail.count));
@@ -202,34 +204,34 @@ import { applyTheme } from "cerlui-kit/theme";
 
 | 组件标签 | 核心属性 / 插槽 / 事件 | 默认圆角 |
 | --- | --- | --- |
-| `<md-button>` | `variant`、`size="md\|lg"`、`layout="horizontal\|vertical"`、`href`、`disabled` | `8px` |
-| `<md-fab>` | `variant="primary\|secondary\|tertiary\|surface"`、`label`、`slot="icon"` | `16px` |
-| `<md-card>` | `variant="filled\|tonal\|elevated\|outlined"`、`textured[="..."]`、`interactive` | `12px` |
+| `<md-button>` | `variant`、`size="md\|lg"`、`layout="horizontal\|vertical"`、`href`、`disabled` | `14px` |
+| `<md-fab>` | `variant="primary\|secondary\|tertiary\|surface"`、`label`、`slot="icon"` | `24px` |
+| `<md-card>` | `variant="filled\|tonal\|elevated\|outlined"`、`textured[="..."]`、`interactive` | `20px` |
 | `<md-switch>` | `checked`、`disabled`、按压横向拉伸 + 弹簧滑移，`change` | `9999px` |
-| `<md-checkbox>` | `checked`、`indeterminate`、`disabled`、18px 盒 + 2px 圆角，`change` | `2px` |
-| `<md-select>` | `label`、`value`、`placeholder`、`helper`、56px filled 样式 + 下拉菜单键盘导航，`change` | `4px / 4px` |
-| `<md-text-field>` | `variant="filled\|outlined"`、`label`、`value`、`helper`、`error`、`input` / `change` | `4px` |
-| `<md-chip>` | `variant="filter\|assist\|suggestion"`、`selected`、`change` | `8px` |
+| `<md-checkbox>` | `checked`、`indeterminate`、`disabled`、18px 盒 + 6px 圆角，`change` | `6px` |
+| `<md-select>` | `label`、`value`、`placeholder`、`helper`、56px tonal 填充样式 + 下拉菜单键盘导航，`change` | `14px / 20px` |
+| `<md-text-field>` | `variant="filled\|outlined"`、`label`、`value`、`helper`、`error`、`input` / `change` | `14px` |
+| `<md-chip>` | `variant="filter\|assist\|suggestion"`、`selected`、`change` | `14px` |
 | `<md-badge>` | `variant="primary\|secondary\|tertiary\|neutral\|error"`、`size="sm\|md"`、`dot` | `full` |
-| `<md-segmented-button>` | 搭配 `<md-segmented-option>`，选中 secondary-container，`change` | `8px` |
-| `<md-tabs>` | 搭配 `<md-tab>` / `<md-tab-panel>`，`slot="icon"` / `slot="badge"`，3px 主指示器，`change` | `3px 指示器` |
+| `<md-segmented-button>` | 搭配 `<md-segmented-option>`，胶囊托盘 + 反相实心选中，`change` | `full` |
+| `<md-tabs>` | 搭配 `<md-tab>` / `<md-tab-panel>`，`slot="icon"` / `slot="badge"`，胶囊托盘 + 反相实心指示块，`change` | `full` |
 | `<md-slider>` | `min`、`max`、`step`、`value`、`label`，`input` | `4px` |
 | `<md-progress>` | `value`、`max`、`label`、`color`、`size="sm\|md\|lg"`、`indeterminate` | `9999px` |
 | `<md-loading-indicator>` | `variant="contained\|plain"`、`size="sm\|md\|lg\|xl"`、`color`、`speed`、`label`、`paused` | `9999px` |
-| `<md-dialog>` | `headline`、`.show()` / `.close()`、`Esc` 关闭、`slot="icon\|content\|actions"` | `28px` |
-| `<md-snackbar>` | 反色表面通知条，命令式 `showSnackbar(msg, actionLabel, duration)` | `4px` |
+| `<md-dialog>` | `headline`、`.show()` / `.close()`、`Esc` 关闭、`slot="icon\|content\|actions"` | `32px` |
+| `<md-snackbar>` | 反色表面通知条，命令式 `showSnackbar(msg, actionLabel, duration)` | `20px` |
 | 主题 API | `revealColorMode(mode, { x, y })` 从点击点圆形扩散切换深浅模式（View Transitions，无支持/减少动效时直接切换） | — |
-| `<md-image>` | `src`、`alt`、`radius`、`ratio`、`fit`、`caption` | `12px` |
-| `<md-table>` | `selectable`、`.data = { columns, rows }`、`sort` / `selection-change` | `12px / 2px` |
-| `<md-search-bar>` | `placeholder`、`value`、`shortcut="⌘K"`、56px 胶囊搜索栏，`input` / `search` / `clear` | `full` |
-| `<md-drawer>` | `placement="left\|right"`、`headline`、`variant="modal\|standard"`、`textured`、`.show()` / `.close()` / `.toggle()`；导航项用 `<a data-nav-item>`（56px、8px 圆角、选中 `aria-current`），分组用 `.nav-section` + `<hr>`；modal 带遮罩、焦点锁定与 Esc 关闭 | `16px` |
-| `<md-icon-button>` | `variant="standard\|filled\|tonal\|outlined"`、`toggle`、`selected`、`label`，`change` | `8px` |
-| `<md-avatar>` | `name`（首字头像）、`src`、`size`、`shape="circle\|square"` | `full / 8px` |
-| `<md-list>` / `<md-list-item>` | `headline`、`supporting`、`clickable`、`selected`、`slot="leading\|trailing"` | `12px` |
-| `<md-menu>` / `<md-menu-item>` | `slot="anchor"`、`value`、Esc/点外关闭，`change` | `12px / 8px` |
-| `<md-tooltip>` | `text`、`position="top\|bottom\|left\|right"`，悬停/聚焦显示 | `8px` |
-| `<md-rating>` | `value`、`max`、`readonly`，星星弹簧悬停，`change` | `8px` |
-| `<md-skeleton>` | `variant="text\|circular\|rect"`、`width`、`height`，微光扫过 | `12px` |
+| `<md-image>` | `src`、`alt`、`radius`、`ratio`、`fit`、`caption` | `20px` |
+| `<md-table>` | `selectable`、`.data = { columns, rows }`、`sort` / `selection-change` | `20px / 6px` |
+| `<md-search-bar>` | `placeholder`、`value`、`shortcut="⌘K"`、52px 胶囊搜索栏，`input` / `search` / `clear` | `full` |
+| `<md-drawer>` | `placement="left\|right"`、`headline`、`variant="modal\|standard"`、`textured`、`.show()` / `.close()` / `.toggle()`；导航项用 `<a data-nav-item>`（56px、14px 圆角整块色块、选中 `aria-current`），分组用 `.nav-section` + `<hr>`；modal 带遮罩、焦点锁定与 Esc 关闭 | `24px` |
+| `<md-icon-button>` | `variant="standard\|filled\|tonal\|outlined"`、`toggle`、`selected`、`label`，`change` | `14px` |
+| `<md-avatar>` | `name`（首字头像）、`src`、`size`、`shape="circle\|square"` | `full / 28%` |
+| `<md-list>` / `<md-list-item>` | `headline`、`supporting`、`clickable`、`selected`（反相实心）、`slot="leading\|trailing"` | `20px` |
+| `<md-menu>` / `<md-menu-item>` | `slot="anchor"`、`value`、Esc/点外关闭，`change` | `20px / 14px` |
+| `<md-tooltip>` | `text`、`position="top\|bottom\|left\|right"`，悬停/聚焦显示 | `14px` |
+| `<md-rating>` | `value`、`max`、`readonly`，星星弹簧悬停，`change` | `14px` |
+| `<md-skeleton>` | `variant="text\|circular\|rect"`、`width`、`height`，微光扫过 | `20px` |
 | `<md-divider>` | `inset`、`vertical`、`label` | — |
 | `<md-scrollbar>` | `height`、`label`、`slot="icon"`，定制滚动条：细轨道 + 渐变徽章滑块显示百分比，可拖拽/点轨道/箭头，`scroll` 事件 | `full` |
 
@@ -237,82 +239,85 @@ import { applyTheme } from "cerlui-kit/theme";
 
 ## ⚡ 框架集成
 
+强兼容设计：标准 Custom Elements + **表单关联**（带 `name` 随原生
+`<form>` 提交/重置/校验）+ **SSR 安全导入**（Node 里 import 不抛错）
++ **TypeScript 类型**（JSX / TagNameMap）+ 各框架适配层。
+完整矩阵与示例见 [开发文档第 7 节](./docs/DEVELOPMENT.md#7-框架集成)。
+
 <details open>
-<summary><b>React 18 / 19</b>（点击展开/收起）</summary>
+<summary><b>React 18 / 19 / Preact</b>（受控包装组件）</summary>
 
 ```jsx
-// main.jsx
+import * as React from "react";
 import "cerlui-kit/tokens.css";
-import "cerlui-kit/react";
+import { createCerluiComponents } from "cerlui-kit/react";
 
-// App.jsx
-import { useEffect, useRef, useState } from "react";
-import { applyTheme, applyPattern, bindCustomEvents, showSnackbar } from "cerlui-kit/react";
+const { CerlCard, CerlTextField, CerlSwitch, CerlButton } =
+  createCerluiComponents(React);
 
 export function WorkspaceForm() {
-  const [name, setName] = useState("cerlui React App");
-  const inputRef = useRef(null);
-
-  useEffect(() => {
-    applyTheme("baseline", "light");
-    applyPattern("concentric");
-    return bindCustomEvents(inputRef, {
-      input: (e) => {
-        const val = e?.detail?.value ?? e?.target?.value;
-        if (typeof val === "string") setName(val);
-      },
-    });
-  }, []);
-
+  const [name, setName] = React.useState("cerlui React App");
+  const [on, setOn] = React.useState(true);
   return (
-    <md-card variant="filled">
-      <md-text-field ref={inputRef} variant="filled" label="工作区名称" value={name} />
-      <md-button variant="filled" onClick={() => showSnackbar(`已保存：${name}`)}>
-        保存配置
-      </md-button>
-    </md-card>
+    <CerlCard variant="filled" textured>
+      <CerlTextField label="工作区名称" value={name}
+        onInput={(e) => setName(e.detail.value)} />
+      <CerlSwitch checked={on} onChange={(e) => setOn(e.detail.checked)} />
+      <CerlButton variant="filled">保存配置</CerlButton>
+    </CerlCard>
   );
 }
 ```
 
+直接写 `md-*` 标签也可以（React 19 支持最好，18 用
+`bindCustomEvents` 绑自定义事件）。
+
 </details>
 
 <details>
-<summary><b>Vue 3</b>（点击展开/收起）</summary>
+<summary><b>Vue 3 / Nuxt</b>（插件 + v-model 包装组件）</summary>
 
 ```js
 // main.js
 import { createApp } from "vue";
+import * as Vue from "vue";
 import "cerlui-kit/tokens.css";
 import { CerluiPlugin } from "cerlui-kit/vue";
 import App from "./App.vue";
 
-const app = createApp(App);
-app.use(CerluiPlugin, { scheme: "baseline", mode: "light", pattern: "waves" });
-app.mount("#app");
+createApp(App)
+  .use(CerluiPlugin, { scheme: "baseline", mode: "light", vue: Vue, components: true })
+  .mount("#app");
 ```
 
-```html
-<!-- App.vue -->
+```vue
 <template>
-  <md-card variant="tonal" textured>
-    <md-switch checked @change="onToggle" />
-    <md-button variant="tonal" @click="$cerlui.toggleColorMode()">切换深浅色</md-button>
-  </md-card>
+  <CerlCard variant="tonal" textured>
+    <CerlTextField label="名称" v-model="name" />
+    <CerlSwitch v-model="enabled" />
+    <CerlButton variant="tonal" @click="$cerlui.toggleColorMode()">切换深浅色</CerlButton>
+  </CerlCard>
 </template>
 ```
 
 </details>
 
 <details>
-<summary><b>Vanilla JS / Svelte / Angular</b>（点击展开/收起）</summary>
-
-由于 `cerlui-kit` 所有组件均为标准 W3C Custom Elements，直接在入口引入一次即可全局生效：
+<summary><b>Angular / Svelte / Solid / Vanilla JS</b></summary>
 
 ```js
 import "cerlui-kit/tokens.css";
-import "cerlui-kit";
+import "cerlui-kit"; // 标准 Custom Elements，引入一次全局生效
 ```
+
+- **Angular**：加 `CUSTOM_ELEMENTS_SCHEMA` 后直接用标签；
+  `ngModel` / `formControl` 用 `cerlui-kit/angular` 的
+  `CerluiControlValueAccessor` 基类包指令。
+- **Svelte**：直接写标签，或用 `cerlui-kit/svelte` 的 `cerlui`
+  action 同步属性与事件。
+- **Solid**：直接写标签，或用 `cerlui-kit/solid` 的 directive。
+- **原生表单**：控件带 `name` 即可 `new FormData(form)` 取值，
+  `<md-button type="submit">` 可提交所在表单。
 
 </details>
 
@@ -320,18 +325,24 @@ import "cerlui-kit";
 
 ## 📐 设计系统规范
 
+默认外观为 **baseline 鸢尾星云浅色 + concentric 同心圆环纹理**，
+启动器式大圆角、无描边色调分层、反相实心选中态，几何纹理保留。
+完整规范（色彩角色、形状刻度、排版、动效、组件默认样式与评审清单）
+见 **[默认样式规范](./docs/STYLE_GUIDE.md)**；接入与贡献流程见
+**[开发文档](./docs/DEVELOPMENT.md)**。
+
 ### 4px 网格与同心圆嵌套法则
 
 $$\text{外圆角} = \text{内圆角} + \text{内边距 (Padding)}$$
 
 | 层级 | CSS 令牌 | 数值 | 典型组件 |
 | --- | --- | --- | --- |
-| **微小元素** | `--md-sys-shape-corner-extra-small` | `4px` | 文本框、Snackbar、菜单内嵌项 |
-| **紧凑控件** | `--md-sys-shape-corner-small` | `8px` | 按钮、Chip、图标按钮、导航项 |
-| **常规容器** | `--md-sys-shape-corner-medium` | `12px` | 卡片、图片、数据表格、列表 |
-| **中等容器** | `--md-sys-shape-corner-large` | `16px` | FAB、抽屉（Drawer） |
-| **大型容器** | `--md-sys-shape-corner-large-increased` | `20px` | 大型容器、Hero 大横幅 |
-| **特大容器** | `--md-sys-shape-corner-extra-large` | `28px` | 模态弹窗（Dialog） |
+| **微小元素** | `--md-sys-shape-corner-extra-small` | `10px` | 小标签、菜单内嵌项、快捷键徽标 |
+| **紧凑控件** | `--md-sys-shape-corner-small` | `14px` | 按钮、Chip、输入框、图标按钮、导航项 |
+| **常规容器** | `--md-sys-shape-corner-medium` | `20px` | 卡片、图片、数据表格、列表、菜单 |
+| **中等容器** | `--md-sys-shape-corner-large` | `24px` | FAB、抽屉（Drawer）、悬浮面板 |
+| **大型容器** | `--md-sys-shape-corner-large-increased` | `28px` | 大型容器、Hero 大横幅 |
+| **特大容器** | `--md-sys-shape-corner-extra-large` | `32px` | 模态弹窗（Dialog） |
 | **胶囊/全圆** | `--md-sys-shape-corner-full` | `9999px` | 搜索栏、开关轨道与滑块、头像、滚动条徽章 |
 
 ---
@@ -364,6 +375,10 @@ import {
 ```text
 ├── package.json                  # npm 包配置与子路径 exports
 ├── THEMES.md                     # 6 套预设配色与纹理指南
+├── docs/
+│   ├── STYLE_GUIDE.md            # 默认样式规范
+│   └── DEVELOPMENT.md            # 开发文档与组件 API 参考
+├── src/adapters/                 # React/Vue/Angular/Svelte/Solid 适配层
 ├── index.html                    # 原生 Web Components 演示网站
 ├── styles.css                    # 演示站布局样式
 ├── app.js                        # 演示站交互逻辑
@@ -387,6 +402,9 @@ import {
 ---
 
 ## 🚀 本地开发与发布
+
+完整流程（本地运行、新增组件、验证清单、已知限制、发布核对）
+见 **[开发文档](./docs/DEVELOPMENT.md)**。
 
 ```bash
 # 本地启动演示网站

@@ -1,14 +1,17 @@
 /**
  * <md-search-bar placeholder="搜索组件..." value="" shortcut="⌘K"></md-search-bar>
  * Material 3 search bar:
- * - 56px, full corner radius, surface-container-high, no border,
+ * - 52px, full corner radius, surface-container-high, no border,
  *   no shadow at rest, elevation-1 on focus
  * - Leading search icon, 40px clear icon button, optional shortcut badge
  * - Emits clean custom `input`, `search` (Enter), and `clear` events
  */
-export class MdSearchBar extends HTMLElement {
+import { CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
+export class MdSearchBar extends CerlElement {
+  static formAssociated = true;
+
   static get observedAttributes() {
-    return ["placeholder", "value", "shortcut", "disabled"];
+    return ["placeholder", "value", "shortcut", "disabled", "name", "required"];
   }
 
   constructor() {
@@ -32,8 +35,25 @@ export class MdSearchBar extends HTMLElement {
     this.shadowRoot.querySelector("input")?.focus();
   }
 
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get required() { return this.hasAttribute("required"); }
+  set required(val) { val ? this.setAttribute("required", "") : this.removeAttribute("required"); }
+  get disabled() { return this.hasAttribute("disabled"); }
+  set disabled(val) { val ? this.setAttribute("disabled", "") : this.removeAttribute("disabled"); }
+
+  _syncForm() {
+    this._setFormValue(this.value, this.value);
+    if (this.required && !this.value) this._setValidity({ valueMissing: true }, "请输入搜索内容", this.shadowRoot.querySelector("input"));
+    else this._clearValidity();
+  }
+  _formReset() { this.value = this._defaultValue ?? ""; }
+  _formRestore(state) { if (typeof state === "string") this.value = state; }
+
   connectedCallback() {
+    if (this._defaultValue === undefined) this._defaultValue = this.getAttribute("value") || "";
     this.render();
+    this._syncForm();
   }
 
   attributeChangedCallback(name, oldVal, newVal) {
@@ -42,6 +62,7 @@ export class MdSearchBar extends HTMLElement {
       const input = this.shadowRoot.querySelector("input");
       if (input && input.value !== newVal) input.value = newVal || "";
       this._syncClearBtn();
+      this._syncForm();
       return;
     }
     this.render();
@@ -68,7 +89,7 @@ export class MdSearchBar extends HTMLElement {
           display: flex;
           align-items: center;
           gap: 4px;
-          height: 56px;
+          height: 52px;
           box-sizing: border-box;
           padding: 0 8px 0 16px;
           border-radius: var(--md-sys-shape-corner-full, 9999px);
@@ -77,7 +98,7 @@ export class MdSearchBar extends HTMLElement {
           transition: box-shadow var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .search-bar:focus-within {
-          box-shadow: var(--md-sys-elevation-1);
+          box-shadow: inset 0 0 0 2px var(--md-sys-color-primary, #6750a4);
         }
         .search-icon {
           color: var(--md-sys-color-on-surface, #1d1b20);
@@ -109,8 +130,9 @@ export class MdSearchBar extends HTMLElement {
           align-items: center;
           height: 24px;
           padding: 0 8px;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-          border: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
+          border-radius: var(--md-sys-shape-corner-extra-small, 10px);
+          border: none;
+          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
           color: var(--md-sys-color-on-surface-variant, #49454f);
           font-family: var(--md-sys-typescale-mono-font, monospace);
           font-size: 12px;
@@ -151,14 +173,14 @@ export class MdSearchBar extends HTMLElement {
         }
         .search-bar.disabled { opacity: 0.38; pointer-events: none; }
       </style>
-      <div class="search-bar ${value ? "has-value" : ""} ${disabled ? "disabled" : ""}" role="search">
+      <div part="bar" class="search-bar ${value ? "has-value" : ""} ${disabled ? "disabled" : ""}" role="search">
         <span class="search-icon" aria-hidden="true">
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
         </span>
-        <input type="search" placeholder="${placeholder}" value="${value}" ${disabled ? "disabled" : ""} aria-label="${placeholder}" />
-        ${shortcut ? `<span class="shortcut">${shortcut}</span>` : ""}
+        <input type="search" placeholder="${escapeHtml(placeholder)}" value="${escapeHtml(value)}" ${disabled ? "disabled" : ""} aria-label="${escapeHtml(placeholder)}" />
+        ${shortcut ? `<span class="shortcut">${escapeHtml(shortcut)}</span>` : ""}
         <button class="clear-btn" type="button" aria-label="清空搜索">
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -173,6 +195,7 @@ export class MdSearchBar extends HTMLElement {
     input.addEventListener("input", (e) => {
       e.stopPropagation();
       this._syncClearBtn();
+      this._syncForm();
       this.dispatchEvent(new CustomEvent("input", { detail: { value: input.value }, bubbles: true, composed: true }));
     });
 
@@ -195,6 +218,4 @@ export class MdSearchBar extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-search-bar")) {
-  customElements.define("md-search-bar", MdSearchBar);
-}
+defineElement("md-search-bar", MdSearchBar);

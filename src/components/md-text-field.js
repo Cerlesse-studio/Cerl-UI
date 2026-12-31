@@ -1,13 +1,16 @@
 /**
  * <md-text-field variant="filled|outlined" label="..." value="..." placeholder="..." type="text">
- * Material 3 text field: 56px container, floating label, filled bottom
- * indicator line / outlined border (2px primary on focus, error on error).
+ * Launcher-style text field: 56px container, floating label, filled tonal
+ * block with 14px corners all round and no underline; focus is a 2px inset
+ * primary ring (error ring on error). Outlined keeps a faint stroke.
  */
-import { upgradeProperty } from "../utils/dom.js";
+import { upgradeProperty, CerlElement, defineElement, escapeHtml } from "../utils/dom.js";
 
-export class MdTextField extends HTMLElement {
+export class MdTextField extends CerlElement {
+  static formAssociated = true;
+
   static get observedAttributes() {
-    return ["variant", "label", "value", "placeholder", "type", "disabled", "helper", "error"];
+    return ["variant", "label", "value", "placeholder", "type", "disabled", "helper", "error", "name", "required", "autocomplete"];
   }
 
   constructor() {
@@ -20,15 +23,41 @@ export class MdTextField extends HTMLElement {
   }
 
   set value(val) {
-    this.setAttribute("value", val);
+    const next = String(val ?? "");
+    if (this.getAttribute("value") !== next) this.setAttribute("value", next);
     const input = this.shadowRoot.querySelector("input");
-    if (input) input.value = val;
+    if (input && input.value !== next) input.value = next;
     this._syncHasValue();
+    this._syncForm();
   }
+
+  get name() { return this.getAttribute("name") || ""; }
+  set name(val) { val ? this.setAttribute("name", val) : this.removeAttribute("name"); }
+  get required() { return this.hasAttribute("required"); }
+  set required(val) { val ? this.setAttribute("required", "") : this.removeAttribute("required"); }
+  get disabled() { return this.hasAttribute("disabled"); }
+  set disabled(val) { val ? this.setAttribute("disabled", "") : this.removeAttribute("disabled"); }
+
+  focus(options) { this.shadowRoot.querySelector("input")?.focus(options); }
+  select() { this.shadowRoot.querySelector("input")?.select(); }
+
+  _syncForm() {
+    const value = this.value;
+    this._setFormValue(value, value);
+    const error = this.getAttribute("error") || "";
+    if (error) this._setValidity({ customError: true }, error, this.shadowRoot.querySelector("input"));
+    else if (this.required && !value) this._setValidity({ valueMissing: true }, "请填写此字段", this.shadowRoot.querySelector("input"));
+    else this._clearValidity();
+  }
+
+  _formReset() { this.value = this._defaultValue ?? ""; }
+  _formRestore(state) { if (typeof state === "string") this.value = state; }
 
   connectedCallback() {
     upgradeProperty(this, "value");
+    if (this._defaultValue === undefined) this._defaultValue = this.getAttribute("value") || "";
     this.render();
+    this._syncForm();
   }
 
   attributeChangedCallback(name, oldVal, newVal) {
@@ -37,6 +66,7 @@ export class MdTextField extends HTMLElement {
       const input = this.shadowRoot.querySelector("input");
       if (input && input.value !== newVal) input.value = newVal || "";
       this._syncHasValue();
+      this._syncForm();
       return;
     }
     this.render();
@@ -72,32 +102,32 @@ export class MdTextField extends HTMLElement {
             border-color var(--md-sys-motion-duration-fast-effects, 150ms) ease;
         }
         .filled .control {
-          background-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px) var(--md-sys-shape-corner-extra-small, 4px) 0 0;
-          border-bottom: 1px solid var(--md-sys-color-on-surface-variant, #49454f);
+          background-color: var(--md-sys-color-surface-container-high, #ece6f0);
+          border-radius: var(--md-sys-shape-corner-small, 14px);
+          border: none;
         }
         .filled:not(.is-error):not(.is-disabled) .control:hover {
-          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-surface-container-highest, #e6e0e9));
-          border-bottom-color: var(--md-sys-color-on-surface, #1d1b20);
+          background-color: color-mix(in srgb, var(--md-sys-color-on-surface, #1d1b20) calc(var(--md-sys-state-hover-opacity, 0.08) * 100%), var(--md-sys-color-surface-container-high, #ece6f0));
         }
         .filled .control:focus-within {
-          border-bottom: 2px solid var(--md-sys-color-primary, #6750a4);
+          box-shadow: inset 0 0 0 2px var(--md-sys-color-primary, #6750a4);
         }
         .outlined .control {
-          background-color: transparent;
-          border-radius: var(--md-sys-shape-corner-extra-small, 4px);
-          border: 1px solid var(--md-sys-color-outline, #79747e);
+          background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+          border-radius: var(--md-sys-shape-corner-small, 14px);
+          border: 1px solid var(--md-sys-stroke-medium, color-mix(in srgb, var(--md-sys-color-outline, #79747e) 20%, transparent));
         }
         .outlined:not(.is-error):not(.is-disabled) .control:hover {
-          border-color: var(--md-sys-color-on-surface, #1d1b20);
+          border-color: var(--md-sys-stroke-accent, color-mix(in srgb, var(--md-sys-color-primary, #6750a4) 18%, transparent));
         }
         .outlined .control:focus-within {
-          border: 2px solid var(--md-sys-color-primary, #6750a4);
+          border-color: transparent;
+          box-shadow: inset 0 0 0 2px var(--md-sys-color-primary, #6750a4);
         }
-        .filled.is-error .control { border-bottom-color: var(--md-sys-color-error, #b3261e); }
-        .filled.is-error .control:focus-within { border-bottom: 2px solid var(--md-sys-color-error, #b3261e); }
+        .filled.is-error .control { box-shadow: inset 0 0 0 1px var(--md-sys-color-error, #b3261e); }
+        .filled.is-error .control:focus-within { box-shadow: inset 0 0 0 2px var(--md-sys-color-error, #b3261e); }
         .outlined.is-error .control { border-color: var(--md-sys-color-error, #b3261e); }
-        .outlined.is-error .control:focus-within { border: 2px solid var(--md-sys-color-error, #b3261e); }
+        .outlined.is-error .control:focus-within { border-color: transparent; box-shadow: inset 0 0 0 2px var(--md-sys-color-error, #b3261e); }
         .input {
           position: absolute;
           inset: 0;
@@ -156,7 +186,8 @@ export class MdTextField extends HTMLElement {
           left: 12px;
           transform: translateY(-50%);
           padding: 0 4px;
-          background-color: var(--md-sys-color-surface, #fef7ff);
+          background-color: var(--md-sys-color-surface-container-low, #f7f2fa);
+          border-radius: var(--md-sys-shape-corner-extra-small, 10px);
         }
         .field:focus-within .label { color: var(--md-sys-color-primary, #6750a4); }
         .field.is-error .label,
@@ -173,19 +204,19 @@ export class MdTextField extends HTMLElement {
         .is-error .supporting { color: var(--md-sys-color-error, #b3261e); }
       </style>
       <div class="field ${variant} ${label ? "has-label" : ""} ${value ? "has-value" : ""} ${hasError ? "is-error" : ""} ${disabled ? "is-disabled" : ""}">
-        <div class="control">
+        <div class="control" part="control">
           <input
             class="input"
-            type="${type}"
-            value="${value}"
-            placeholder="${placeholder}"
-            aria-label="${label || placeholder}"
+            type="${escapeHtml(type)}"
+            value="${escapeHtml(value)}"
+            placeholder="${escapeHtml(placeholder)}"
+            aria-label="${escapeHtml(label || placeholder)}"
             aria-invalid="${hasError}"
             ${disabled ? "disabled" : ""}
           />
-          ${label ? `<label class="label">${label}</label>` : ""}
+          ${label ? `<label class="label">${escapeHtml(label)}</label>` : ""}
         </div>
-        ${error || helper ? `<span class="supporting">${error || helper}</span>` : ""}
+        ${error || helper ? `<span class="supporting">${escapeHtml(error || helper)}</span>` : ""}
       </div>
     `;
 
@@ -193,6 +224,7 @@ export class MdTextField extends HTMLElement {
     input.addEventListener("input", (e) => {
       e.stopPropagation();
       this._syncHasValue();
+      this._syncForm();
       this.dispatchEvent(new CustomEvent("input", { detail: { value: input.value }, bubbles: true, composed: true }));
     });
     input.addEventListener("change", (e) => {
@@ -202,6 +234,4 @@ export class MdTextField extends HTMLElement {
   }
 }
 
-if (!customElements.get("md-text-field")) {
-  customElements.define("md-text-field", MdTextField);
-}
+defineElement("md-text-field", MdTextField);
